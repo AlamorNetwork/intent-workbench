@@ -244,25 +244,28 @@ Contract files are project-level instructions. A coding agent's actual instructi
 
 Use a real user-acceptance pass before marking an application complete. Back up project data before upgrading installations or writing exported files into an existing repository.
 
-## 📈 Early field feedback
+## Roadmap
 
-The initial development experiments included a real Android media application project. The owner reported substantially less repetitive prompting and an **estimated ~70% reduction in token use** compared with their prior workflow. This is **anecdotal, uncontrolled feedback**, not a benchmark or product performance guarantee.
+The repository's `main` branch includes the modular server, Persian RTL interface,
+project-folder import, and workspace AI settings. Browser regression tests, JSON
+import and merge previews, and manual acceptance-evidence import are available.
+The [regression run](https://github.com/AlamorNetwork/intent-workbench/actions/runs/47502689558)
+passed on Windows and Ubuntu with Python 3.10 and 3.13.
 
-A reproducible comparison would need matched tasks, models, starting contexts, token accounting, time, and accepted output quality.
+### Remaining work
 
-## 🗺️ Roadmap (not shipped)
+- [ ] Audit keyboard and assistive-technology accessibility across workflows.
+- [ ] Replace the dashboard concept with screenshots and short walkthroughs using synthetic examples.
+- [ ] Document validation errors and add migration fixtures for older contract schemas.
+- [ ] Improve requirement coverage and contradiction checks.
+- [ ] Expand the Atlas catalog and implementation validation. The starter scope is documented in the [Atlas guide](docs/atlas/README.md).
+- [ ] Verify CodeQL and SonarCloud results, validate the distribution package, and publish the next tagged release.
 
-- [ ] End-to-end browser regression tests and accessibility audit
-- [ ] Verified screenshots and short feature walkthroughs
-- [ ] JSON schema documentation, validation errors, and migration fixtures
-- [ ] Better requirement coverage and contradiction detection
-- [ ] Non-destructive project import/merge previews
-- [ ] Agent-result acceptance report importer (manual; no runtime integration)
-- [ ] Release packaging, version tags, changelog, and security review
+Tagged versions are listed on the [GitHub Releases page](https://github.com/AlamorNetwork/intent-workbench/releases).
 
 ## 🤝 Contributing
 
-Issues and pull requests are welcome after the repository is published. For bug reports, include your OS, Python version, steps to reproduce, and a **redacted** sample project JSON. Never attach tokens, passwords, private media, or unreviewed personal project files.
+Issues and pull requests are welcome. For bug reports, include your OS, Python version, steps to reproduce, and a **redacted** sample project JSON. Never attach tokens, passwords, private media, or unreviewed personal project files.
 
 Before opening a PR, run:
 
@@ -272,7 +275,7 @@ python -m unittest discover -s tests -v
 
 ## 📜 License
 
-**Not yet selected.** Before calling this repository open source, add a `LICENSE` file with an OSI-approved license you choose (for example MIT or Apache-2.0), and check the licenses of third-party role catalogs, skill text, and assets before redistribution.
+Workbench is distributed under the [MIT License](LICENSE). Check the applicable licenses before redistributing third-party materials.
 
 ---
 
