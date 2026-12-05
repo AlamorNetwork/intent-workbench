@@ -1,0 +1,27 @@
+{
+  "classes": [
+    "web"
+  ],
+  "facts": {
+    "ui": true,
+    "web_ui": true,
+    "public_api": false,
+    "custom_server": false,
+    "persistent_data": false,
+    "release_artifacts": false
+  },
+  "bindings": {
+    "architecture": [
+      "REQ-001"
+    ],
+    "frontend": [
+      "REQ-001"
+    ],
+    "controls": [
+      "REQ-001"
+    ]
+  },
+  "existing": {
+    "storage": "storage-postgres"
+  }
+}

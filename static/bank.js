@@ -35,7 +35,7 @@
     document.querySelectorAll('[data-bank-clear]').forEach(btn=>btn.onclick=()=>{if(!confirm('محتوای این سند پاک شود؟'))return;delete current().documents[btn.dataset.bankClear];markDirty();window.renderBank()});
     const load=document.getElementById('bank-load-playbook');if(load)load.onclick=async()=>{try{const d=await api('/api/bank/playbook');if(!d.available)throw Error('Playbook موجود نیست');current().documents['BASE_DOCUMENTATION.md']=d.text;markDirty();window.renderBank();toast('Playbook پایه وارد شد')}catch(e){toast(e.message)}};
   };
-  async function fetchCatalog(){try{catalog=await api('/api/bank/catalog');window.renderBank();toast('بانک نمونه بارگذاری شد')}catch(e){toast(e.message)}}
+  async function fetchCatalog(notify=false){try{catalog=await api('/api/bank/catalog');window.renderBank();if(notify)toast('بانک نمونه بارگذاری شد')}catch(e){toast(e.message)}}
   function addCustom(type){if(!active)return;const id=(prompt('شناسه انگلیسی کوتاه (مثلاً custom-ui-review):')||'').trim().toLowerCase();if(!id)return;if(!validId(id)){toast('شناسه نامعتبر است');return}if(current()[type].some(x=>x.id===id)){toast('شناسه تکراری است');return}const name=(prompt('نام نقش یا Skill:',id)||id).slice(0,160);const desc=(prompt('توضیح کاربرد:',name)||'').slice(0,1500);const item={id,name,description:desc,category:'custom',source:'user'};if(type==='skills')item.content=(prompt('متن دستورات Skill:',desc)||'').slice(0,18000);current()[type].push(item);markDirty();window.renderBank()}
   function normalizeExternalCatalog(data){
     // Supports root arrays, {roles:[...]}, or 200-agent catalog with nested items.
@@ -50,7 +50,7 @@
     }).filter(x=>validId(x.id));
   }
   async function importRoles(file){try{if(!file)return;const data=JSON.parse(await file.text());const roles=normalizeExternalCatalog(data);if(!roles.length)throw Error('فرمت نقش‌ها شناسایی نشد. آرایه JSON یا roles/items لازم است.');importedRoles=roles;window.renderBank();toast(`${roles.length} نقش در بانک موقت بارگذاری شد؛ برای خروجی موارد موردنظر را انتخاب کن`)}catch(e){toast(e.message)}}
-  document.getElementById('bank-sync').onclick=fetchCatalog;
+  document.getElementById('bank-sync').onclick=()=>fetchCatalog(true);
   document.getElementById('bank-search').oninput=()=>window.renderBank();
   document.getElementById('bank-add-skill').onclick=()=>addCustom('skills');
   document.getElementById('bank-add-role').onclick=()=>addCustom('roles');

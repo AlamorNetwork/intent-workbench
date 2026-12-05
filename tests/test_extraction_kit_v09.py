@@ -1,6 +1,6 @@
 import sys, pathlib, unittest, json, io, zipfile
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
-import server as s
+from workbench import audit, bank, contracts, handoff
 class V09Tests(unittest.TestCase):
     def test_kit_template_and_catalog(self):
         root=pathlib.Path(__file__).resolve().parents[1]
@@ -8,13 +8,13 @@ class V09Tests(unittest.TestCase):
         self.assertEqual(template['schema_version'],'1.6')
         self.assertIn('journeys',template)
         self.assertIn('screens',template)
-        self.assertTrue(s.DEFAULT_SKILLS)
-        self.assertTrue(s.role_items())
+        self.assertTrue(bank.DEFAULT_SKILLS)
+        self.assertTrue(bank.role_items())
         self.assertIn('available_roles',(root/'AI_EXTRACTION_PROMPT.md').read_text(encoding='utf-8'))
     def test_missing_sections_generate_warnings(self):
         data={'schema_version':'1.6','project':{'title':'Example','summary':'Test'},'requirements':[{'id':'REQ-001','title':'UI','text':'Build UI','category':'ui','acceptance':'Visible screen'}]}
-        p=s.import_contract(data)
-        codes={i['code'] for i in s.contract_audit(p)['issues']}
+        p=contracts.import_contract(data)
+        codes={i['code'] for i in audit.contract_audit(p)['issues']}
         self.assertTrue({'NO_SKILLS_SELECTED','NO_ROLES_SELECTED','NO_USER_JOURNEYS','NO_SCREEN_SPEC'}<=codes)
     def test_enriched_content_export_portable(self):
         # Synthetic fixture: this test must not depend on private Velvet files
@@ -31,14 +31,14 @@ class V09Tests(unittest.TestCase):
                         for i in range(1,7)],
             'bank':{'roles':[dict(id=item['id'],name=item['name'],category=item['category'],
                                    description=item['description'])
-                              for item in s.role_items()[:8]],'skills':[], 'documents':{}}
+                              for item in bank.role_items()[:8]],'skills':[], 'documents':{}}
         }
-        p=s.import_contract(d)
+        p=contracts.import_contract(d)
         self.assertEqual(len(p['screens']),10)
         self.assertEqual(len(p['journeys']),6)
         self.assertEqual(len(p['bank']['roles']),8)
         self.assertTrue(all(j['status']=='not_run' for j in p['journeys']))
-        z=zipfile.ZipFile(io.BytesIO(s.generate_package(p)))
+        z=zipfile.ZipFile(io.BytesIO(handoff.generate_package(p)))
         for name in ('VISUAL_INTENT.md','USER_JOURNEYS.md','AGENT_ROLE_REGISTRY.md'):
             self.assertIn(name,z.namelist())
 if __name__=='__main__':unittest.main()

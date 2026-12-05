@@ -1,7 +1,9 @@
 import unittest, io, zipfile, sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from server import default_project, contract_audit, generate_package
+from workbench.audit import contract_audit
+from workbench.handoff import generate_package
+from workbench.models import default_project
 
 class ContractTests(unittest.TestCase):
     def sample(self,mode='inspiration'):

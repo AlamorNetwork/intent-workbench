@@ -83,6 +83,11 @@ On Windows, you can also run `start-windows.bat` from the project root.
 
 > Local-first does not mean public-network hardened. Keep the development server on your machine and do not expose it directly to the internet.
 
+The Home view shows recent projects with the contract version, approval status
+and last update time. On mobile, open the right-side navigation from the top bar.
+The Python launcher is in `server.py`. The `workbench/` package contains the local
+storage, contract services and HTTP routes.
+
 ### Run the tests
 
 ```bash
@@ -172,11 +177,29 @@ Minimal Schema 1.6 example. Add real entities from your evidence using the kit t
 
 Open an existing project and use **Update this project with JSON** to preview and merge a new draft. Both versions are saved in History. The sidebar **Import JSON** action creates a new project. Use **Delete project** to move a project to **Project Trash**, where you can restore it with its images and history.
 
+## Import an existing project folder
+
+Choose **Import from project folder** to bring an existing Workbench export into
+the app or create a draft from recognized project documents. Review the preview
+and apply follow-up JSON changes from inside that project. See the [folder import
+guide](docs/CONTRACT_TOOLS.md#import-an-existing-project-folder).
+
 ## Contract tools
 
 Use **Traceability** to find documentation gaps, **History** to compare or restore snapshots, and **Handoff Profiles** to preview a Codex, Claude Code, or generic ZIP. **Acceptance Evidence** imports and reports test results locally. **AI Review** is optional and requires a local provider configuration and consent on each preview.
 
 See the [migration, provider setup and evidence format guide](docs/CONTRACT_TOOLS.md).
+
+## Workspace AI review and Engineering Atlas
+
+Set up the optional AI connection from the sidebar before selecting a project.
+The connection test uses a sample message. Project review shows the outgoing
+payload and asks for confirmation before sending selected data. See the [AI
+review guide](docs/CONTRACT_TOOLS.md#optional-ai-review).
+
+Engineering Atlas can search a bundled catalog and produce an advisory sidecar
+offline. Open **Atlas tools** in Workbench or use the standalone command line.
+See the [Atlas guide](docs/atlas/README.md).
 
 ## 🧩 JSON and visual references
 

@@ -1,9 +1,11 @@
 import json
 import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from test_contract_workflows import EVIDENCE, HTTPTestCase, IMAGE
-import server
+from workbench import ai_provider, ai_review
 
 
 class BrowserWorkflow(HTTPTestCase):
@@ -100,13 +102,13 @@ class BrowserWorkflow(HTTPTestCase):
             page.reload()
             page.locator('[data-pid]').first.click()
             expect(page.locator('#heading')).to_have_text('Verification Project')
-            ratings = {name:{'score':72,'reason':'Mock provider explanation'} for name in server.REVIEW_DIMENSIONS}
+            ratings = {name:{'score':72,'reason':'Mock provider explanation'} for name in ai_review.REVIEW_DIMENSIONS}
             result = {'ratings':ratings,'findings':[{'id':'REQ-001','severity':'medium',
                                                    'detail':'Fixture detail','recommendation':'Fixture suggestion'}],
                       'limitations':[]}
             with patch.dict(os.environ, {'IW_AI_MODEL':'fixture','IW_AI_API_KEY':'browser-fixture-key',
                                         'IW_AI_BASE_URL':'http://127.0.0.1:9999/v1'}):
-                with patch.object(server,'ask_provider',return_value=result) as provider:
+                with patch.object(ai_provider, 'ask_provider',return_value=result) as provider:
                     nav('ai-review')
                     page.check('#ai-vision')
                     page.check('#ai-images input[value="REF-002"]')
@@ -203,4 +205,224 @@ class BrowserWorkflow(HTTPTestCase):
             nav('history')
             expect(page.locator('#history-from')).to_be_visible()
             self.assertEqual([],errors)
+            browser.close()
+
+    def test_import_source_folder_then_update_and_reopen_packaged_contract(self):
+        if os.getenv('IW_BROWSER_TEST') != '1':
+            self.skipTest('Set IW_BROWSER_TEST=1 to run browser smoke tests')
+        from playwright.sync_api import expect, sync_playwright
+
+        with TemporaryDirectory() as temporary, sync_playwright() as browser_api:
+            base_folder = Path(temporary)
+            existing = base_folder/'existing-project'
+            existing.mkdir()
+            (existing/'README.md').write_text('# Existing Web Project\n\nCurrent project documentation.','utf-8')
+            (existing/'package.json').write_text('{"name":"existing-web-project"}','utf-8')
+            (existing/'.env').write_text('PRIVATE_LOCAL_FIXTURE=excluded','utf-8')
+            (existing/'src').mkdir()
+            (existing/'src'/'main.js').write_text('// source fixture excluded','utf-8')
+
+            package = base_folder/'contract-package'
+            references = package/'references'
+            images = references/'images'
+            images.mkdir(parents=True)
+            asset = 'a'*32+'.png'
+            (images/asset).write_bytes(IMAGE)
+            (references/'REFERENCE_MAP.md').write_text(
+                f'## REF-001: Sample\n\n- Image file: `references/images/{asset}`\n','utf-8')
+            data = dict(self.fixture, project={'title':'Existing Workbench Contract'})
+            (package/'PROJECT_CONTEXT.json').write_text(json.dumps(data),'utf-8')
+
+            browser = browser_api.chromium.launch(channel=os.getenv('IW_BROWSER_CHANNEL') or None)
+            page = browser.new_page()
+            page.set_default_timeout(6000)
+            page.on('dialog',lambda dialog:dialog.accept())
+            page.goto(self.origin)
+            page.click('#import-folder')
+            page.locator('#folder-import-files').set_input_files(str(existing))
+            expect(page.locator('#folder-import-preview')).to_contain_text('README.md')
+            expect(page.locator('#folder-import-preview')).not_to_contain_text('.env')
+            self.assertEqual([],self.request('/api/projects'))
+            page.press('#folder-import-dialog','Escape')
+            self.assertEqual([],self.request('/api/projects'))
+
+            page.click('#import-folder')
+            page.locator('#folder-import-files').set_input_files(str(existing))
+            page.click('#folder-import-apply')
+            expect(page.locator('#heading')).to_have_text('Existing Web Project')
+            project,=self.request('/api/projects')
+            path='/api/projects/'+project['id']
+            draft=self.request(path)
+            self.assertEqual('draft',draft['status'])
+            self.assertEqual([],draft['requirements'])
+            self.assertIn('Current project documentation.',draft['notes'])
+            self.assertIn('package.json',draft['technical'])
+            self.assertNotIn('PRIVATE_LOCAL_FIXTURE',json.dumps(draft))
+            self.assertNotIn('source fixture excluded',json.dumps(draft))
+
+            page.click('#update-open-project')
+            page.click('#import-text-tab')
+            page.fill('#import-text',json.dumps({'schema_version':'1.6','requirements':[
+                {'id':'REQ-001','title':'Follow-up requirement'}
+            ]}))
+            page.click('#do-import')
+            expect(page.locator('#import-dialog')).to_be_hidden()
+            self.assertEqual(2,self.request(path)['version'])
+            self.assertEqual('Follow-up requirement',self.request(path)['requirements'][0]['title'])
+
+            page.click('#import-folder')
+            page.locator('#folder-import-files').set_input_files(str(package))
+            expect(page.locator('#folder-import-preview')).to_contain_text('references/images/'+asset)
+            page.click('#folder-import-apply')
+            expect(page.locator('#heading')).to_have_text('Existing Workbench Contract')
+            restored=next(p for p in self.request('/api/projects') if p['title']=='Existing Workbench Contract')
+            target='/api/projects/'+restored['id']
+            contract=self.request(target)
+            self.assertEqual(len(self.fixture['requirements']),len(contract['requirements']))
+            filename=contract['references'][0]['filename']
+            self.assertEqual(IMAGE,self.request(target+'/images/'+filename))
+            browser.close()
+
+    def test_home_actions_open_all_projects_and_live_tools(self):
+        if os.getenv('IW_BROWSER_TEST') != '1':
+            self.skipTest('Set IW_BROWSER_TEST=1 to run browser smoke tests')
+        from playwright.sync_api import expect, sync_playwright
+
+        project=self.request('/api/import',self.fixture)
+        for number in range(6):
+            self.request('/api/projects',{'title':f'Extra project {number}'})
+
+        with sync_playwright() as browser_api:
+            browser=browser_api.chromium.launch(channel=os.getenv('IW_BROWSER_CHANNEL') or None)
+            page=browser.new_page()
+            page.set_default_timeout(6000)
+            page.on('dialog',lambda dialog:dialog.accept())
+            page.goto(self.origin)
+            page.locator('.home-actions-grid [data-home-action="projects"]').click()
+            expect(page.locator('#project-picker-list button')).to_have_count(7)
+            page.fill('#project-picker-search','Verification')
+            expect(page.locator('#project-picker-list button')).to_have_count(1)
+            page.locator('#project-picker-list button').click()
+            expect(page.locator('#heading')).to_have_text('Verification Project')
+
+            page.reload()
+            page.locator('[data-quick="trace"]').click()
+            expect(page.locator('#project-picker-title')).to_contain_text('ردیابی نیازمندی‌ها')
+            page.fill('#project-picker-search','Verification')
+            page.locator('#project-picker-list button').click()
+            expect(page.locator('#trace-result tbody tr')).to_have_count(2)
+            page.locator('[data-nav="home"]').click()
+            page.locator('[data-quick="handoff"]').click()
+            expect(page.locator('#handoff')).to_be_visible()
+            expect(page.locator('#handoff-manifest')).to_contain_text('codex')
+
+            page.locator('[data-nav="home"]').click()
+            page.locator('[data-quick="engineering"]').click()
+            expect(page.locator('#engineering')).to_be_visible()
+            page.fill('#atlas-query','SQLite')
+            page.locator('#atlas-catalog-form button').click()
+            expect(page.locator('#atlas-catalog-result')).to_contain_text('storage-sqlite')
+            profile={'classes':['web'],'facts':{'ui':True,'web_ui':True,'custom_server':False,
+                     'public_api':False,'persistent_data':False}}
+            page.fill('#atlas-profile',json.dumps(profile))
+            page.click('#atlas-preview')
+            expect(page.locator('#atlas-report')).to_contain_text('Static delivery')
+            page.click('#atlas-save')
+            expect(page.locator('#atlas-report')).to_contain_text('گزارش ذخیره‌شده')
+            stored=self.request('/api/projects/'+project['id']+'/engineering')
+            self.assertEqual(['web'],stored['current']['contract']['classification'])
+            self.assertFalse(stored['current']['stale'])
+            browser.close()
+
+    def test_mobile_rtl_drawer_and_project_navigation(self):
+        if os.getenv('IW_BROWSER_TEST') != '1':
+            self.skipTest('Set IW_BROWSER_TEST=1 to run browser smoke tests')
+        from playwright.sync_api import expect, sync_playwright
+
+        self.request('/api/import', self.fixture)
+        with sync_playwright() as browser_api:
+            browser = browser_api.chromium.launch(channel=os.getenv('IW_BROWSER_CHANNEL') or None)
+            page = browser.new_page(viewport={'width': 390, 'height': 844})
+            page.set_default_timeout(6000)
+            page.goto(self.origin)
+            sidebar = page.locator('#workspace-sidebar')
+            menu = page.locator('#mobile-menu')
+            dismiss = page.locator('#drawer-dismiss')
+            expect(sidebar).to_be_hidden()
+
+            menu.click()
+            expect(menu).to_have_attribute('aria-expanded', 'true')
+            expect(dismiss).to_be_focused()
+            expect(page.locator('.main')).to_have_attribute('inert', '')
+            dismiss.click()
+            expect(menu).to_be_focused()
+
+            menu.click()
+            page.keyboard.press('Escape')
+            expect(menu).to_be_focused()
+            expect(sidebar).to_be_hidden()
+
+            menu.click()
+            sidebar.evaluate("el => Promise.all(el.getAnimations().map(animation => animation.finished))")
+            bounds = sidebar.bounding_box()
+            self.assertAlmostEqual(bounds['x'] + bounds['width'], 390, delta=1)
+            page.locator('#drawer-backdrop').click(position={'x': 12, 'y': 80})
+            expect(menu).to_be_focused()
+
+            menu.click()
+            page.locator('[data-nav="trace"]').click()
+            expect(menu).to_have_attribute('aria-expanded', 'false')
+            expect(page.locator('#project-picker-search')).to_be_focused()
+            page.locator('#project-picker-list button').click()
+            expect(page.locator('#trace-result tbody tr')).to_have_count(2)
+            expect(page.locator('[data-nav="trace"]')).to_have_attribute('aria-current', 'page')
+            expect(page.locator('#contract-version')).to_have_text('v1')
+
+            menu.click()
+            page.set_viewport_size({'width': 1440, 'height': 940})
+            expect(menu).to_be_hidden()
+            expect(sidebar).to_be_visible()
+            self.assertFalse(page.locator('.main').evaluate('el => el.inert'))
+            self.assertFalse(sidebar.evaluate('el => el.inert'))
+            self.assertGreater(sidebar.bounding_box()['x'], page.locator('.main').bounding_box()['x'])
+            browser.close()
+
+    def test_workspace_ai_setup_before_project_evaluation(self):
+        if os.getenv('IW_BROWSER_TEST') != '1':
+            self.skipTest('Set IW_BROWSER_TEST=1 to run browser smoke tests')
+        from playwright.sync_api import expect, sync_playwright
+
+        with sync_playwright() as browser_api, patch.object(ai_provider, 'AI_SESSION_PROVIDER',None):
+            browser=browser_api.chromium.launch(channel=os.getenv('IW_BROWSER_CHANNEL') or None)
+            page=browser.new_page()
+            page.set_default_timeout(6000)
+            page.on('dialog',lambda dialog:dialog.accept())
+            page.goto(self.origin)
+            page.locator('.sidebar [data-ai-settings]').click()
+            expect(page.locator('#ai-settings-dialog')).to_be_visible()
+            page.fill('#ai-settings-base','http://127.0.0.1:9999/v1')
+            page.fill('#ai-settings-model','workspace-fixture')
+            page.fill('#ai-settings-key','workspace-fixture-key')
+            page.locator('#ai-settings-form button[type=submit]').click()
+            expect(page.locator('#ai-settings-feedback')).to_contain_text('ذخیره شد')
+            expect(page.locator('#ai-settings-key')).to_have_value('')
+            self.assertEqual([],self.request('/api/projects'))
+            with patch.object(ai_provider, 'ask_provider',return_value={'ok':True}) as provider:
+                page.click('#ai-settings-test')
+                expect(page.locator('#ai-settings-feedback')).to_contain_text('پاسخ معتبر')
+                self.assertEqual(ai_provider.AI_TEST_REQUEST,json.loads(provider.call_args.args[2])['messages'][0]['content'])
+            page.press('#ai-settings-dialog','Escape')
+
+            project=self.request('/api/import',self.fixture)
+            page.reload()
+            page.locator('[data-pid]').first.click()
+            page.locator('[data-nav="ai-review"]').click()
+            expect(page.locator('#ai-provider')).to_contain_text('workspace-fixture')
+            page.fill('#ai-focus','Review data boundaries')
+            page.check('#ai-include-evidence')
+            page.click('#ai-preview')
+            expect(page.locator('#ai-preview-data')).to_contain_text('Review data boundaries')
+            expect(page.locator('#ai-preview-data')).to_contain_text('reported_evidence_counts')
+            expect(page.locator('#ai-preview-data')).not_to_contain_text('workspace-fixture-key')
+            self.assertEqual([],self.request('/api/projects/'+project['id']+'/ai-review')['reports'])
             browser.close()

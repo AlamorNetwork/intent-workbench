@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Split the Python server into feature modules and keep `python server.py` as its entry point.
+- Refresh the Persian workspace with right-to-left navigation, a mobile drawer, and version and approval badges for recent projects.
+- Open saved projects from a searchable picker and connect home shortcuts to project tools.
+- Import existing project folders as drafts and apply follow-up JSON updates from inside a project.
+- Configure optional AI reviews from workspace settings and confirm the exact preview before sending.
+- Add Engineering Atlas for offline catalog lookup and advisory engineering sidecars.
+
 ## 1.0.2
 
 - Preview and merge a JSON update from the open project. Retain the previous version, existing records, protected requirement content and execution evidence.

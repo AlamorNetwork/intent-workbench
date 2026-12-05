@@ -14,6 +14,29 @@ contains project storage and any available referenced images. Keep it private
 and extract it into a separate standardized project directory when recovering
 a backup. Ordinary schema JSON and handoff ZIPs are the portable formats.
 
+## Import an existing project folder
+
+Choose **Import from project folder** in the sidebar and select the project
+root using the browser folder chooser. Review the files read and confirm to
+create a new draft.
+
+If the folder contains `PROJECT_CONTEXT.json`, Workbench validates and imports
+the portable contract. For a Workbench export with a reference map, it also
+imports mapped local PNG, JPG, GIF and WebP images within the attachment
+budget. Missing or oversized assets appear in the preview.
+
+For other folders, Workbench reads up to 6,000 bytes from each recognized
+Markdown document. It stores them in project notes and lists recognized
+configuration filenames and common folders in technical context. This flow
+does not read source code, environment files, dependency contents or Git
+metadata. It creates a draft without inferred requirements and makes no AI
+requests.
+
+After import, open **Update this project with JSON** to merge a follow-up
+contract into that draft. Select **Install in project folder** to export the
+updated contract into the same folder when ready. Browser write permission
+is requested at that step.
+
 ## Update an existing contract with JSON
 
 Open the saved project and choose **Update this project with JSON** from the project overview. The sidebar **Import JSON** action always creates a new project.
@@ -41,21 +64,34 @@ an external project folder are retained.
 
 ## Optional AI review
 
-Configure `IW_AI_MODEL`, `IW_AI_API_KEY`, and optionally `IW_AI_BASE_URL`
-in the environment that starts `python server.py`. Supply the provider's
-OpenAI-compatible API base URL (normally ending in /v1). Only HTTPS and an
-explicit loopback HTTP port are accepted. Keep the key in your local secret
-environment. The Workbench HTTP listener binds to 127.0.0.1. Requests use the configured
-destination and redirects are disabled.
+Open **AI connection settings** from the sidebar, even before choosing a
+project. Provide the OpenAI-compatible Chat Completions base URL, model ID
+and API key. The key is optional for an explicitly addressed loopback
+provider. The workspace connection is reused by project reviews until
+the server restarts or the temporary connection is cleared.
 
-Save the project, choose fields to redact, and review the exact contract
-text and image list. Vision requires a compatible model and explicit image
-selection. The limit is three attached images of 2 MiB each and 512 KiB of
-contract text. URL-only references are unverified. Confirm to submit the
-preview. Ratings and draft suggestions are advisory, distinct from Preflight.
-Weights are set per review, and N/A dimensions are excluded from the overall
-rating. The ten latest reports and their decisions are stored locally.
-Draft suggestions stay in their report until you edit the contract yourself.
+The connection test sends a synthetic message and no project data. As an
+alternative to the in-memory UI settings, configure `IW_AI_MODEL`,
+`IW_AI_API_KEY` and optionally `IW_AI_BASE_URL` in the server environment.
+The Workbench listener stays on loopback. Outbound providers require HTTPS
+or an explicit loopback HTTP port. Redirects are disabled.
+
+Save the project and choose which sections and images to include. You may
+add a review focus, evidence counts by requirement, and a summary of the
+current Atlas decisions. Evidence counts omit raw logs, artifacts and
+source notes. Atlas context requires a current, non-stale report. None of
+these optional items is sent until selected and confirmed.
+
+Preview shows the exact outgoing JSON, with only image bytes omitted. Each
+selected image is represented by its MIME type, size and SHA-256 digest.
+Up to three attached images of 2 MiB each and 512 KiB of text are allowed.
+URL-only images stay unverified. Consent applies to the previewed data,
+provider and credentials. A change to them requires a fresh preview.
+
+Ratings and draft suggestions are advisory. Review weights are set per
+request, and N/A dimensions are excluded from the weighted score. Reports
+and decisions are stored locally. The provider key stays in server memory
+and is not part of project files, exports or preview responses.
 
 ## Acceptance evidence format
 
@@ -66,7 +102,7 @@ include task_id and type. Status values are pass, fail, blocked, not_run, and
 unverified. Include the observed result in description to count pass or fail
 as a reported result. An artifact-only pass or fail appears as unverified.
 
-Example with a deliberately unexecuted test. Replace the IDs with an existing linked requirement and journey in your project:
+Example for the included contract, with a deliberately unexecuted test:
 
 ```json
 [

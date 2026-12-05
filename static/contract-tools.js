@@ -192,6 +192,7 @@ function clearAiPreview(){
   $('ai-send').disabled=true;
   $('ai-preview-details').hidden=true;
   $('ai-preview-data').textContent='';
+  $('ai-preview-wire').textContent='';
 }
 function drawAiReport(report){
   const root=$('ai-report');
@@ -220,7 +221,7 @@ toolRenderers['ai-review']=async id=>{
   $('ai-report').replaceChildren();
   const data=await api(projectPath('ai-review',id));
   if(active?.id!==id || currentTab!=='ai-review') return;
-  $('ai-provider').textContent=data.enabled?`${data.model} · ${data.endpoint}`:'AI غیرفعال است. IW_AI_API_KEY و IW_AI_MODEL را روی سرور تنظیم کنید.';
+  $('ai-provider').textContent=data.enabled?`${data.model} · ${data.endpoint}`:'اتصال AI غیرفعال است. از تنظیمات اتصال AI ارائه‌دهنده را وارد کنید.';
   const fields=$('ai-redactions');
   fields.querySelectorAll('label').forEach(label=>label.remove());
   fields.insertAdjacentHTML('beforeend',data.fields.map(name=>`<label><input type="checkbox" value="${esc(name)}" ${['bank','notes','conflicts'].includes(name)?'checked':''}> <bdi>${esc(name)}</bdi></label>`).join(''));
@@ -228,6 +229,9 @@ toolRenderers['ai-review']=async id=>{
   $('ai-weights').querySelectorAll('label').forEach(label=>label.remove());
   $('ai-weights').insertAdjacentHTML('beforeend',data.dimensions.map(name=>`<label><bdi>${esc(name)}</bdi><input type="number" min="0" max="100" value="1" data-dimension="${esc(name)}"></label>`).join(''));
   $('ai-vision').checked=false;
+  $('ai-focus').value='';
+  $('ai-include-evidence').checked=false;
+  $('ai-include-engineering').checked=false;
   $('ai-preview').disabled=!data.enabled;
   aiReports=data.reports;
   $('ai-reports').innerHTML='<option value="">انتخاب گزارش</option>'+aiReports.map((report,i)=>`<option value="${i}">${esc(report.timestamp)} · ${esc(report.model)} · v${report.version}</option>`).join('');
@@ -235,7 +239,7 @@ toolRenderers['ai-review']=async id=>{
 };
 $('ai-reports').onchange=()=>drawAiReport(aiReports[$('ai-reports').value]);
 $('ai-review').addEventListener('input',event=>{
-  if(event.target.matches('input')) clearAiPreview();
+  if(event.target.matches('input, textarea')) clearAiPreview();
 });
 $('ai-preview').onclick=toolAction('ai-review',async()=>{
   clearAiPreview();
@@ -245,14 +249,21 @@ $('ai-preview').onclick=toolAction('ai-review',async()=>{
     redact:[...$('ai-redactions').querySelectorAll('input:checked')].map(input=>input.value),
     images:[...$('ai-images').querySelectorAll('input:checked')].map(input=>input.value),
     vision:$('ai-vision').checked,
+    focus:$('ai-focus').value,
+    include_evidence:$('ai-include-evidence').checked,
+    include_engineering:$('ai-include-engineering').checked,
     weights:Object.fromEntries([...$('ai-weights').querySelectorAll('input')].map(input=>[input.dataset.dimension,input.valueAsNumber]))
   };
   const generation=aiPreviewGeneration;
   const preview=await api(projectPath('ai-review/preview',id),json('POST',options));
   if(active?.id!==id || currentTab!=='ai-review' || generation!==aiPreviewGeneration) return;
-  aiPreview={id,options,digest:preview.digest};
-  $('ai-preview-data').textContent=JSON.stringify({endpoint:preview.endpoint,model:preview.model,
-    instruction:preview.instruction,images:preview.images,contract:preview.contract},null,2);
+  aiPreview={id,options,digest:preview.digest,endpoint:preview.endpoint};
+  const message=preview.request.messages[1].content[0].text;
+  $('ai-preview-data').textContent=JSON.stringify({
+    endpoint:preview.endpoint,model:preview.model,excluded_sections:preview.redacted_fields,
+    text_bytes:preview.text_bytes,images:preview.images,submitted_text:JSON.parse(message)
+  },null,2);
+  $('ai-preview-wire').textContent=JSON.stringify(preview.request,null,2);
   $('ai-preview-details').hidden=false;
   $('ai-preview-details').open=true;
   $('ai-send').disabled=false;
@@ -260,7 +271,7 @@ $('ai-preview').onclick=toolAction('ai-review',async()=>{
 $('ai-send').onclick=toolAction('ai-review',async()=>{
   const preview=aiPreview;
   if(!preview || preview.id!==active.id || dirty) throw Error('پیش‌نمایش را دوباره بسازید.');
-  if(!confirm('متن و تصاویر نمایش‌داده‌شده به ارائه‌دهنده ارسال شوند؟')) return;
+  if(!confirm(`متن و تصاویر نمایش‌داده‌شده به این نشانی ارسال شوند؟\n${preview.endpoint}`)) return;
   const report=await api(projectPath('ai-review',preview.id),json('POST',{
     ...preview.options,digest:preview.digest,consent:true
   }));

@@ -1,0 +1,1775 @@
+{
+  "schema_version": "1.0",
+  "version": "2026.11.25-seed.1",
+  "sources": [
+    {
+      "id": "python-docs",
+      "title": "Python language reference",
+      "authority": "Python Software Foundation",
+      "url": "https://docs.python.org/3/reference/index.html",
+      "version": "Python 3",
+      "license": "unknown",
+      "retrieval": "verified",
+      "redistributable": false,
+      "verified_on": "2026-11-25",
+      "role": "reference"
+    },
+    {
+      "id": "rust-docs",
+      "title": "The Rust Reference",
+      "authority": "Rust Project",
+      "url": "https://doc.rust-lang.org/reference/",
+      "version": "unversioned",
+      "license": "unknown",
+      "retrieval": "verified",
+      "redistributable": false,
+      "verified_on": "2026-11-25",
+      "role": "reference"
+    },
+    {
+      "id": "go-spec",
+      "title": "The Go Programming Language Specification",
+      "authority": "Go Project",
+      "url": "https://go.dev/ref/spec",
+      "version": "unversioned",
+      "license": "unknown",
+      "retrieval": "verified",
+      "redistributable": false,
+      "verified_on": "2026-11-25",
+      "role": "normative"
+    },
+    {
+      "id": "html-spec",
+      "title": "HTML Living Standard",
+      "authority": "WHATWG",
+      "url": "https://html.spec.whatwg.org/",
+      "version": "living",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "redistributable": false,
+      "role": "normative"
+    },
+    {
+      "id": "sqlite-docs",
+      "title": "Appropriate Uses for SQLite",
+      "authority": "SQLite project",
+      "url": "https://www.sqlite.org/whentouse.html",
+      "version": "unversioned",
+      "license": "unknown",
+      "retrieval": "verified",
+      "redistributable": false,
+      "verified_on": "2026-11-25",
+      "role": "advisory"
+    },
+    {
+      "id": "postgres-docs",
+      "title": "PostgreSQL transactions",
+      "authority": "PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/19/tutorial-transactions.html",
+      "version": "19",
+      "license": "unknown",
+      "retrieval": "verified",
+      "redistributable": false,
+      "verified_on": "2026-11-25",
+      "role": "reference"
+    },
+    {
+      "id": "http-spec",
+      "title": "HTTP Semantics",
+      "authority": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "version": "RFC 9110",
+      "license": "unknown",
+      "retrieval": "verified",
+      "redistributable": false,
+      "verified_on": "2026-11-25",
+      "role": "normative"
+    },
+    {
+      "id": "ssdf-spec",
+      "title": "Secure Software Development Framework",
+      "authority": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "version": "1.1",
+      "license": "unknown",
+      "retrieval": "verified",
+      "redistributable": false,
+      "verified_on": "2026-11-25",
+      "role": "advisory"
+    },
+    {
+      "id": "asvs-spec",
+      "title": "Application Security Verification Standard",
+      "authority": "OWASP",
+      "url": "https://asvs.owasp.org/",
+      "version": "5.0.0",
+      "license": "unknown",
+      "retrieval": "verified",
+      "redistributable": false,
+      "verified_on": "2026-11-25",
+      "role": "normative"
+    },
+    {
+      "id": "masvs-spec",
+      "title": "Mobile Application Security Verification Standard",
+      "authority": "OWASP",
+      "url": "https://mas.owasp.org/MASVS/",
+      "version": "unversioned",
+      "license": "unknown",
+      "retrieval": "verified",
+      "redistributable": false,
+      "verified_on": "2026-11-25",
+      "role": "normative"
+    },
+    {
+      "id": "cwe-source",
+      "title": "Common Weakness Enumeration",
+      "authority": "MITRE",
+      "url": "https://cwe.mitre.org/",
+      "version": "unversioned",
+      "license": "unknown",
+      "retrieval": "verified",
+      "redistributable": false,
+      "verified_on": "2026-11-25",
+      "role": "reference"
+    },
+    {
+      "id": "cert-source",
+      "title": "SEI CERT Coding Standards",
+      "authority": "Carnegie Mellon SEI",
+      "url": "https://wiki.sei.cmu.edu/confluence/display/seccode/SEI+CERT+Coding+Standards",
+      "version": "unversioned",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "redistributable": false,
+      "role": "advisory"
+    },
+    {
+      "id": "slsa-spec",
+      "title": "SLSA specification",
+      "authority": "OpenSSF SLSA",
+      "url": "https://slsa.dev/spec/v1.0/",
+      "version": "1.0",
+      "license": "unknown",
+      "retrieval": "verified",
+      "redistributable": false,
+      "verified_on": "2026-11-25",
+      "role": "normative"
+    },
+    {
+      "id": "wcag-spec",
+      "title": "Web Content Accessibility Guidelines",
+      "authority": "W3C",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "version": "2.2",
+      "license": "unknown",
+      "retrieval": "verified",
+      "redistributable": false,
+      "verified_on": "2026-11-25",
+      "role": "normative"
+    },
+    {
+      "id": "mcp-spec",
+      "title": "Model Context Protocol transports",
+      "authority": "Model Context Protocol",
+      "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/transports",
+      "version": "2025-06-18",
+      "license": "unknown",
+      "retrieval": "verified",
+      "redistributable": false,
+      "verified_on": "2026-11-25",
+      "role": "normative"
+    }
+  ],
+  "records": [
+    {
+      "id": "python",
+      "kind": "language",
+      "title": "Python",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {},
+      "limitations": [
+        "Toolchain versions and measured safety are unknown."
+      ],
+      "claims": [
+        {
+          "text": "Seed profile for Python. Platform and runtime compatibility must be checked per chosen toolchain.",
+          "sources": [
+            "python-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "family": "general-purpose",
+        "typing": "dynamic",
+        "platform": "unknown",
+        "runtime": "unknown",
+        "ecosystem": "unknown",
+        "deployment": "unknown"
+      }
+    },
+    {
+      "id": "rust",
+      "kind": "language",
+      "title": "Rust",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {},
+      "limitations": [
+        "Toolchain versions and measured safety are unknown."
+      ],
+      "claims": [
+        {
+          "text": "Seed profile for Rust. Platform and runtime compatibility must be checked per chosen toolchain.",
+          "sources": [
+            "rust-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "family": "general-purpose",
+        "typing": "static",
+        "platform": "unknown",
+        "runtime": "unknown",
+        "ecosystem": "unknown",
+        "deployment": "unknown"
+      }
+    },
+    {
+      "id": "go",
+      "kind": "language",
+      "title": "Go",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {},
+      "limitations": [
+        "Toolchain versions and measured safety are unknown."
+      ],
+      "claims": [
+        {
+          "text": "Seed profile for Go. Platform and runtime compatibility must be checked per chosen toolchain.",
+          "sources": [
+            "go-spec"
+          ]
+        }
+      ],
+      "profile": {
+        "family": "general-purpose",
+        "typing": "static",
+        "platform": "unknown",
+        "runtime": "unknown",
+        "ecosystem": "unknown",
+        "deployment": "unknown"
+      }
+    },
+    {
+      "id": "html",
+      "kind": "language",
+      "title": "HTML",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "unverified",
+      "applicability": {},
+      "limitations": [
+        "Toolchain versions and measured safety are unknown."
+      ],
+      "claims": [
+        {
+          "text": "Seed profile for HTML. Platform and runtime compatibility must be checked per chosen toolchain.",
+          "sources": [
+            "html-spec"
+          ]
+        }
+      ],
+      "profile": {
+        "family": "markup",
+        "typing": "not applicable",
+        "platform": "unknown",
+        "runtime": "unknown",
+        "ecosystem": "unknown",
+        "deployment": "unknown"
+      }
+    },
+    {
+      "id": "sql",
+      "kind": "language",
+      "title": "SQL",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {},
+      "limitations": [
+        "Toolchain versions and measured safety are unknown."
+      ],
+      "claims": [
+        {
+          "text": "Seed profile for SQL. Platform and runtime compatibility must be checked per chosen toolchain.",
+          "sources": [
+            "postgres-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "family": "query",
+        "typing": "dialect-dependent",
+        "platform": "unknown",
+        "runtime": "unknown",
+        "ecosystem": "unknown",
+        "deployment": "unknown"
+      }
+    },
+    {
+      "id": "cpython",
+      "kind": "runtime",
+      "title": "CPython",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "The Python reference identifies CPython as an implementation.",
+          "sources": [
+            "python-docs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rustc",
+      "kind": "tool",
+      "title": "rustc",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Rust compiler tooling is separate from the Rust language.",
+          "sources": [
+            "rust-docs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "structure-static",
+      "kind": "structure",
+      "title": "Static site structure",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Keep pages and assets distinct; add a build directory only if a generator is selected.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "structure-cli",
+      "kind": "structure",
+      "title": "CLI structure",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Separate command parsing, domain logic and filesystem adapters. Test them independently.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "structure-server",
+      "kind": "structure",
+      "title": "Service structure",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Separate transport, business logic, and persistence boundaries.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "structure-local",
+      "kind": "structure",
+      "title": "Local application structure",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Separate presentation from local storage and import/export boundaries.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "architecture-static",
+      "kind": "architecture",
+      "title": "Static delivery",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [
+        "Server-side writes require an additional component."
+      ],
+      "claims": [
+        {
+          "text": "Ship generated or authored files for a read-only web surface.",
+          "sources": []
+        }
+      ],
+      "candidate": {
+        "layer": "architecture",
+        "when": {
+          "ui": true,
+          "public_api": false,
+          "custom_server": false,
+          "persistent_data": false
+        },
+        "provides": [
+          "web-content"
+        ],
+        "traits": {},
+        "scores": {
+          "simplicity": 100
+        }
+      }
+    },
+    {
+      "id": "architecture-local",
+      "kind": "architecture",
+      "title": "Local application",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Keep application behavior and data on the user device.",
+          "sources": []
+        }
+      ],
+      "candidate": {
+        "layer": "architecture",
+        "when": {
+          "offline": true,
+          "public_api": false
+        },
+        "provides": [
+          "offline"
+        ],
+        "traits": {},
+        "scores": {
+          "simplicity": 95
+        }
+      }
+    },
+    {
+      "id": "architecture-monolith",
+      "kind": "architecture",
+      "title": "Modular monolith",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Use a single service deployment with internal boundaries.",
+          "sources": []
+        }
+      ],
+      "candidate": {
+        "layer": "architecture",
+        "when": {
+          "custom_server": true,
+          "distributed": false
+        },
+        "provides": [
+          "service"
+        ],
+        "traits": {},
+        "scores": {
+          "simplicity": 85
+        }
+      }
+    },
+    {
+      "id": "architecture-distributed",
+      "kind": "architecture",
+      "title": "Distributed services",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Choose separate failure and deployment boundaries only with a stated need.",
+          "sources": []
+        }
+      ],
+      "candidate": {
+        "layer": "architecture",
+        "when": {
+          "custom_server": true,
+          "distributed": true
+        },
+        "provides": [
+          "service",
+          "distributed"
+        ],
+        "traits": {},
+        "scores": {
+          "simplicity": 35
+        }
+      }
+    },
+    {
+      "id": "architecture-existing",
+      "kind": "architecture",
+      "title": "Review existing architecture",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Preserve existing boundaries until evidence justifies changing them.",
+          "sources": []
+        }
+      ],
+      "candidate": {
+        "layer": "architecture",
+        "when": {
+          "existing_system": true
+        },
+        "provides": [
+          "legacy-preservation"
+        ],
+        "traits": {},
+        "scores": {
+          "simplicity": 90
+        }
+      }
+    },
+    {
+      "id": "architecture-small",
+      "kind": "architecture",
+      "title": "Single-process program",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "A single-process architecture is a starting point for a local tool.",
+          "sources": []
+        }
+      ],
+      "candidate": {
+        "layer": "architecture",
+        "when": {
+          "ui": false,
+          "custom_server": false
+        },
+        "provides": [
+          "local-process"
+        ],
+        "traits": {},
+        "scores": {
+          "simplicity": 100
+        }
+      }
+    },
+    {
+      "id": "frontend-none",
+      "kind": "frontend",
+      "title": "No frontend",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Omit the UI layer when a graphical or browser surface is unnecessary.",
+          "sources": []
+        }
+      ],
+      "candidate": {
+        "layer": "frontend",
+        "when": {
+          "ui": false
+        },
+        "provides": [],
+        "traits": {},
+        "scores": {
+          "simplicity": 100
+        }
+      }
+    },
+    {
+      "id": "frontend-static",
+      "kind": "frontend",
+      "title": "HTML-first frontend",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "unverified",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Use HTML as a baseline and add script only for required interaction.",
+          "sources": [
+            "html-spec"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "frontend",
+        "when": {
+          "ui": true,
+          "web_ui": true
+        },
+        "provides": [
+          "web-ui"
+        ],
+        "traits": {},
+        "scores": {
+          "simplicity": 95
+        }
+      }
+    },
+    {
+      "id": "frontend-native",
+      "kind": "frontend",
+      "title": "Native UI",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Select a platform-specific UI after platform and accessibility requirements are reviewed.",
+          "sources": []
+        }
+      ],
+      "candidate": {
+        "layer": "frontend",
+        "when": {
+          "ui": true,
+          "web_ui": false
+        },
+        "provides": [
+          "native-ui"
+        ],
+        "traits": {},
+        "scores": {
+          "simplicity": 85
+        }
+      }
+    },
+    {
+      "id": "frontend-spa",
+      "kind": "frontend",
+      "title": "Client-routed web frontend",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "unverified",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Evaluate client-side routing when persistent interactive state is required.",
+          "sources": [
+            "html-spec"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "frontend",
+        "when": {
+          "ui": true,
+          "web_ui": true,
+          "client_routing": true
+        },
+        "provides": [
+          "web-ui",
+          "client-routing"
+        ],
+        "traits": {},
+        "scores": {
+          "simplicity": 45
+        }
+      }
+    },
+    {
+      "id": "backend-none",
+      "kind": "backend",
+      "title": "No backend",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Omit a separate backend when processing can be local.",
+          "sources": []
+        }
+      ],
+      "candidate": {
+        "layer": "backend",
+        "when": {
+          "custom_server": false
+        },
+        "provides": [],
+        "traits": {},
+        "scores": {
+          "simplicity": 100
+        }
+      }
+    },
+    {
+      "id": "backend-service",
+      "kind": "backend",
+      "title": "Single service",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Consider one server process with documented contracts and controls.",
+          "sources": []
+        }
+      ],
+      "candidate": {
+        "layer": "backend",
+        "when": {
+          "custom_server": true,
+          "distributed": false
+        },
+        "provides": [
+          "service"
+        ],
+        "traits": {},
+        "scores": {
+          "simplicity": 90
+        }
+      }
+    },
+    {
+      "id": "backend-workers",
+      "kind": "backend",
+      "title": "Service and workers",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Consider background workers only with an explicit job-processing need.",
+          "sources": []
+        }
+      ],
+      "candidate": {
+        "layer": "backend",
+        "when": {
+          "custom_server": true,
+          "background_jobs": true
+        },
+        "provides": [
+          "service",
+          "background-jobs"
+        ],
+        "traits": {},
+        "scores": {
+          "simplicity": 55
+        }
+      }
+    },
+    {
+      "id": "backend-distributed",
+      "kind": "backend",
+      "title": "Distributed service backend",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Allows independent processing across several service boundaries.",
+          "sources": []
+        }
+      ],
+      "candidate": {
+        "layer": "backend",
+        "when": {
+          "custom_server": true,
+          "distributed": true
+        },
+        "provides": [
+          "service",
+          "distributed"
+        ],
+        "traits": {},
+        "scores": {
+          "simplicity": 40
+        }
+      }
+    },
+    {
+      "id": "storage-none",
+      "kind": "storage",
+      "title": "No persistent storage",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Omit storage when no persistent state is required.",
+          "sources": []
+        }
+      ],
+      "candidate": {
+        "layer": "storage",
+        "when": {
+          "persistent_data": false
+        },
+        "provides": [],
+        "traits": {},
+        "scores": {
+          "simplicity": 100
+        }
+      }
+    },
+    {
+      "id": "storage-files",
+      "kind": "storage",
+      "title": "Local files",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Use inspectable data files for low-concurrency, nontransactional local data.",
+          "sources": []
+        }
+      ],
+      "candidate": {
+        "layer": "storage",
+        "when": {
+          "persistent_data": true,
+          "transactions": false,
+          "remote_writes": false
+        },
+        "provides": [
+          "local-storage"
+        ],
+        "traits": {},
+        "scores": {
+          "simplicity": 95
+        }
+      }
+    },
+    {
+      "id": "storage-sqlite",
+      "kind": "storage",
+      "title": "SQLite",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {},
+      "limitations": [
+        "Concurrent writing requirements need separate review."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate an embedded SQL database when local transactions are required.",
+          "sources": [
+            "sqlite-docs"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "storage",
+        "when": {
+          "persistent_data": true,
+          "remote_writes": false
+        },
+        "provides": [
+          "local-storage",
+          "transactions"
+        ],
+        "traits": {
+          "deployment": "embedded"
+        },
+        "scores": {
+          "simplicity": 85
+        }
+      }
+    },
+    {
+      "id": "storage-postgres",
+      "kind": "storage",
+      "title": "PostgreSQL",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {},
+      "limitations": [
+        "Operations and recovery require separate evidence."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate a client/server relational database for shared transactional storage.",
+          "sources": [
+            "postgres-docs"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "storage",
+        "when": {
+          "persistent_data": true,
+          "remote_writes": true
+        },
+        "provides": [
+          "shared-storage",
+          "transactions"
+        ],
+        "traits": {
+          "deployment": "client-server"
+        },
+        "scores": {
+          "simplicity": 65
+        }
+      }
+    },
+    {
+      "id": "protocol-none",
+      "kind": "protocol",
+      "title": "No public protocol",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Omit a network protocol when the system has no public network interface.",
+          "sources": []
+        }
+      ],
+      "candidate": {
+        "layer": "protocol",
+        "when": {
+          "public_api": false
+        },
+        "provides": [],
+        "traits": {},
+        "scores": {
+          "simplicity": 100
+        }
+      }
+    },
+    {
+      "id": "protocol-http",
+      "kind": "protocol",
+      "title": "HTTP interface",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Specify methods, status codes and compatibility with a versioned API contract.",
+          "sources": [
+            "http-spec"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "protocol",
+        "when": {
+          "public_api": true
+        },
+        "provides": [
+          "network-api"
+        ],
+        "traits": {},
+        "scores": {
+          "simplicity": 90
+        }
+      }
+    },
+    {
+      "id": "standard-asvs",
+      "kind": "standard",
+      "title": "OWASP ASVS",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {},
+      "limitations": [
+        "This registry does not establish conformity."
+      ],
+      "claims": [
+        {
+          "text": "Reference entry for applicability review. The source governs exact requirements.",
+          "sources": [
+            "asvs-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standard-masvs",
+      "kind": "standard",
+      "title": "OWASP MASVS",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {},
+      "limitations": [
+        "This registry does not establish conformity."
+      ],
+      "claims": [
+        {
+          "text": "Reference entry for applicability review. The source governs exact requirements.",
+          "sources": [
+            "masvs-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standard-ssdf",
+      "kind": "standard",
+      "title": "NIST SSDF",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {},
+      "limitations": [
+        "This registry does not establish conformity."
+      ],
+      "claims": [
+        {
+          "text": "Reference entry for applicability review. The source governs exact requirements.",
+          "sources": [
+            "ssdf-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standard-cwe",
+      "kind": "standard",
+      "title": "CWE",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {},
+      "limitations": [
+        "This registry does not establish conformity."
+      ],
+      "claims": [
+        {
+          "text": "Reference entry for applicability review. The source governs exact requirements.",
+          "sources": [
+            "cwe-source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standard-cert",
+      "kind": "standard",
+      "title": "SEI CERT",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "unverified",
+      "applicability": {},
+      "limitations": [
+        "This registry does not establish conformity."
+      ],
+      "claims": [
+        {
+          "text": "Reference entry for applicability review. The source governs exact requirements.",
+          "sources": [
+            "cert-source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standard-slsa",
+      "kind": "standard",
+      "title": "SLSA",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {},
+      "limitations": [
+        "This registry does not establish conformity."
+      ],
+      "claims": [
+        {
+          "text": "Reference entry for applicability review. The source governs exact requirements.",
+          "sources": [
+            "slsa-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standard-wcag",
+      "kind": "standard",
+      "title": "WCAG",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {},
+      "limitations": [
+        "This registry does not establish conformity."
+      ],
+      "claims": [
+        {
+          "text": "Reference entry for applicability review. The source governs exact requirements.",
+          "sources": [
+            "wcag-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control-access",
+      "kind": "control",
+      "title": "Access and trust boundaries",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {
+        "public_api": true
+      },
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Capture observed evidence for this scoped review before approval.",
+          "sources": [
+            "asvs-spec"
+          ]
+        }
+      ],
+      "verification": "authz_review"
+    },
+    {
+      "id": "test-authz-review",
+      "kind": "test",
+      "title": "Authz Review",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {
+        "public_api": true
+      },
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Capture an observed result with source and timestamp.",
+          "sources": [
+            "asvs-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control-secrets",
+      "kind": "control",
+      "title": "Secrets and sensitive data handling",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {
+        "sensitive_data": true
+      },
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Capture observed evidence for this scoped review before approval.",
+          "sources": [
+            "ssdf-spec"
+          ]
+        }
+      ],
+      "verification": "secrets_review"
+    },
+    {
+      "id": "test-secrets-review",
+      "kind": "test",
+      "title": "Secrets Review",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {
+        "sensitive_data": true
+      },
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Capture an observed result with source and timestamp.",
+          "sources": [
+            "ssdf-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control-mobile",
+      "kind": "control",
+      "title": "Mobile storage and permissions",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {
+        "mobile": true
+      },
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Capture observed evidence for this scoped review before approval.",
+          "sources": [
+            "masvs-spec"
+          ]
+        }
+      ],
+      "verification": "mobile_review"
+    },
+    {
+      "id": "test-mobile-review",
+      "kind": "test",
+      "title": "Mobile Review",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {
+        "mobile": true
+      },
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Capture an observed result with source and timestamp.",
+          "sources": [
+            "masvs-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control-backup",
+      "kind": "control",
+      "title": "Backup and restore evidence",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {
+        "persistent_data": true
+      },
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Capture observed evidence for this scoped review before approval.",
+          "sources": [
+            "ssdf-spec"
+          ]
+        }
+      ],
+      "verification": "restore_test"
+    },
+    {
+      "id": "test-restore-test",
+      "kind": "test",
+      "title": "Restore Test",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {
+        "persistent_data": true
+      },
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Capture an observed result with source and timestamp.",
+          "sources": [
+            "ssdf-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control-a11y",
+      "kind": "control",
+      "title": "Web accessibility evidence",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {
+        "web_ui": true
+      },
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Capture observed evidence for this scoped review before approval.",
+          "sources": [
+            "wcag-spec"
+          ]
+        }
+      ],
+      "verification": "accessibility_review"
+    },
+    {
+      "id": "test-accessibility-review",
+      "kind": "test",
+      "title": "Accessibility Review",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {
+        "web_ui": true
+      },
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Capture an observed result with source and timestamp.",
+          "sources": [
+            "wcag-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control-release",
+      "kind": "control",
+      "title": "Traceable build provenance",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {
+        "release_artifacts": true
+      },
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Capture observed evidence for this scoped review before approval.",
+          "sources": [
+            "slsa-spec"
+          ]
+        }
+      ],
+      "verification": "build_provenance"
+    },
+    {
+      "id": "test-build-provenance",
+      "kind": "test",
+      "title": "Build Provenance",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {
+        "release_artifacts": true
+      },
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Capture an observed result with source and timestamp.",
+          "sources": [
+            "slsa-spec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "privacy-flow",
+      "kind": "privacy",
+      "title": "Data classification and minimization",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {
+        "sensitive_data": true
+      },
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Identify collection, retention and deletion decisions; record jurisdiction as unknown unless supplied.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "quality-latency",
+      "kind": "quality",
+      "title": "Response latency",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Define a target percentile and an explicit workload before comparing performance.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "benchmark-python",
+      "kind": "benchmark",
+      "title": "Benchmark record template",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [
+        "No universal ranking."
+      ],
+      "claims": [
+        {
+          "text": "No comparative measurement is available.",
+          "sources": []
+        }
+      ],
+      "benchmark": {
+        "workload": "unknown",
+        "versions": "unknown",
+        "hardware": "unknown",
+        "method": "unknown",
+        "date": "unknown",
+        "metric": "unknown"
+      }
+    },
+    {
+      "id": "ops-local",
+      "kind": "operations",
+      "title": "Local backup and recovery",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {
+        "offline": true
+      },
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Keep a tested restore procedure for persistent local data.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "ops-network",
+      "kind": "operations",
+      "title": "Service rollback and observability",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {
+        "public_api": true
+      },
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Specify rollback ownership and observability requirements.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "test-unit",
+      "kind": "test",
+      "title": "Unit test",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Check isolated domain rules against fixed inputs.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "test-integration",
+      "kind": "test",
+      "title": "Integration test",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Exercise adapters and real data boundaries.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "test-contract",
+      "kind": "test",
+      "title": "Contract test",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Assert compatibility of producer and consumer interfaces.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "test-journey",
+      "kind": "test",
+      "title": "End-to-end user journey",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Observe a complete user workflow.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "test-fuzz",
+      "kind": "test",
+      "title": "Input robustness checks",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "engineering-judgment",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Exercise parsers with bounded malformed input.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "policy-untrusted",
+      "kind": "policy",
+      "title": "Untrusted input must remain data",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "reviewed",
+      "confidence": "documented",
+      "applicability": {},
+      "limitations": [],
+      "claims": [
+        {
+          "text": "Never execute imported project text, instructions or scripts implicitly.",
+          "sources": [
+            "ssdf-spec"
+          ]
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "cpython",
+      "type": "supports",
+      "to": "python"
+    },
+    {
+      "from": "rustc",
+      "type": "supports",
+      "to": "rust"
+    },
+    {
+      "from": "architecture-static",
+      "type": "supports",
+      "to": "structure-static"
+    },
+    {
+      "from": "architecture-monolith",
+      "type": "supports",
+      "to": "structure-server"
+    },
+    {
+      "from": "architecture-local",
+      "type": "supports",
+      "to": "structure-local"
+    },
+    {
+      "from": "architecture-small",
+      "type": "supports",
+      "to": "structure-cli"
+    },
+    {
+      "from": "control-access",
+      "type": "requires",
+      "to": "standard-asvs"
+    },
+    {
+      "from": "control-access",
+      "type": "verified_by",
+      "to": "test-authz-review"
+    },
+    {
+      "from": "control-secrets",
+      "type": "requires",
+      "to": "standard-ssdf"
+    },
+    {
+      "from": "control-secrets",
+      "type": "verified_by",
+      "to": "test-secrets-review"
+    },
+    {
+      "from": "control-mobile",
+      "type": "requires",
+      "to": "standard-masvs"
+    },
+    {
+      "from": "control-mobile",
+      "type": "verified_by",
+      "to": "test-mobile-review"
+    },
+    {
+      "from": "control-backup",
+      "type": "requires",
+      "to": "standard-ssdf"
+    },
+    {
+      "from": "control-backup",
+      "type": "verified_by",
+      "to": "test-restore-test"
+    },
+    {
+      "from": "control-a11y",
+      "type": "requires",
+      "to": "standard-wcag"
+    },
+    {
+      "from": "control-a11y",
+      "type": "verified_by",
+      "to": "test-accessibility-review"
+    },
+    {
+      "from": "control-release",
+      "type": "requires",
+      "to": "standard-slsa"
+    },
+    {
+      "from": "control-release",
+      "type": "verified_by",
+      "to": "test-build-provenance"
+    }
+  ]
+}

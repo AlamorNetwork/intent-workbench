@@ -1,5 +1,8 @@
+import base64
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
+import os
 from pathlib import Path
 import tempfile
 from threading import Thread
@@ -7,9 +10,10 @@ import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
+import urllib.request
 import zipfile
 
-import server
+from workbench import ai_provider, ai_review, handoff, http_server, storage
 
 
 FIXTURE = {
@@ -29,18 +33,18 @@ EVIDENCE = [{'journey_id': 'UAT-001', 'status': 'pass', 'timestamp': '2026-11-25
              'source': 'Local smoke fixture', 'type': 'browser', 'description': 'Observed visible result'}]
 
 # Valid 1-pixel PNG, with no private or external input.
-IMAGE = server.base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/1uoAAAAASUVORK5CYII=')
+IMAGE = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/1uoAAAAASUVORK5CYII=')
 
 
 class HTTPTestCase(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        storage = patch.object(server, 'DATA', Path(temp.name))
-        storage.start()
-        self.addCleanup(storage.stop)
+        data_patch = patch.object(storage, 'DATA', Path(temp.name))
+        data_patch.start()
+        self.addCleanup(data_patch.stop)
         self.fixture = json.loads(json.dumps(FIXTURE))
-        self.http = server.ThreadingHTTPServer(('127.0.0.1', 0), server.Handler)
+        self.http = ThreadingHTTPServer(('127.0.0.1', 0), http_server.Handler)
         thread = Thread(target=self.http.serve_forever, kwargs={'poll_interval': .02}, daemon=True)
         thread.start()
         self.addCleanup(self.http.server_close)
@@ -102,7 +106,7 @@ class ContractWorkflowTests(HTTPTestCase):
         with zipfile.ZipFile(io.BytesIO(self.request(base + '/history/backup'))) as archive:
             self.assertEqual(1, sum(name.startswith('uploads/') for name in archive.namelist()))
         core = []
-        for profile in server.HANDOFF_PROFILES:
+        for profile in handoff.HANDOFF_PROFILES:
             preview = self.request(base + '/handoff?profile=' + profile)
             with zipfile.ZipFile(io.BytesIO(self.request(base + '/export?profile=' + profile))) as archive:
                 self.assertEqual(preview['files'], sorted(archive.namelist()))
@@ -153,7 +157,7 @@ class ContractWorkflowTests(HTTPTestCase):
         install = self.request(base+'/install-manifest')
         self.assertEqual(2,install['version'])
         portable = next(file for file in install['files'] if file['path']=='PROJECT_CONTEXT.json')
-        manifest = json.loads(server.base64.b64decode(portable['data']))
+        manifest = json.loads(base64.b64decode(portable['data']))
         self.assertEqual(3,len(manifest['requirements']))
 
     def test_json_update_rejects_stale_preview_and_keeps_saved_images(self):
@@ -191,7 +195,7 @@ class ContractWorkflowTests(HTTPTestCase):
             with self.assertRaises(HTTPError) as missing:
                 self.request(base+suffix)
             self.assertEqual(404,missing.exception.code)
-        self.assertTrue(server.upload_file(uploaded['id'],filename).is_file())
+        self.assertTrue(storage.upload_file(uploaded['id'],filename).is_file())
         self.request(base+'/restore',{'deleted_at':entry['deleted_at'],'confirm':True})
         self.assertEqual([],self.request('/api/trash'))
         self.assertEqual(uploaded['version'],self.request(base)['version'])
@@ -203,7 +207,7 @@ class ContractWorkflowTests(HTTPTestCase):
         uploaded = self.request(base + '/references', IMAGE, headers={'Content-Type':'image/png'})
         self.request(base + '/history', {'label':'Asset snapshot'})
         snapshot = self.request(base + '/history')[0]
-        server.upload_file(uploaded['id'],uploaded['references'][-1]['filename']).unlink()
+        storage.upload_file(uploaded['id'],uploaded['references'][-1]['filename']).unlink()
         diff = self.request(base + '/history/diff?from=' + snapshot['id'])
         self.assertEqual(['REF-002'],diff['missing_assets'])
         with self.assertRaises(HTTPError) as conflict:
@@ -240,13 +244,13 @@ class ContractWorkflowTests(HTTPTestCase):
         self.request(base + '/references', IMAGE, headers={'Content-Type':'image/png'})
         before = self.request(base + '/json')
         result = {'ratings': {name:{'score':70,'reason':'Observed in supplied fixture'}
-                              for name in server.REVIEW_DIMENSIONS},
+                              for name in ai_review.REVIEW_DIMENSIONS},
                   'findings':[{'id':'REQ-001','severity':'high','detail':'Fixture detail',
                                'recommendation':'Fixture recommendation'}], 'limitations':[]}
         key = 'provider-only-test-credential'
-        with patch.dict(server.os.environ, {'IW_AI_MODEL':'fixture','IW_AI_API_KEY':key,
+        with patch.dict(os.environ, {'IW_AI_MODEL':'fixture','IW_AI_API_KEY':key,
                                              'IW_AI_BASE_URL':'http://127.0.0.1:9999/v1'}):
-            with patch.object(server,'ask_provider',return_value=result) as provider:
+            with patch.object(ai_provider, 'ask_provider',return_value=result) as provider:
                 options = {'images':['REF-002'],'vision':True,'redact':['notes']}
                 preview = self.request(base + '/ai-review/preview',options)
                 self.assertEqual(['REF-002'],[img['id'] for img in preview['images']])
@@ -268,7 +272,7 @@ class ContractWorkflowTests(HTTPTestCase):
         self.assertEqual(before,self.request(base + '/json'))
 class ProviderTransportTests(unittest.TestCase):
     def test_local_provider_transport_and_error_handling(self):
-        class Provider(server.BaseHTTPRequestHandler):
+        class Provider(BaseHTTPRequestHandler):
             def log_message(self, *args):
                 pass
 
@@ -279,7 +283,7 @@ class ProviderTransportTests(unittest.TestCase):
                 self.end_headers()
                 self.wfile.write(self.server.response_body)
 
-        http = server.ThreadingHTTPServer(('127.0.0.1',0),Provider)
+        http = ThreadingHTTPServer(('127.0.0.1',0),Provider)
         thread = Thread(target=http.serve_forever,kwargs={'poll_interval':.02},daemon=True)
         thread.start()
         self.addCleanup(http.server_close)
@@ -289,17 +293,17 @@ class ProviderTransportTests(unittest.TestCase):
         key = 'transport-test-credential'
         http.response_status = 200
         http.response_body = json.dumps({'choices':[{'message':{'content':'{"findings":[]}'}}]}).encode()
-        self.assertEqual({'findings':[]},server.ask_provider(endpoint,key,b'{}'))
+        self.assertEqual({'findings':[]},ai_provider.ask_provider(endpoint,key,b'{}'))
         self.assertEqual(('/v1/chat/completions','Bearer '+key,b'{}'),http.received)
         http.response_body = b'not json'
         with self.assertRaisesRegex(ValueError,'invalid or oversized JSON'):
-            server.ask_provider(endpoint,key,b'{}')
+            ai_provider.ask_provider(endpoint,key,b'{}')
         http.response_status = 503
         http.response_body = key.encode()
         with self.assertRaisesRegex(ValueError,r'^AI provider returned HTTP 503$'):
-            server.ask_provider(endpoint,key,b'{}')
-        with patch.object(server.urllib.request,'build_opener') as opener:
+            ai_provider.ask_provider(endpoint,key,b'{}')
+        with patch.object(urllib.request,'build_opener') as opener:
             opener.return_value.open.side_effect = TimeoutError
             with self.assertRaisesRegex(ValueError,'timed out'):
-                server.ask_provider(endpoint,key,b'{}')
+                ai_provider.ask_provider(endpoint,key,b'{}')
             self.assertEqual(25,opener.return_value.open.call_args.kwargs['timeout'])

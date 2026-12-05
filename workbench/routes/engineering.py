@@ -1,0 +1,78 @@
+"""HTTP endpoints for engineering."""
+
+from urllib.parse import parse_qs, urlparse
+
+from atlas.catalog import digest as atlas_digest
+from atlas.catalog import load_catalog as atlas_load_catalog
+from atlas.catalog import search as atlas_search
+from atlas.engine import build_engineering_contract
+from atlas.engine import decide as atlas_decide
+from atlas.validation import evaluate_policies as atlas_policies
+from atlas.validation import validate_artifacts as atlas_validate_artifacts
+
+from ..atlas_adapter import atlas_current, store_atlas_contract
+from ..contracts import portable_contract
+from ..storage import (
+    MUTATIONS,
+    read_project,
+    read_stored_project,
+    save_project,
+    stored_project_folder,
+)
+
+def get_catalog(request, _match):
+    params=parse_qs(urlparse(request.path).query)
+    catalog=atlas_load_catalog()
+    return request.send(200,{'knowledge_version':catalog['version'],
+                          'records':atlas_search(catalog,params.get('q',[''])[0][:500],params.get('kind',[None])[0]),
+                          'sources':catalog['sources']})
+
+
+def get_sidecar(request, engineering):
+    project=read_project(engineering.group(1))
+    current=atlas_current(project)
+    return request.send(200,{'current':current,'previous':[
+        {'hash':atlas_digest(row),'knowledge':row['knowledge'],'intent_hash':row['intent']['hash']}
+        for row in reversed(project.get('_atlas_revisions',[]))
+    ]})
+
+
+def update_sidecar(request, engineering):
+    data=request.json_body()
+    if not isinstance(data,dict):
+        raise ValueError('Expected engineering options')
+    pid,operation=engineering.groups()
+    with MUTATIONS:
+        folder=stored_project_folder(pid)
+        project=read_stored_project(folder)
+        if operation in ('preview','save'):
+            report=build_engineering_contract(portable_contract(project),data.get('profile'))
+            fingerprint=atlas_digest(report)
+            if operation=='preview':
+                return request.send(200,{'contract':report,'digest':fingerprint})
+            if data.get('confirm') is not True or data.get('digest')!=fingerprint:
+                return request.send(409,{'error':'Confirm a current engineering preview first'})
+        else:
+            current=atlas_current(project)
+            if not current or current['stale']:
+                return request.send(409,{'error':'Generate an engineering report for the current contract first'})
+            report=current['contract']
+            if operation=='validate':
+                return request.send(200,{'artifacts':atlas_validate_artifacts(report,data.get('artifacts',[])),
+                                      'policies':atlas_policies(report,data.get('evidence',[]),data.get('exceptions'))})
+            if data.get('confirm') is not True or data.get('digest')!=current['digest']:
+                return request.send(409,{'error':'Confirm the current engineering report before reviewing'})
+            report=atlas_decide(report,data.get('decision'),data.get('state'),data.get('reason'))
+        store_atlas_contract(project,report)
+        save_project(project,folder)
+    return request.send(200,atlas_current(project))
+
+
+GET = (
+    ('/api/atlas/v1/catalog', get_catalog),
+    ('/api/projects/([a-f0-9]{32})/engineering', get_sidecar),
+)
+
+POST = (
+    ('/api/projects/([a-f0-9]{32})/engineering/(preview|save|review|validate)', update_sidecar),
+)

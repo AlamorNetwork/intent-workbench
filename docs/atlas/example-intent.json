@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.6",
+  "project": {
+    "title": "Static documentation site"
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "Documentation pages",
+      "text": "Publish static documentation.",
+      "acceptance": "A browser can open the documentation pages."
+    }
+  ]
+}
