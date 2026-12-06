@@ -7,6 +7,8 @@ import urllib.request
 from threading import RLock
 from urllib.parse import urlparse
 
+from atlas.vault_acquire import online_allowed
+
 from .common import safe_header_value
 
 DEFAULT_PROVIDER_BASE='https://api.openai.com/v1'
@@ -39,7 +41,14 @@ def local_provider(base):
 
 
 def provider_enabled(key,model,base):
-    return bool(model and (key or local_provider(base)))
+    return bool(model and (key or local_provider(base)) and _provider_allowed(base))
+
+
+def _provider_allowed(endpoint):
+    if online_allowed():
+        return True
+    url=urlparse(endpoint)
+    return url.scheme=='http' and url.hostname=='127.0.0.1' and url.port is not None
 
 
 def configure_provider(data):
@@ -105,12 +114,17 @@ class NoProviderRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def ask_provider(endpoint, key, payload):
+    if not _provider_allowed(endpoint):
+        raise ValueError('External AI providers are disabled in air-gapped mode')
     headers={'Content-Type':'application/json'}
     if key:
         headers['Authorization']='Bearer '+safe_header_value(key)
     request=urllib.request.Request(endpoint,data=payload,method='POST',headers=headers)
     try:
-        with urllib.request.build_opener(NoProviderRedirect()).open(request,timeout=25) as response:
+        handlers=[NoProviderRedirect()]
+        if not online_allowed():
+            handlers.append(urllib.request.ProxyHandler({}))
+        with urllib.request.build_opener(*handlers).open(request,timeout=25) as response:
             data = response.read(512*1024+1)
         if len(data)>512*1024:
             raise ValueError('Provider response exceeded 512 KiB')

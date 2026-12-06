@@ -41,6 +41,107 @@ before scoring. Seed scores cover simplicity judgments, and unsupported
 dimensions remain visible in the output. Record accepted decisions
 explicitly with the `decide` command and a reason.
 
+## Offline knowledge vault
+
+The vault is a separate SQLite file. The repository includes a synthetic guide
+for trying the workflow without fetching any external content.
+
+```powershell
+python -m atlas vault install docs/atlas/example-vault.json
+python -m atlas vault search "transaction rollback" --language en --domain storage
+python -m atlas vault packs
+python -m atlas vault freshness
+python -m atlas vault export --out data/example-vault.pack.json
+python -m atlas vault --db data/second-vault.sqlite3 import data/example-vault.pack.json
+python -m atlas vault --db data/second-vault.sqlite3 search "transaction rollback"
+python -m atlas vault benchmark "transaction rollback"
+```
+
+Save a returned citation as JSON and pass its file to `vault resolve`. To
+activate an earlier pin, use `vault rollback SNAPSHOT_ID`. Removing an active
+pack keeps its historical pins. The embedding cache can be cleared separately
+with `vault clear-embeddings`.
+
+Use `vault inventory` to see which references still require license and
+acquisition review. To install permitted local documents, copy the example
+manifest, set the exact source version and permissions, and add relative
+paths. For approved official URLs without a local path, supply a pinned
+`sha256` and explicitly pass `--online`. Optional PDF normalization uses
+`pypdf`. The docset adapter accepts a structured JSON sections index or a
+local unpacked Dash-compatible `.docset` directory. Put the directory path
+in the manifest and set `format` to `docset`. Atlas reads the ordinary
+`searchIndex` table and indexed HTML pages inside
+`Contents/Resources/Documents`. It records the original HTML and a local
+page and section locator for each match.
+Store restricted material with `visibility: private`. Pack export requires
+public visibility and permission to redistribute. Use `--signed` with
+`ATLAS_PACK_VERIFY_KEY` set in a trusted environment to authenticate the
+bundle with an operator-provided base64 key of at least 32 bytes. Exchange
+the key separately from the bundle.
+
+The starter catalog provides six individually selectable packs covering
+SQLite transactions, SQLite input hardening, Python environments, FastAPI,
+OpenAPI and the SQLite source guide. Install only the packs you need. The
+starter listing gives each pack's pinned version, download size, dependencies
+and portability. Python documentation is enabled for local use in this
+catalog. Portable export of that pack is disabled.
+
+```powershell
+python -m atlas vault --db data/atlas-draft3.sqlite3 starters
+python -m atlas vault --db data/atlas-draft3.sqlite3 starters --language python
+python -m atlas vault --db data/atlas-draft3.sqlite3 install-starter core --online
+python -m atlas vault --db data/atlas-draft3.sqlite3 search "transaction rollback"
+```
+
+The pinned sources and license URLs are recorded in
+[`atlas/starter_packs.json`](../../atlas/starter_packs.json). After acquisition,
+export a portable pack on the connected machine and use `vault import` on
+the disconnected machine. Install dependencies before dependent packs.
+Alternatively, place the reviewed originals in a local directory named by
+their SHA-256 checksums and use `vault install-starter PACK --media DIRECTORY`.
+Atlas checks each file against the starter manifest before accepting it.
+
+Run `python -m atlas mcp --vault data/atlas-vault.sqlite3` to expose public
+passage search, citation resolution, freshness and integrity checks through stdio.
+Configure `IW_ATLAS_VAULT` on the Workbench server to add public evidence
+through engineering preview and save. Both requests accept the same
+`offline_query`, optional `offline_pack` and optional `offline_snapshot`.
+The existing preview digest and save confirmation cover those citations,
+which are preserved in `engineering/CONTRACT.json` in the project export.
+
+For an optional local model, pass `--local-endpoint http://127.0.0.1:PORT`,
+`--model`, `--model-version`, and `--model-license`. Vault search uses the
+OpenAI-compatible `/v1/embeddings` route. Atlas `analyze` and `export`
+accept `--vault` and `--vault-query` to include pinned evidence, and pass
+public excerpts to `/v1/chat/completions` when the local model is selected.
+The model's review is advisory and separate from the deterministic
+engineering report. Set `ATLAS_AIR_GAPPED=1` to disable Atlas downloads and
+external Workbench AI providers. Use OS network isolation when the whole
+machine and its model service require an air-gap.
+
+### Real-model acceptance on a laptop
+
+Start a previously installed model server on a numeric loopback address.
+With the required pack already installed, disconnect external networking,
+set `ATLAS_AIR_GAPPED=1`, then replace the four model arguments with the
+local runtime values:
+
+```powershell
+$env:ATLAS_AIR_GAPPED = '1'
+python -m atlas export docs/atlas/example-intent.json --profile docs/atlas/example-profile.json --vault data/atlas-draft3.sqlite3 --vault-query "transaction rollback" --local-endpoint http://127.0.0.1:11434 --model MODEL --model-version VERSION --model-license LICENSE |
+  Out-File -Encoding utf8 data/atlas-local-acceptance.json
+python -m atlas validate data/atlas-local-acceptance.json
+```
+
+Check that `local_review.status` is `advisory` and that each reported
+citation resolves against the pinned vault. Record the model and corpus
+versions and the OS network observations with the result. A reported
+`unavailable` is an explicit degraded outcome.
+
+Run the same check with `--local-tools` if the server supports OpenAI-style
+function calling. The model may request one already selected public passage
+by index. The default mode provides excerpts directly in its context.
+
 ## Workbench integration
 
 From the Workbench home page, open **Atlas tools** and select a project. The UI searches the catalog, previews a JSON profile, saves a proposal on confirmation, and downloads the engineering report.

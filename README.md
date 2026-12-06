@@ -199,7 +199,8 @@ review guide](docs/CONTRACT_TOOLS.md#optional-ai-review).
 
 Engineering Atlas can search a bundled catalog and produce an advisory sidecar
 offline. Open **Atlas tools** in Workbench or use the standalone command line.
-See the [Atlas guide](docs/atlas/README.md).
+The standalone vault adds six selectable starter packs, local DocSet import,
+locally resolvable citations and optional loopback models. See the [Atlas guide](docs/atlas/README.md#offline-knowledge-vault).
 
 ## 🧩 JSON and visual references
 

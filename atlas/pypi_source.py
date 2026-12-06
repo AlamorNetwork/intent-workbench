@@ -8,6 +8,7 @@ import re
 from urllib.parse import quote
 
 from .catalog import require, review_update, strict_json
+from .vault_acquire import online_allowed
 
 
 PACKAGES = {'django','fastapi','flask','numpy','pandas','pytest','sqlalchemy','starlette'}
@@ -15,6 +16,7 @@ BODY_LIMIT = 512 * 1024
 
 
 def fetch_release(package, version):
+    require(online_allowed(),'Network acquisition is disabled')
     connection=HTTPSConnection('pypi.org',timeout=10)
     try:
         connection.request('GET',f'/pypi/{package}/{quote(version,safe="")}/json',
