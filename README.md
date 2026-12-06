@@ -17,7 +17,7 @@ Turn a project's goals, constraints, visual references, requirements, and accept
 ![Architecture](https://img.shields.io/badge/architecture-local--first-494353?style=flat-square)
 ![Agents](https://img.shields.io/badge/coding_agents-tool--agnostic-686070?style=flat-square)
 
-[Quick start](#-quick-start) · [Features](#-what-you-can-do) · [Workflow](#-how-it-works) · [JSON & assets](#-json-and-visual-references) · [Limitations](#-current-limitations)
+[Quick start](#-quick-start) · [Features](#-what-you-can-do) · [Workflow](#-how-it-works) · [Project tabs](#illustrated-guide-to-all-15-project-tabs) · [JSON & assets](#-json-and-visual-references) · [Limitations](#-current-limitations)
 
 [🇮🇷 فارسی](README.fa.md) | [🇬🇧 English](README.md)
 
@@ -202,6 +202,162 @@ offline. Open **Atlas tools** in Workbench or use the standalone command line.
 The standalone vault adds six selectable starter packs, local DocSet import,
 locally resolvable citations and optional loopback models. See the [Atlas guide](docs/atlas/README.md#offline-knowledge-vault).
 
+## Illustrated guide to all 15 project tabs
+
+Open a project, then use the tabs beneath its title. The screenshots follow a fictional neighborhood library website from its first draft to a handoff with test evidence. Expand a tab’s entry for its screenshot and steps. The Persian labels match the interface.
+
+Follow one result through the project. `REQ-001` defines opening hours, `UI-001` places them on the home page, `TASK-001` assigns the work, and `UAT-001` checks the result.
+
+| What you want to do | Where to start |
+|---|---|
+| Define the project and its screens | [Project Brief, Requirements, References and Screen Design](#define-the-project) |
+| Prepare implementation | [Task Board, User Journeys, Skill and Role Bank and Project Knowledge](#prepare-implementation) |
+| Review changes and hand off the contract | [Review, Traceability, Contract History and Handoff Profiles](#review-and-hand-off) |
+| Evaluate decisions and record results | [AI Review, Atlas Tools and Acceptance Evidence](#evaluate-and-record) |
+
+### Define the project
+
+<details open>
+<summary><strong>01 · Project Brief · شناسنامه</strong></summary>
+
+Set the project name, product goal, audience, constraints and out-of-scope work. Enter separate goals and limits on separate lines, then choose **Save** (ذخیره). To apply a follow-up JSON draft to this project, use **Update this project with JSON** (به‌روزرسانی این پروژه با JSON) and review the preview before confirming.
+
+![Project Brief with the library website’s goal, audience and constraints](assets/project-tabs/01-intent.jpg)
+
+</details>
+
+<details>
+<summary><strong>02 · Requirements · نیازمندی‌ها</strong></summary>
+
+Add a requirement for each verifiable outcome. Open its card, describe the behavior, write an observable acceptance criterion, and set its category, priority and change policy. Link relevant references and dependencies. For the library, a reader should see today’s opening hours on the home page.
+
+![Expanded requirement showing its expected behavior, priority and change policy](assets/project-tabs/02-requirements.jpg)
+
+</details>
+
+<details>
+<summary><strong>03 · References · مراجع</strong></summary>
+
+Upload an image or add a source link. Set its role to **Inspiration**, **Structure** or **Strict**, describe what to preserve or may change, and link it to relevant requirements. Uploaded images travel with the ZIP. A URL-only reference travels as metadata.
+
+![References with a local library wireframe and the image upload area](assets/project-tabs/03-references.jpg)
+
+</details>
+
+<details>
+<summary><strong>04 · Screen Design · طراحی صفحات</strong></summary>
+
+Add a screen and specify its purpose, layout, components, interactions and states. Describe what changes on a narrow display and link the screen to its requirements. Use the acceptance field to make the responsive result checkable.
+
+![Screen Design showing the library home page’s purpose, layout and components](assets/project-tabs/04-visual.jpg)
+
+</details>
+
+### Prepare implementation
+
+<details>
+<summary><strong>05 · Task Board · برنامه و To-Do</strong></summary>
+
+Add tasks by hand, generate a starting board from requirements, or import a task board JSON. Set phase, owner, dependencies and linked requirements. Use the status filter to find blocked or active work. A completed task requires verification evidence. The contract ZIP includes the task board and execution plan.
+
+![Task Board with phases, status counts and example implementation tasks](assets/project-tabs/05-tasks.jpg)
+
+</details>
+
+<details>
+<summary><strong>06 · User Journeys · تست مسیر کاربر</strong></summary>
+
+Describe the starting conditions, user actions and expected outcome. Link the journey to its requirements, then record the actual outcome and status after testing. For keyboard access, write down how to reach the Events link with Tab and open it with Enter.
+
+![User Journeys with preconditions, steps and expected results](assets/project-tabs/06-journeys.jpg)
+
+</details>
+
+<details>
+<summary><strong>07 · Skill and Role Bank · بانک ابزار و نقش</strong></summary>
+
+Search the bundled catalog, add a custom skill or role, or import a local JSON role catalog. Review the selected guidance and edit the supported handoff notes. The project includes these instructions in its export for the receiving team or tool to review and use.
+
+![Skill and Role Bank with searchable catalogs and selected project skills](assets/project-tabs/07-bank.jpg)
+
+</details>
+
+<details>
+<summary><strong>08 · Project Knowledge · دانش پروژه</strong></summary>
+
+Keep the design system, architecture, development workflow, open conflicts and notes with the project. Document decisions with context, such as why the library site uses static pages. Save the changes to include them in the project JSON and contract ZIP.
+
+![Project Knowledge with design system, architecture and workflow notes](assets/project-tabs/08-context.jpg)
+
+</details>
+
+### Review and hand off
+
+<details>
+<summary><strong>09 · Review · بازبینی</strong></summary>
+
+Run the contract audit and inspect the findings. Return to the relevant tabs to resolve blockers and confirm the project is ready for approval. Save the approved project and download its contract ZIP, or export the portable project JSON from Review.
+
+![Review with contract audit results and export controls](assets/project-tabs/09-review.jpg)
+
+</details>
+
+<details>
+<summary><strong>10 · Traceability · ردیابی نیازمندی‌ها</strong></summary>
+
+Search for a requirement or filter by coverage and missing links. Follow a row to the linked screen, reference, task or journey. Filter for missing acceptance criteria to find requirements that need a way to verify them. Use Acceptance Evidence to see reported test results.
+
+![Traceability matrix linking requirements to screens, references, tasks and journeys](assets/project-tabs/10-trace.jpg)
+
+</details>
+
+<details>
+<summary><strong>11 · Contract History · تاریخچه قرارداد</strong></summary>
+
+Create a named snapshot and add a change note. Select a baseline and compare it with another snapshot or the current contract. To restore an earlier version, review the restore preview and then confirm. Download a full backup when you want a separate copy of the project history.
+
+![Contract History with named snapshots and comparison controls](assets/project-tabs/11-history.jpg)
+
+</details>
+
+<details>
+<summary><strong>12 · Handoff Profiles · پروفایل‌های تحویل</strong></summary>
+
+Choose **Codex**, **Claude Code** or **Generic Coding Agent**. Inspect the file manifest and reference availability, then download the ZIP for the receiving environment. The profile supplies its own entry document alongside the project contract.
+
+![Handoff Profiles showing the Codex package manifest](assets/project-tabs/12-handoff.jpg)
+
+</details>
+
+### Evaluate and record
+
+<details>
+<summary><strong>13 · AI Review · ارزیابی AI</strong></summary>
+
+Configure the provider in **AI Connection Settings**. Back in the project, redact sections, choose eligible images if your model supports vision, and optionally set the focus and weights. Preview the exact outgoing request and send only after confirming. Treat ratings and suggestions as advisory. The screenshot uses a sample connection.
+
+![Optional AI Review with redaction, image selection and a sample provider](assets/project-tabs/13-ai-review.jpg)
+
+</details>
+
+<details>
+<summary><strong>14 · Atlas Tools · ابزارهای Atlas</strong></summary>
+
+Search the bundled engineering catalog, such as for SQLite. Fill the JSON engineering profile with known classes and project facts, then choose **Preview analysis** (پیش‌نمایش تحلیل). Inspect the recommendations and open questions, then save the proposed report or download its JSON. For versioned documentation packs and local models, see the [Atlas vault guide](docs/atlas/README.md#offline-knowledge-vault).
+
+![Atlas Tools with a SQLite catalog search and a static-site recommendation](assets/project-tabs/14-engineering.jpg)
+
+</details>
+
+<details>
+<summary><strong>15 · Acceptance Evidence · شواهد پذیرش</strong></summary>
+
+Choose a JSON or CSV result file and preview how its rows map to existing IDs. Fix unmatched entries before confirming the import. Filter the report by requirement, status, source, type or date, then download JSON, CSV or Markdown. Requirements without a reported result remain **unverified**. See the [evidence format](docs/CONTRACT_TOOLS.md#acceptance-evidence-format).
+
+![Acceptance Evidence showing one synthetic result and two unverified requirements](assets/project-tabs/15-evidence.jpg)
+
+</details>
+
 ## 🧩 JSON and visual references
 
 The application supports project JSON import/export and provides an **AI Extraction Kit** with a template and curated Skill/Role information for the upstream model.
@@ -244,28 +400,6 @@ Contract files are project-level instructions. A coding agent's actual instructi
 - The Workbench cannot guarantee that a coding agent follows every instruction.
 
 Use a real user-acceptance pass before marking an application complete. Back up project data before upgrading installations or writing exported files into an existing repository.
-
-## Roadmap
-
-![Workbench dashboard with synthetic demo projects](assets/workbench-demo.jpg)
-
-The repository's `main` branch includes the modular server, Persian RTL interface,
-project-folder import, and workspace AI settings. Browser regression tests, JSON
-import and merge previews, and manual acceptance-evidence import are available.
-The [regression run](https://github.com/AlamorNetwork/intent-workbench/actions/runs/47502689558)
-passed on Windows and Ubuntu with Python 3.10 and 3.13.
-
-### Remaining work
-
-- [x] Run automated accessibility checks on representative desktop and mobile views.
-- [ ] Complete manual screen-reader testing across workflows.
-- [x] Add a real dashboard screenshot and [JSON update walkthrough](docs/CONTRACT_TOOLS.md#import-and-migration) with synthetic data.
-- [x] Document common validation errors and verify a Schema 1.0 update and Schema 1.6 export using a synthetic fixture.
-- [ ] Improve requirement coverage and contradiction checks.
-- [x] Expand the Atlas catalog and static implementation validation. See [coverage and limitations](docs/atlas/README.md).
-- [ ] Verify CodeQL and SonarCloud results, validate the distribution package, and publish the next tagged release.
-
-Tagged versions are listed on the [GitHub Releases page](https://github.com/AlamorNetwork/intent-workbench/releases).
 
 ## 🤝 Contributing
 
