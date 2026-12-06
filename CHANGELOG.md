@@ -2,6 +2,9 @@
 
 ## Unreleased — Atlas Offline Knowledge Extension
 
+- Provide all 15 project destinations in the project tab bar.
+- Add English and Persian illustrated guides for the project tabs using
+  a fictional library project.
 - Add a local SQLite knowledge vault with versioned packs, rollback, full-text
   search, license checks and portable import and export.
 - Preserve offline citations in engineering exports. Add public read-only MCP

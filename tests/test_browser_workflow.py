@@ -304,6 +304,17 @@ class BrowserWorkflow(HTTPTestCase):
             expect(page.locator('#project-picker-list button')).to_have_count(1)
             page.locator('#project-picker-list button').click()
             expect(page.locator('#heading')).to_have_text('Verification Project')
+            sidebar_targets=page.locator('#workspace-sidebar [data-nav]').evaluate_all(
+                'buttons => buttons.map(button => button.dataset.nav)')
+            project_tabs=page.locator('#editor .tabs [data-tab]')
+            tab_targets=project_tabs.evaluate_all('buttons => buttons.map(button => button.dataset.tab)')
+            self.assertCountEqual([target for target in sidebar_targets if target not in ('home','projects')],
+                                  tab_targets)
+            for target in tab_targets:
+                tab=page.locator(f'#editor .tabs [data-tab="{target}"]')
+                tab.press('Enter')
+                expect(page.locator(f'#editor > .panel[id="{target}"]')).to_be_visible()
+                expect(tab).to_have_attribute('aria-current','page')
 
             page.reload()
             page.locator('[data-quick="trace"]').click()
@@ -377,6 +388,13 @@ class BrowserWorkflow(HTTPTestCase):
             expect(page.locator('#trace-result tbody tr')).to_have_count(2)
             expect(page.locator('[data-nav="trace"]')).to_have_attribute('aria-current', 'page')
             expect(page.locator('#contract-version')).to_have_text('v1')
+            project_tabs=page.locator('#editor .tabs')
+            self.assertTrue(project_tabs.evaluate('nav => nav.scrollWidth <= nav.clientWidth'))
+            atlas_tab=project_tabs.locator('[data-tab="engineering"]')
+            atlas_tab.click()
+            expect(page.locator('#engineering')).to_be_visible()
+            expect(atlas_tab).to_have_attribute('aria-current','page')
+            expect(sidebar).to_be_hidden()
 
             menu.click()
             page.set_viewport_size({'width': 1440, 'height': 940})

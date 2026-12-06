@@ -233,7 +233,7 @@ label { color: var(--text); min-width: 0; }
 .contract-stamp [data-status="approved"] { color: var(--success); border-color: #51745f; }
 
 #empty { display: none !important; }
-.tabs { padding: 4px; margin-block-end: 12px; gap: 3px; }
+.tabs { flex-wrap: wrap; padding: 4px; margin-block-end: 12px; gap: 3px; }
 .tab {
   font-size: 13px;
   padding: 7px 10px;
@@ -353,6 +353,7 @@ input[type=url], input[type=email], input[type=password], pre[dir=ltr] { directi
   }
   .drawer-dismiss { margin-inline-start: auto; }
   .side-item { min-height: 44px; }
+  .tab { min-block-size: 44px; }
   .home-hero { margin-block-end: 16px; }
   .overview-metrics { margin-block-end: 16px; }
   .overview-metrics > div { padding: 8px 10px; }

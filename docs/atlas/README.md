@@ -144,7 +144,7 @@ by index. The default mode provides excerpts directly in its context.
 
 ## Workbench integration
 
-From the Workbench home page, open **Atlas tools** and select a project. The UI searches the catalog, previews a JSON profile, saves a proposal on confirmation, and downloads the engineering report.
+Open a project and select **Atlas tools** in its tab bar. You can also reach the same panel from the workspace sidebar or the home shortcut. The panel searches the catalog, previews a JSON profile, saves a proposal on confirmation, and downloads the engineering report.
 
 Use the existing local server. Under `/api/projects/<id>/engineering`:
 
