@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
 - Split the Python server into feature modules and keep `python server.py` as its entry point.
 - Refresh the Persian workspace with right-to-left navigation, a mobile drawer, and version and approval badges for recent projects.
@@ -8,6 +8,10 @@
 - Import existing project folders as drafts and apply follow-up JSON updates from inside a project.
 - Configure optional AI reviews from workspace settings and confirm the exact preview before sending.
 - Add Engineering Atlas for offline catalog lookup and advisory engineering sidecars.
+
+- Expand the Atlas catalog and release provenance. Add pinned runtime checks, static validation and reproducible analysis benchmarks.
+- Add explicit contract conflict warnings with source locations and improve audit announcements.
+- Limit Atlas CLI input paths to the current working directory and sort imported folder names explicitly.
 
 ## 1.0.2
 

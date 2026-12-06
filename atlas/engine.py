@@ -7,7 +7,10 @@ from .catalog import CLASSES, CRITERIA, LAYERS, SCHEMA, digest, load_catalog, re
 
 FACTS = {'ui','web_ui','public_api','custom_server','persistent_data','transactions','remote_writes',
          'offline','distributed','existing_system','background_jobs','client_routing','sensitive_data',
-         'mobile','release_artifacts','multiuser','high_availability'}
+         'mobile','release_artifacts','multiuser','high_availability','layered','ports_adapters',
+         'event_driven','managed_functions','server_rendering','static_generation','cross_platform',
+         'embedded_service','http_contract','event_api','rpc_streaming','server_events',
+         'client_only','microservices','graphql','websocket','ipc'}
 CONSTRAINT_DIMENSIONS = {'os','cpu','runtime','version','license','security','deployment'}
 DECISION_STATES = {'proposed','accepted','rejected','superseded'}
 DEFAULT_WEIGHTS = {'quality':1,'security':1,'simplicity':2,'cost':1,'maintenance':1,'performance':1}
@@ -91,6 +94,9 @@ def constraint_conflicts(profile):
     for trigger,prerequisite in contradictions:
         if facts.get(trigger) is True and facts.get(prerequisite) is False:
             conflicts.append({'layer':None,'dimension':trigger,'detail':f'Confirm {trigger} or allow {prerequisite}.'})
+    if facts.get('offline') is True and facts.get('managed_functions') is True:
+        conflicts.append({'layer':'backend','dimension':'deployment',
+                          'detail':'Confirm offline operation or remove the managed functions requirement.'})
     return conflicts
 
 
@@ -155,19 +161,33 @@ def architecture_blueprint(decisions, facts):
                  'requirement_ids':row['requirement_ids']}
                 for row in decisions if row['selected'] and not row['selected'].endswith('-none')]
     interfaces=[]
-    if selected['protocol']=='protocol-http':
-        interfaces.append({'decision_id':'decision-protocol','transport':'HTTP','contract':'review required'})
+    transports={'protocol-http':'HTTP','protocol-openapi':'HTTP','protocol-asyncapi':'Message channel',
+                'protocol-grpc':'gRPC','protocol-sse':'HTTP event stream','protocol-graphql':'GraphQL',
+                'protocol-websocket':'WebSocket','protocol-ipc':'IPC'}
+    if selected['protocol'] in transports:
+        interfaces.append({'decision_id':'decision-protocol','transport':transports[selected['protocol']],
+                           'contract':'review required'})
     storage=selected['storage']
     flows=[]
     if storage in ('storage-sqlite','storage-files','storage-postgres'):
         locality='shared service' if storage=='storage-postgres' else 'local device'
-        flows.append({'decision_id':'decision-storage','destination':locality,'data_classification':'review required'})
+        classification='sensitive' if facts.get('sensitive_data') is True else 'review required'
+        flows.append({'decision_id':'decision-storage','destination':locality,
+                      'data_classification':classification})
+    if facts.get('sensitive_data') is True:
+        flows.append({'decision_id':'decision-backend','destination':'review required',
+                      'data_classification':'sensitive','jurisdiction':'unknown',
+                      'retention':'review required','consent':'review required'})
     trust=[]
     if facts.get('public_api') is True:
         trust.append({'boundary':'external client to service','verification':'control-access'})
     if facts.get('sensitive_data') is True:
         trust.append({'boundary':'sensitive data access','verification':'control-secrets'})
+    architecture=next(row for row in decisions if row['layer']=='architecture')
+    chosen=next((option for option in architecture['alternatives']
+                 if option['id']==selected['architecture']),{})
     return {'status':'proposed','components':components,'interfaces':interfaces,'data_flows':flows,
+            'structure_ids':chosen.get('structure_ids',[]),
             'trust_boundaries':trust,'deployment':selected['architecture'] or 'review required'}
 
 
@@ -176,11 +196,19 @@ def build_engineering_contract(intent,profile=None,catalog=None):
     catalog=load_catalog() if catalog is None else validate_catalog(catalog)
     profile=normalize_profile({} if profile is None else profile,requirements)
     sources={source['id']:source for source in catalog['sources']}
+    structure_ids={row['id'] for row in catalog['records'] if row['kind']=='structure'}
+    structures={}
+    for edge in catalog['relationships']:
+        if edge['type']=='applicable_to' and edge['from'] in structure_ids:
+            structures.setdefault(edge['to'],[]).append(edge['from'])
     conflicts=constraint_conflicts(profile)
     decisions=[]
     for layer in LAYERS:
         options=[evaluate_option(row,profile,sources) for row in catalog['records']
                  if row.get('candidate',{}).get('layer')==layer]
+        for option in options:
+            if option['id'] in structures:
+                option['structure_ids']=sorted(structures[option['id']])
         existing=profile['existing'].get(layer)
         if existing and not any(row['id']==existing for row in options):
             options.append({'id':existing,'title':'Existing solution','status':'unknown','score':None,
@@ -203,13 +231,15 @@ def build_engineering_contract(intent,profile=None,catalog=None):
             continue
         failed,pending=check_conditions(row['applicability'],profile['facts'])
         applicability='not_applicable' if failed else 'unknown' if pending else 'applicable'
-        item={'id':row['id'],'title':row['title'],'applicability':applicability,
-              'source_ids':row['claims'][0]['sources'],'requirement_ids':profile['bindings'].get('controls',[]),
+        source_ids=sorted({ident for claim in row['claims'] for ident in claim['sources']})
+        item={'id':row['id'],'title':row['title'],'applicability':applicability,'source_ids':source_ids,
+              'source_versions':{ident:sources[ident]['version'] for ident in source_ids},
+              'requirement_ids':profile['bindings'].get('controls',[]),
               'detail':row['claims'][0]['text']}
         if row['kind']=='control':
             controls.append(dict(item,verification=row['verification'],result='unknown',mandatory=True))
         else:
-            relevant.append(dict(item,kind=row['kind']))
+            relevant.append(dict(item,kind=row['kind'],verification=row.get('verification','review required')))
     linked=list(decisions)+list(controls)
     traceability={ident:[row['id'] for row in linked if ident in row['requirement_ids']]
                   for ident in requirements}

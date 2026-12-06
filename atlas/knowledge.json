@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "version": "2026.11.25-seed.1",
+  "version": "2026.12.06-expanded.6",
   "sources": [
     {
       "id": "python-docs",
@@ -12,7 +12,8 @@
       "retrieval": "verified",
       "redistributable": false,
       "verified_on": "2026-11-25",
-      "role": "reference"
+      "role": "reference",
+      "review_scope": "official-documentation"
     },
     {
       "id": "rust-docs",
@@ -24,7 +25,8 @@
       "retrieval": "verified",
       "redistributable": false,
       "verified_on": "2026-11-25",
-      "role": "reference"
+      "role": "reference",
+      "review_scope": "official-documentation"
     },
     {
       "id": "go-spec",
@@ -36,18 +38,21 @@
       "retrieval": "verified",
       "redistributable": false,
       "verified_on": "2026-11-25",
-      "role": "normative"
+      "role": "normative",
+      "review_scope": "published-specification"
     },
     {
       "id": "html-spec",
       "title": "HTML Living Standard",
       "authority": "WHATWG",
-      "url": "https://html.spec.whatwg.org/",
+      "url": "https://html.spec.whatwg.org/multipage/introduction.html",
       "version": "living",
       "license": "unknown",
-      "retrieval": "unverified",
+      "retrieval": "verified",
       "redistributable": false,
-      "role": "normative"
+      "role": "normative",
+      "verified_on": "2026-12-06",
+      "review_scope": "published-specification"
     },
     {
       "id": "sqlite-docs",
@@ -70,8 +75,9 @@
       "license": "unknown",
       "retrieval": "verified",
       "redistributable": false,
-      "verified_on": "2026-11-25",
-      "role": "reference"
+      "verified_on": "2026-12-06",
+      "role": "reference",
+      "review_scope": "implementation-reference"
     },
     {
       "id": "http-spec",
@@ -179,6 +185,1595 @@
       "redistributable": false,
       "verified_on": "2026-11-25",
       "role": "normative"
+    },
+    {
+      "id": "javascript-docs",
+      "title": "ECMAScript editor’s draft",
+      "authority": "JavaScript project",
+      "url": "https://tc39.es/ecma262/",
+      "version": "rolling draft",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "published-specification"
+    },
+    {
+      "id": "typescript-docs",
+      "title": "TypeScript documentation",
+      "authority": "TypeScript project",
+      "url": "https://www.typescriptlang.org/docs/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "official-documentation"
+    },
+    {
+      "id": "java-docs",
+      "title": "Java SE specification index",
+      "authority": "Java project",
+      "url": "https://docs.oracle.com/javase/specs/",
+      "version": "multiple Java SE editions",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "published-specification"
+    },
+    {
+      "id": "kotlin-docs",
+      "title": "Kotlin language specification",
+      "authority": "Kotlin project",
+      "url": "https://kotlinlang.org/spec/introduction.html",
+      "version": "online specification",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "published-specification"
+    },
+    {
+      "id": "swift-docs",
+      "title": "The Swift Programming Language: The Basics",
+      "authority": "Swift project",
+      "url": "https://github.com/swiftlang/swift-book/blob/main/TSPL.docc/LanguageGuide/TheBasics.md",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "official-documentation"
+    },
+    {
+      "id": "c-lang-docs",
+      "title": "WG14 project index",
+      "authority": "ISO/IEC JTC 1/SC 22/WG 14",
+      "url": "https://www.open-std.org/jtc1/sc22/wg14/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "official-documentation"
+    },
+    {
+      "id": "cpp-docs",
+      "title": "C++ documentation",
+      "authority": "C++ project",
+      "url": "https://isocpp.org/std/the-standard",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "csharp-docs",
+      "title": "C# documentation",
+      "authority": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "official-documentation"
+    },
+    {
+      "id": "fsharp-docs",
+      "title": "F# documentation",
+      "authority": "F# project",
+      "url": "https://learn.microsoft.com/en-us/dotnet/fsharp/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "official-documentation"
+    },
+    {
+      "id": "ruby-docs",
+      "title": "Ruby documentation",
+      "authority": "Ruby project",
+      "url": "https://www.ruby-lang.org/en/documentation/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "official-documentation"
+    },
+    {
+      "id": "php-docs",
+      "title": "PHP documentation",
+      "authority": "PHP project",
+      "url": "https://www.php.net/manual/en/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "official-documentation"
+    },
+    {
+      "id": "perl-docs",
+      "title": "Perl documentation",
+      "authority": "Perl project",
+      "url": "https://perldoc.perl.org/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "official-documentation"
+    },
+    {
+      "id": "lua-docs",
+      "title": "Lua documentation",
+      "authority": "Lua project",
+      "url": "https://www.lua.org/manual/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "official-documentation"
+    },
+    {
+      "id": "haskell-docs",
+      "title": "Haskell documentation",
+      "authority": "Haskell project",
+      "url": "https://www.haskell.org/documentation/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "official-documentation"
+    },
+    {
+      "id": "elixir-docs",
+      "title": "Elixir documentation",
+      "authority": "Elixir project",
+      "url": "https://elixir.hexdocs.pm/introduction.html",
+      "version": "1.20.5",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "official-documentation"
+    },
+    {
+      "id": "erlang-docs",
+      "title": "Erlang documentation",
+      "authority": "Erlang project",
+      "url": "https://www.erlang.org/docs.html",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "official-documentation"
+    },
+    {
+      "id": "scala-docs",
+      "title": "Scala documentation",
+      "authority": "Scala project",
+      "url": "https://docs.scala-lang.org/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "official-documentation"
+    },
+    {
+      "id": "clojure-docs",
+      "title": "Clojure documentation",
+      "authority": "Clojure project",
+      "url": "https://clojure.org/reference/reader",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "official-documentation"
+    },
+    {
+      "id": "dart-docs",
+      "title": "Dart documentation",
+      "authority": "Dart project",
+      "url": "https://dart.dev/language",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "official-documentation"
+    },
+    {
+      "id": "julia-docs",
+      "title": "Julia documentation",
+      "authority": "Julia project",
+      "url": "https://docs.julialang.org/en/v1/manual/getting-started/",
+      "version": "Julia 1.x",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "official-documentation"
+    },
+    {
+      "id": "r-lang-docs",
+      "title": "An Introduction to R",
+      "authority": "R Core Team",
+      "url": "https://cran.r-project.org/doc/manuals/r-release/R-intro.html",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "official-documentation"
+    },
+    {
+      "id": "bash-docs",
+      "title": "Bash documentation",
+      "authority": "GNU Project",
+      "url": "https://www.gnu.org/software/bash/manual/bash.html",
+      "version": "5.3",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "official-documentation"
+    },
+    {
+      "id": "powershell-docs",
+      "title": "PowerShell documentation",
+      "authority": "PowerShell project",
+      "url": "https://learn.microsoft.com/en-us/powershell/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "official-documentation"
+    },
+    {
+      "id": "css-docs",
+      "title": "CSS documentation",
+      "authority": "CSS project",
+      "url": "https://www.w3.org/Style/CSS/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "reference",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "official-documentation"
+    },
+    {
+      "id": "xml-docs",
+      "title": "XML 1.0 specification",
+      "authority": "XML project",
+      "url": "https://www.w3.org/TR/xml/",
+      "version": "1.0 Fifth Edition",
+      "license": "unknown",
+      "retrieval": "verified",
+      "role": "normative",
+      "redistributable": false,
+      "verified_on": "2026-12-06",
+      "review_scope": "published-specification"
+    },
+    {
+      "id": "nodejs-docs",
+      "title": "Node.js documentation",
+      "authority": "Node.js project",
+      "url": "https://nodejs.org/en/learn",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "browser-js-docs",
+      "title": "Browser JavaScript documentation",
+      "authority": "Browser JavaScript project",
+      "url": "https://html.spec.whatwg.org/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "jvm-docs",
+      "title": "Java Virtual Machine documentation",
+      "authority": "Java Virtual Machine project",
+      "url": "https://docs.oracle.com/javase/specs/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "dotnet-docs",
+      "title": ".NET documentation",
+      "authority": ".NET project",
+      "url": "https://learn.microsoft.com/en-us/dotnet/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "ruby-runtime-docs",
+      "title": "Ruby runtime documentation",
+      "authority": "Ruby runtime project",
+      "url": "https://www.ruby-lang.org/en/documentation/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "php-runtime-docs",
+      "title": "PHP runtime documentation",
+      "authority": "PHP runtime project",
+      "url": "https://www.php.net/manual/en/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "beam-docs",
+      "title": "BEAM documentation",
+      "authority": "BEAM project",
+      "url": "https://www.erlang.org/doc/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "dart-runtime-docs",
+      "title": "Dart runtime documentation",
+      "authority": "Dart runtime project",
+      "url": "https://dart.dev/tools",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "swift-runtime-docs",
+      "title": "Swift toolchain documentation",
+      "authority": "Swift toolchain project",
+      "url": "https://www.swift.org/documentation/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "native-toolchain-docs",
+      "title": "Native toolchain documentation",
+      "authority": "Native toolchain project",
+      "url": "https://gcc.gnu.org/onlinedocs/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "django-docs",
+      "title": "Django documentation",
+      "authority": "Django project",
+      "url": "https://docs.djangoproject.com/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "flask-docs",
+      "title": "Flask documentation",
+      "authority": "Flask project",
+      "url": "https://flask.palletsprojects.com/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "fastapi-docs",
+      "title": "FastAPI documentation",
+      "authority": "FastAPI project",
+      "url": "https://fastapi.tiangolo.com/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "starlette-docs",
+      "title": "Starlette documentation",
+      "authority": "Starlette project",
+      "url": "https://www.starlette.io/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "aiohttp-docs",
+      "title": "aiohttp documentation",
+      "authority": "aiohttp project",
+      "url": "https://docs.aiohttp.org/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "jinja-docs",
+      "title": "Jinja documentation",
+      "authority": "Jinja project",
+      "url": "https://jinja.palletsprojects.com/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "sqlalchemy-docs",
+      "title": "SQLAlchemy documentation",
+      "authority": "SQLAlchemy project",
+      "url": "https://docs.sqlalchemy.org/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "pytest-docs",
+      "title": "pytest documentation",
+      "authority": "pytest project",
+      "url": "https://docs.pytest.org/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "pip-docs",
+      "title": "pip documentation",
+      "authority": "pip project",
+      "url": "https://pip.pypa.io/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "numpy-docs",
+      "title": "NumPy documentation",
+      "authority": "NumPy project",
+      "url": "https://numpy.org/doc/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "pandas-docs",
+      "title": "pandas documentation",
+      "authority": "pandas project",
+      "url": "https://pandas.pydata.org/docs/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "mkdocs-docs",
+      "title": "MkDocs documentation",
+      "authority": "MkDocs project",
+      "url": "https://www.mkdocs.org/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "sphinx-docs",
+      "title": "Sphinx documentation",
+      "authority": "Sphinx project",
+      "url": "https://www.sphinx-doc.org/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "express-docs",
+      "title": "Express documentation",
+      "authority": "Express project",
+      "url": "https://expressjs.com/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "fastify-docs",
+      "title": "Fastify documentation",
+      "authority": "Fastify project",
+      "url": "https://fastify.dev/docs/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "nestjs-docs",
+      "title": "NestJS documentation",
+      "authority": "NestJS project",
+      "url": "https://docs.nestjs.com/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "nextjs-docs",
+      "title": "Next.js documentation",
+      "authority": "Next.js project",
+      "url": "https://nextjs.org/docs",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "nuxt-docs",
+      "title": "Nuxt documentation",
+      "authority": "Nuxt project",
+      "url": "https://nuxt.com/docs",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "astro-docs",
+      "title": "Astro documentation",
+      "authority": "Astro project",
+      "url": "https://docs.astro.build/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "react-docs",
+      "title": "React documentation",
+      "authority": "React project",
+      "url": "https://react.dev/learn",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "vue-docs",
+      "title": "Vue documentation",
+      "authority": "Vue project",
+      "url": "https://vuejs.org/guide/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "svelte-docs",
+      "title": "Svelte documentation",
+      "authority": "Svelte project",
+      "url": "https://svelte.dev/docs",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "vite-docs",
+      "title": "Vite documentation",
+      "authority": "Vite project",
+      "url": "https://vite.dev/guide/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "webpack-docs",
+      "title": "webpack documentation",
+      "authority": "webpack project",
+      "url": "https://webpack.js.org/concepts/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "ts-compiler-docs",
+      "title": "TypeScript compiler documentation",
+      "authority": "TypeScript compiler project",
+      "url": "https://www.typescriptlang.org/docs/handbook/compiler-options.html",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "eslint-docs",
+      "title": "ESLint documentation",
+      "authority": "ESLint project",
+      "url": "https://eslint.org/docs/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "prettier-docs",
+      "title": "Prettier documentation",
+      "authority": "Prettier project",
+      "url": "https://prettier.io/docs/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "vitest-docs",
+      "title": "Vitest documentation",
+      "authority": "Vitest project",
+      "url": "https://vitest.dev/guide/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "jest-docs",
+      "title": "Jest documentation",
+      "authority": "Jest project",
+      "url": "https://jestjs.io/docs/getting-started",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "playwright-docs",
+      "title": "Playwright documentation",
+      "authority": "Playwright project",
+      "url": "https://playwright.dev/docs/intro",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "npm-docs",
+      "title": "npm documentation",
+      "authority": "npm project",
+      "url": "https://docs.npmjs.com/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "pnpm-docs",
+      "title": "pnpm documentation",
+      "authority": "pnpm project",
+      "url": "https://pnpm.io/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "spring-docs",
+      "title": "Spring Framework documentation",
+      "authority": "Spring Framework project",
+      "url": "https://docs.spring.io/spring-framework/reference/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "quarkus-docs",
+      "title": "Quarkus documentation",
+      "authority": "Quarkus project",
+      "url": "https://quarkus.io/guides/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "micronaut-docs",
+      "title": "Micronaut documentation",
+      "authority": "Micronaut project",
+      "url": "https://docs.micronaut.io/latest/guide/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "ktor-docs",
+      "title": "Ktor documentation",
+      "authority": "Ktor project",
+      "url": "https://ktor.io/docs/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "gradle-docs",
+      "title": "Gradle documentation",
+      "authority": "Gradle project",
+      "url": "https://docs.gradle.org/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "maven-docs",
+      "title": "Maven documentation",
+      "authority": "Maven project",
+      "url": "https://maven.apache.org/guides/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "junit-docs",
+      "title": "JUnit documentation",
+      "authority": "JUnit project",
+      "url": "https://docs.junit.org/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "aspnet-docs",
+      "title": "ASP.NET Core documentation",
+      "authority": "ASP.NET Core project",
+      "url": "https://learn.microsoft.com/en-us/aspnet/core/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "efcore-docs",
+      "title": "EF Core documentation",
+      "authority": "EF Core project",
+      "url": "https://learn.microsoft.com/en-us/ef/core/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "xunit-docs",
+      "title": "xUnit.net documentation",
+      "authority": "xUnit.net project",
+      "url": "https://xunit.net/docs/getting-started/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "rails-docs",
+      "title": "Ruby on Rails documentation",
+      "authority": "Ruby on Rails project",
+      "url": "https://guides.rubyonrails.org/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "sinatra-docs",
+      "title": "Sinatra documentation",
+      "authority": "Sinatra project",
+      "url": "https://sinatrarb.com/intro.html",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "bundler-docs",
+      "title": "Bundler documentation",
+      "authority": "Bundler project",
+      "url": "https://bundler.io/guides/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "laravel-docs",
+      "title": "Laravel documentation",
+      "authority": "Laravel project",
+      "url": "https://laravel.com/docs/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "symfony-docs",
+      "title": "Symfony documentation",
+      "authority": "Symfony project",
+      "url": "https://symfony.com/doc/current/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "composer-docs",
+      "title": "Composer documentation",
+      "authority": "Composer project",
+      "url": "https://getcomposer.org/doc/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "phoenix-docs",
+      "title": "Phoenix documentation",
+      "authority": "Phoenix project",
+      "url": "https://hexdocs.pm/phoenix/overview.html",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "flutter-docs",
+      "title": "Flutter documentation",
+      "authority": "Flutter project",
+      "url": "https://docs.flutter.dev/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "swiftpm-docs",
+      "title": "Swift Package Manager documentation",
+      "authority": "Swift Package Manager project",
+      "url": "https://docs.swift.org/swiftpm/documentation/packagemanagerdocs/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "cmake-docs",
+      "title": "CMake documentation",
+      "authority": "CMake project",
+      "url": "https://cmake.org/documentation/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "storage-mysql-docs",
+      "title": "MySQL documentation",
+      "authority": "MySQL project",
+      "url": "https://dev.mysql.com/doc/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "storage-mariadb-docs",
+      "title": "MariaDB documentation",
+      "authority": "MariaDB project",
+      "url": "https://mariadb.com/docs/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "storage-sqlserver-docs",
+      "title": "SQL Server documentation",
+      "authority": "SQL Server project",
+      "url": "https://learn.microsoft.com/en-us/sql/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "storage-duckdb-docs",
+      "title": "DuckDB documentation",
+      "authority": "DuckDB project",
+      "url": "https://duckdb.org/docs/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "storage-h2-docs",
+      "title": "H2 documentation",
+      "authority": "H2 project",
+      "url": "https://h2database.com/html/main.html",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "storage-derby-docs",
+      "title": "Apache Derby documentation",
+      "authority": "Apache Derby project",
+      "url": "https://db.apache.org/derby/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "storage-mongodb-docs",
+      "title": "MongoDB documentation",
+      "authority": "MongoDB project",
+      "url": "https://www.mongodb.com/docs/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "storage-couchdb-docs",
+      "title": "Apache CouchDB documentation",
+      "authority": "Apache CouchDB project",
+      "url": "https://docs.couchdb.org/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "storage-redis-docs",
+      "title": "Redis documentation",
+      "authority": "Redis project",
+      "url": "https://redis.io/docs/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "storage-valkey-docs",
+      "title": "Valkey documentation",
+      "authority": "Valkey project",
+      "url": "https://valkey.io/topics/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "storage-rocksdb-docs",
+      "title": "RocksDB documentation",
+      "authority": "RocksDB project",
+      "url": "https://rocksdb.org/docs/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "storage-neo4j-docs",
+      "title": "Neo4j documentation",
+      "authority": "Neo4j project",
+      "url": "https://neo4j.com/docs/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "storage-opensearch-docs",
+      "title": "OpenSearch documentation",
+      "authority": "OpenSearch project",
+      "url": "https://docs.opensearch.org/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "storage-influxdb-docs",
+      "title": "InfluxDB documentation",
+      "authority": "InfluxDB project",
+      "url": "https://docs.influxdata.com/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "storage-clickhouse-docs",
+      "title": "ClickHouse documentation",
+      "authority": "ClickHouse project",
+      "url": "https://clickhouse.com/docs",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "storage-s3-docs",
+      "title": "Amazon S3 documentation",
+      "authority": "Amazon S3 project",
+      "url": "https://docs.aws.amazon.com/s3/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "architecture-layered-docs",
+      "title": "Layered application documentation",
+      "authority": "Layered application project",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/n-tier",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "architecture-hexagonal-docs",
+      "title": "Ports and adapters documentation",
+      "authority": "Ports and adapters project",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/hexagonal-architecture.html",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "architecture-events-docs",
+      "title": "Event-driven architecture documentation",
+      "authority": "Event-driven architecture project",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "architecture-serverless-docs",
+      "title": "Managed functions architecture documentation",
+      "authority": "Managed functions architecture project",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "frontend-ssr-docs",
+      "title": "Request-time HTML rendering documentation",
+      "authority": "Request-time HTML rendering project",
+      "url": "https://nextjs.org/docs/pages/building-your-application/rendering/server-side-rendering",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "frontend-ssg-docs",
+      "title": "Build-time HTML generation documentation",
+      "authority": "Build-time HTML generation project",
+      "url": "https://docs.astro.build/en/guides/on-demand-rendering/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "frontend-cross-platform-docs",
+      "title": "Cross-platform native frontend documentation",
+      "authority": "Cross-platform native frontend project",
+      "url": "https://docs.flutter.dev/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "backend-functions-docs",
+      "title": "Managed function backend documentation",
+      "authority": "Managed function backend project",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "backend-embedded-docs",
+      "title": "Embedded local service documentation",
+      "authority": "Embedded local service project",
+      "url": "https://docs.python.org/3/library/socket.html",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "protocol-openapi-docs",
+      "title": "HTTP API with OpenAPI contract documentation",
+      "authority": "HTTP API with OpenAPI contract project",
+      "url": "https://spec.openapis.org/oas/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "protocol-asyncapi-docs",
+      "title": "Message API with AsyncAPI contract documentation",
+      "authority": "Message API with AsyncAPI contract project",
+      "url": "https://www.asyncapi.com/docs/tools/generator/asyncapi-document",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "protocol-grpc-docs",
+      "title": "gRPC interface documentation",
+      "authority": "gRPC interface project",
+      "url": "https://grpc.io/docs/what-is-grpc/core-concepts/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "protocol-sse-docs",
+      "title": "Server-sent events documentation",
+      "authority": "Server-sent events project",
+      "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "structure-layered-docs",
+      "title": "Layered service modules documentation",
+      "authority": "Layered service modules project",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/n-tier",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "structure-ports-docs",
+      "title": "Ports and adapters modules documentation",
+      "authority": "Ports and adapters modules project",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/hexagonal-architecture.html",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "structure-events-docs",
+      "title": "Event processing modules documentation",
+      "authority": "Event processing modules project",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "architecture-client-docs",
+      "title": "Client-only application documentation",
+      "authority": "Client-only application project",
+      "url": "https://html.spec.whatwg.org/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "architecture-microservices-docs",
+      "title": "Independently deployed services documentation",
+      "authority": "Independently deployed services project",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "protocol-graphql-docs",
+      "title": "GraphQL API documentation",
+      "authority": "GraphQL API project",
+      "url": "https://spec.graphql.org/",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "protocol-websocket-docs",
+      "title": "WebSocket interface documentation",
+      "authority": "WebSocket interface project",
+      "url": "https://www.rfc-editor.org/rfc/rfc6455.html",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "protocol-ipc-docs",
+      "title": "Local process interface documentation",
+      "authority": "Local process interface project",
+      "url": "https://docs.python.org/3/library/socket.html",
+      "version": "rolling",
+      "license": "unknown",
+      "retrieval": "unverified",
+      "role": "reference",
+      "redistributable": false
+    },
+    {
+      "id": "iso-sql-foundation",
+      "title": "ISO/IEC 9075-2:2023",
+      "authority": "ISO/IEC",
+      "version": "ISO/IEC 9075-2:2023",
+      "license": "unknown",
+      "retrieval": "verified",
+      "verified_on": "2026-12-06",
+      "review_scope": "public-standard-entry",
+      "url": "https://www.iso.org/standard/76584.html",
+      "role": "normative",
+      "redistributable": false
+    },
+    {
+      "id": "iso-c-2024",
+      "title": "ISO/IEC 9899:2024",
+      "authority": "ISO/IEC",
+      "version": "ISO/IEC 9899:2024",
+      "license": "unknown",
+      "retrieval": "verified",
+      "verified_on": "2026-12-06",
+      "review_scope": "public-standard-entry",
+      "url": "https://www.iso.org/standard/82075.html",
+      "role": "normative",
+      "redistributable": false
+    },
+    {
+      "id": "iso-cpp-2024",
+      "title": "ISO/IEC 14882:2024",
+      "authority": "ISO/IEC",
+      "version": "ISO/IEC 14882:2024",
+      "license": "unknown",
+      "retrieval": "verified",
+      "verified_on": "2026-12-06",
+      "review_scope": "public-standard-entry",
+      "url": "https://www.iso.org/standard/83626.html",
+      "role": "normative",
+      "redistributable": false
+    },
+    {
+      "id": "ecma-csharp-334",
+      "title": "ECMA-334:2023",
+      "authority": "Ecma International",
+      "version": "ECMA-334:2023",
+      "license": "unknown",
+      "retrieval": "verified",
+      "verified_on": "2026-12-06",
+      "review_scope": "public-standard-entry",
+      "url": "https://ecma-international.org/publications-and-standards/standards/ecma-334/",
+      "role": "normative",
+      "redistributable": false
+    },
+    {
+      "id": "ecma-262-catalog",
+      "title": "ECMA-262 official index",
+      "authority": "Ecma International",
+      "version": "ECMA-262 official index",
+      "license": "unknown",
+      "retrieval": "verified",
+      "verified_on": "2026-12-06",
+      "review_scope": "public-standard-entry",
+      "url": "https://ecma-international.org/publications-and-standards/standards/ecma-262/",
+      "role": "normative",
+      "redistributable": false
+    },
+    {
+      "id": "pypi-django-d9c2106e1f82c4ef",
+      "title": "PyPI metadata for django 5.2.1",
+      "authority": "PyPI",
+      "version": "5.2.1",
+      "license": "unknown",
+      "retrieval": "verified",
+      "redistributable": false,
+      "url": "https://pypi.org/project/django/5.2.1/",
+      "role": "reference",
+      "verified_on": "2026-12-06",
+      "snapshot_sha256": "d9c2106e1f82c4ef2276fd50656d6f1bf57a27c29f50e5f33e45987b14e9914e",
+      "review_scope": "registry-metadata"
+    },
+    {
+      "id": "pypi-fastapi-89c60a79662e8659",
+      "title": "PyPI metadata for fastapi 0.115.12",
+      "authority": "PyPI",
+      "version": "0.115.12",
+      "license": "unknown",
+      "retrieval": "verified",
+      "redistributable": false,
+      "url": "https://pypi.org/project/fastapi/0.115.12/",
+      "role": "reference",
+      "verified_on": "2026-12-06",
+      "snapshot_sha256": "89c60a79662e8659330be19db244e8d2cba27b0912eb44d9299cafe64443a4ba",
+      "review_scope": "registry-metadata"
+    },
+    {
+      "id": "pypi-flask-cdfe69d877104ed8",
+      "title": "PyPI metadata for flask 3.1.0",
+      "authority": "PyPI",
+      "version": "3.1.0",
+      "license": "unknown",
+      "retrieval": "verified",
+      "redistributable": false,
+      "url": "https://pypi.org/project/flask/3.1.0/",
+      "role": "reference",
+      "verified_on": "2026-12-06",
+      "snapshot_sha256": "cdfe69d877104ed87f7d3252968e6004c4613f95b211023433c822fbf05875d7",
+      "review_scope": "registry-metadata"
+    },
+    {
+      "id": "pypi-numpy-4e269a8fe7f00770",
+      "title": "PyPI metadata for numpy 2.2.5",
+      "authority": "PyPI",
+      "version": "2.2.5",
+      "license": "unknown",
+      "retrieval": "verified",
+      "redistributable": false,
+      "url": "https://pypi.org/project/numpy/2.2.5/",
+      "role": "reference",
+      "verified_on": "2026-12-06",
+      "snapshot_sha256": "4e269a8fe7f00770fe09b2be04efefb3932ead2e83a5670fd8675fdeb6188bd8",
+      "review_scope": "registry-metadata"
+    },
+    {
+      "id": "pypi-pandas-cd4666ecf0b0ad31",
+      "title": "PyPI metadata for pandas 2.2.3",
+      "authority": "PyPI",
+      "version": "2.2.3",
+      "license": "unknown",
+      "retrieval": "verified",
+      "redistributable": false,
+      "url": "https://pypi.org/project/pandas/2.2.3/",
+      "role": "reference",
+      "verified_on": "2026-12-06",
+      "snapshot_sha256": "cd4666ecf0b0ad318e3c30795d387f152d08dc574a4f92705efaab72a5c2357b",
+      "review_scope": "registry-metadata"
+    },
+    {
+      "id": "pypi-pytest-3c29b9046afeedfe",
+      "title": "PyPI metadata for pytest 8.3.5",
+      "authority": "PyPI",
+      "version": "8.3.5",
+      "license": "unknown",
+      "retrieval": "verified",
+      "redistributable": false,
+      "url": "https://pypi.org/project/pytest/8.3.5/",
+      "role": "reference",
+      "verified_on": "2026-12-06",
+      "snapshot_sha256": "3c29b9046afeedfe9ac26600a237077a870634103edd384e8f14f382a9ca8571",
+      "review_scope": "registry-metadata"
+    },
+    {
+      "id": "pypi-sqlalchemy-3430219aeb4b837b",
+      "title": "PyPI metadata for sqlalchemy 2.0.40",
+      "authority": "PyPI",
+      "version": "2.0.40",
+      "license": "unknown",
+      "retrieval": "verified",
+      "redistributable": false,
+      "url": "https://pypi.org/project/sqlalchemy/2.0.40/",
+      "role": "reference",
+      "verified_on": "2026-12-06",
+      "snapshot_sha256": "3430219aeb4b837bfab18b9abed5085e2ee98727bb44fd2bb5dad8e1c6e5987c",
+      "review_scope": "registry-metadata"
+    },
+    {
+      "id": "pypi-starlette-8e01a220d0d95a3e",
+      "title": "PyPI metadata for starlette 0.46.2",
+      "authority": "PyPI",
+      "version": "0.46.2",
+      "license": "unknown",
+      "retrieval": "verified",
+      "redistributable": false,
+      "url": "https://pypi.org/project/starlette/0.46.2/",
+      "role": "reference",
+      "verified_on": "2026-12-06",
+      "snapshot_sha256": "8e01a220d0d95a3e5e6b5f4750b591cf900c3e0e8f868c83a48c23a2d906cbaa",
+      "review_scope": "registry-metadata"
     }
   ],
   "records": [
@@ -186,10 +1781,10 @@
       "id": "python",
       "kind": "language",
       "title": "Python",
-      "revision": 1,
+      "revision": 3,
       "license": "MIT",
       "lifecycle": "reviewed",
-      "confidence": "documented",
+      "confidence": "source-reviewed",
       "applicability": {},
       "limitations": [
         "Toolchain versions and measured safety are unknown."
@@ -203,22 +1798,25 @@
         }
       ],
       "profile": {
-        "family": "general-purpose",
+        "category": "general-purpose",
         "typing": "dynamic",
-        "platform": "unknown",
-        "runtime": "unknown",
+        "runtime": "Python runtime",
+        "purpose": "Applications, scripting and data processing",
+        "safety": "unknown",
         "ecosystem": "unknown",
-        "deployment": "unknown"
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
       }
     },
     {
       "id": "rust",
       "kind": "language",
       "title": "Rust",
-      "revision": 1,
+      "revision": 3,
       "license": "MIT",
       "lifecycle": "reviewed",
-      "confidence": "documented",
+      "confidence": "source-reviewed",
       "applicability": {},
       "limitations": [
         "Toolchain versions and measured safety are unknown."
@@ -232,22 +1830,25 @@
         }
       ],
       "profile": {
-        "family": "general-purpose",
+        "category": "general-purpose",
         "typing": "static",
-        "platform": "unknown",
-        "runtime": "unknown",
+        "runtime": "Native toolchain",
+        "purpose": "Systems and applications",
+        "safety": "unknown",
         "ecosystem": "unknown",
-        "deployment": "unknown"
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
       }
     },
     {
       "id": "go",
       "kind": "language",
       "title": "Go",
-      "revision": 1,
+      "revision": 3,
       "license": "MIT",
       "lifecycle": "reviewed",
-      "confidence": "documented",
+      "confidence": "source-reviewed",
       "applicability": {},
       "limitations": [
         "Toolchain versions and measured safety are unknown."
@@ -261,22 +1862,25 @@
         }
       ],
       "profile": {
-        "family": "general-purpose",
+        "category": "general-purpose",
         "typing": "static",
-        "platform": "unknown",
-        "runtime": "unknown",
+        "runtime": "Go toolchain",
+        "purpose": "Applications and network services",
+        "safety": "unknown",
         "ecosystem": "unknown",
-        "deployment": "unknown"
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
       }
     },
     {
       "id": "html",
       "kind": "language",
       "title": "HTML",
-      "revision": 1,
+      "revision": 3,
       "license": "MIT",
       "lifecycle": "proposed",
-      "confidence": "unverified",
+      "confidence": "source-reviewed",
       "applicability": {},
       "limitations": [
         "Toolchain versions and measured safety are unknown."
@@ -290,27 +1894,36 @@
         }
       ],
       "profile": {
-        "family": "markup",
+        "category": "markup",
         "typing": "not applicable",
-        "platform": "unknown",
-        "runtime": "unknown",
+        "runtime": "HTML renderer",
+        "purpose": "Web documents and interfaces",
+        "safety": "unknown",
         "ecosystem": "unknown",
-        "deployment": "unknown"
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
       }
     },
     {
       "id": "sql",
       "kind": "language",
       "title": "SQL",
-      "revision": 1,
+      "revision": 3,
       "license": "MIT",
       "lifecycle": "reviewed",
-      "confidence": "documented",
+      "confidence": "source-reviewed",
       "applicability": {},
       "limitations": [
         "Toolchain versions and measured safety are unknown."
       ],
       "claims": [
+        {
+          "text": "The official catalog entry identifies ISO/IEC 9075-2:2023 for SQL/Foundation.",
+          "sources": [
+            "iso-sql-foundation"
+          ]
+        },
         {
           "text": "Seed profile for SQL. Platform and runtime compatibility must be checked per chosen toolchain.",
           "sources": [
@@ -319,12 +1932,15 @@
         }
       ],
       "profile": {
-        "family": "query",
-        "typing": "dialect-dependent",
-        "platform": "unknown",
-        "runtime": "unknown",
+        "category": "query",
+        "typing": "database dialect",
+        "runtime": "Database engine",
+        "purpose": "Queries and data manipulation",
+        "safety": "unknown",
         "ecosystem": "unknown",
-        "deployment": "unknown"
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
       }
     },
     {
@@ -437,7 +2053,7 @@
       "id": "architecture-static",
       "kind": "architecture",
       "title": "Static delivery",
-      "revision": 1,
+      "revision": 2,
       "license": "MIT",
       "lifecycle": "proposed",
       "confidence": "engineering-judgment",
@@ -457,7 +2073,8 @@
           "ui": true,
           "public_api": false,
           "custom_server": false,
-          "persistent_data": false
+          "persistent_data": false,
+          "web_ui": true
         },
         "provides": [
           "web-content"
@@ -1678,6 +3295,4016 @@
           ]
         }
       ]
+    },
+    {
+      "id": "javascript",
+      "kind": "language",
+      "title": "JavaScript",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "The official catalog entry identifies ECMA-262 official index for published editions.",
+          "sources": [
+            "ecma-262-catalog"
+          ]
+        },
+        {
+          "text": "Web scripting and application logic.",
+          "sources": [
+            "javascript-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "general-purpose",
+        "typing": "dynamic",
+        "runtime": "Browser or JavaScript runtime",
+        "purpose": "Web scripting and application logic",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "typescript",
+      "kind": "language",
+      "title": "TypeScript",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "Typed application source.",
+          "sources": [
+            "typescript-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "general-purpose",
+        "typing": "static checking",
+        "runtime": "JavaScript after compilation",
+        "purpose": "Typed application source",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "java",
+      "kind": "language",
+      "title": "Java",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "Applications and libraries.",
+          "sources": [
+            "java-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "general-purpose",
+        "typing": "static",
+        "runtime": "JVM",
+        "purpose": "Applications and libraries",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "kotlin",
+      "kind": "language",
+      "title": "Kotlin",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "Applications and libraries.",
+          "sources": [
+            "kotlin-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "general-purpose",
+        "typing": "static",
+        "runtime": "JVM, native or JavaScript target",
+        "purpose": "Applications and libraries",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "swift",
+      "kind": "language",
+      "title": "Swift",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "Applications and systems.",
+          "sources": [
+            "swift-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "general-purpose",
+        "typing": "static",
+        "runtime": "Native compilation",
+        "purpose": "Applications and systems",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "c-lang",
+      "kind": "language",
+      "title": "C",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "The official catalog entry identifies ISO/IEC 9899:2024 for C language.",
+          "sources": [
+            "iso-c-2024"
+          ]
+        },
+        {
+          "text": "Systems and embedded software.",
+          "sources": [
+            "c-lang-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "general-purpose",
+        "typing": "static",
+        "runtime": "Native toolchain",
+        "purpose": "Systems and embedded software",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "cpp",
+      "kind": "language",
+      "title": "C++",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "The official catalog entry identifies ISO/IEC 14882:2024 for C++ language.",
+          "sources": [
+            "iso-cpp-2024"
+          ]
+        },
+        {
+          "text": "Systems and applications.",
+          "sources": [
+            "cpp-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "general-purpose",
+        "typing": "static",
+        "runtime": "Native toolchain",
+        "purpose": "Systems and applications",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "csharp",
+      "kind": "language",
+      "title": "C#",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "The official catalog entry identifies ECMA-334:2023 for C# language.",
+          "sources": [
+            "ecma-csharp-334"
+          ]
+        },
+        {
+          "text": "Applications and libraries.",
+          "sources": [
+            "csharp-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "general-purpose",
+        "typing": "static",
+        "runtime": ".NET",
+        "purpose": "Applications and libraries",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "fsharp",
+      "kind": "language",
+      "title": "F#",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "Functional applications.",
+          "sources": [
+            "fsharp-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "general-purpose",
+        "typing": "static",
+        "runtime": ".NET",
+        "purpose": "Functional applications",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "ruby",
+      "kind": "language",
+      "title": "Ruby",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "Applications and scripting.",
+          "sources": [
+            "ruby-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "general-purpose",
+        "typing": "dynamic",
+        "runtime": "Ruby runtime",
+        "purpose": "Applications and scripting",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "php",
+      "kind": "language",
+      "title": "PHP",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "Web applications and scripting.",
+          "sources": [
+            "php-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "general-purpose",
+        "typing": "dynamic with type declarations",
+        "runtime": "PHP runtime",
+        "purpose": "Web applications and scripting",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "perl",
+      "kind": "language",
+      "title": "Perl",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "Text and automation.",
+          "sources": [
+            "perl-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "scripting",
+        "typing": "dynamic",
+        "runtime": "Perl interpreter",
+        "purpose": "Text and automation",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "lua",
+      "kind": "language",
+      "title": "Lua",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "Embedded scripting.",
+          "sources": [
+            "lua-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "scripting",
+        "typing": "dynamic",
+        "runtime": "Lua interpreter",
+        "purpose": "Embedded scripting",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "haskell",
+      "kind": "language",
+      "title": "Haskell",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "Functional applications.",
+          "sources": [
+            "haskell-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "general-purpose",
+        "typing": "static",
+        "runtime": "Haskell compiler/runtime",
+        "purpose": "Functional applications",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "elixir",
+      "kind": "language",
+      "title": "Elixir",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "Concurrent applications.",
+          "sources": [
+            "elixir-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "general-purpose",
+        "typing": "dynamic",
+        "runtime": "BEAM",
+        "purpose": "Concurrent applications",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "erlang",
+      "kind": "language",
+      "title": "Erlang",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "Concurrent applications.",
+          "sources": [
+            "erlang-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "general-purpose",
+        "typing": "dynamic",
+        "runtime": "BEAM",
+        "purpose": "Concurrent applications",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "scala",
+      "kind": "language",
+      "title": "Scala",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "Functional and object-oriented applications.",
+          "sources": [
+            "scala-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "general-purpose",
+        "typing": "static",
+        "runtime": "JVM or alternative target",
+        "purpose": "Functional and object-oriented applications",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "clojure",
+      "kind": "language",
+      "title": "Clojure",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "Functional applications.",
+          "sources": [
+            "clojure-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "general-purpose",
+        "typing": "dynamic",
+        "runtime": "JVM or alternative target",
+        "purpose": "Functional applications",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "dart",
+      "kind": "language",
+      "title": "Dart",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "Applications and libraries.",
+          "sources": [
+            "dart-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "general-purpose",
+        "typing": "static",
+        "runtime": "Dart or web target",
+        "purpose": "Applications and libraries",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "julia",
+      "kind": "language",
+      "title": "Julia",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "Numerical programming.",
+          "sources": [
+            "julia-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "general-purpose",
+        "typing": "dynamic",
+        "runtime": "Julia runtime",
+        "purpose": "Numerical programming",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "r-lang",
+      "kind": "language",
+      "title": "R",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "Statistics and data analysis.",
+          "sources": [
+            "r-lang-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "domain-specific",
+        "typing": "dynamic",
+        "runtime": "R runtime",
+        "purpose": "Statistics and data analysis",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "bash",
+      "kind": "language",
+      "title": "Bash",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "Shell automation.",
+          "sources": [
+            "bash-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "scripting",
+        "typing": "dynamic",
+        "runtime": "Bash shell",
+        "purpose": "Shell automation",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "powershell",
+      "kind": "language",
+      "title": "PowerShell",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "Shell automation.",
+          "sources": [
+            "powershell-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "scripting",
+        "typing": "dynamic",
+        "runtime": "PowerShell",
+        "purpose": "Shell automation",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "css",
+      "kind": "language",
+      "title": "CSS",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "Presentation and layout.",
+          "sources": [
+            "css-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "stylesheet",
+        "typing": "not applicable",
+        "runtime": "CSS renderer",
+        "purpose": "Presentation and layout",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "xml",
+      "kind": "language",
+      "title": "XML",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source-reviewed",
+      "applicability": {},
+      "limitations": [
+        "Confirm runtime version, target and ecosystem support."
+      ],
+      "claims": [
+        {
+          "text": "Structured data exchange.",
+          "sources": [
+            "xml-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "category": "markup",
+        "typing": "not applicable",
+        "runtime": "XML processor",
+        "purpose": "Structured data exchange",
+        "safety": "unknown",
+        "ecosystem": "unknown",
+        "platform": "unknown",
+        "deployment": "unknown",
+        "evidence_scope": "Source identity and scope; compatibility not tested"
+      }
+    },
+    {
+      "id": "nodejs",
+      "kind": "runtime",
+      "title": "Node.js",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Version, ABI and host compatibility require confirmation."
+      ],
+      "claims": [
+        {
+          "text": "Execution or build environment for compatible source and packages.",
+          "sources": [
+            "nodejs-docs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "browser-js",
+      "kind": "runtime",
+      "title": "Browser JavaScript",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Version, ABI and host compatibility require confirmation."
+      ],
+      "claims": [
+        {
+          "text": "Execution or build environment for compatible source and packages.",
+          "sources": [
+            "browser-js-docs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jvm",
+      "kind": "runtime",
+      "title": "Java Virtual Machine",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Version, ABI and host compatibility require confirmation."
+      ],
+      "claims": [
+        {
+          "text": "Execution or build environment for compatible source and packages.",
+          "sources": [
+            "jvm-docs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dotnet",
+      "kind": "runtime",
+      "title": ".NET",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Version, ABI and host compatibility require confirmation."
+      ],
+      "claims": [
+        {
+          "text": "Execution or build environment for compatible source and packages.",
+          "sources": [
+            "dotnet-docs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ruby-runtime",
+      "kind": "runtime",
+      "title": "Ruby runtime",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Version, ABI and host compatibility require confirmation."
+      ],
+      "claims": [
+        {
+          "text": "Execution or build environment for compatible source and packages.",
+          "sources": [
+            "ruby-runtime-docs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "php-runtime",
+      "kind": "runtime",
+      "title": "PHP runtime",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Version, ABI and host compatibility require confirmation."
+      ],
+      "claims": [
+        {
+          "text": "Execution or build environment for compatible source and packages.",
+          "sources": [
+            "php-runtime-docs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beam",
+      "kind": "runtime",
+      "title": "BEAM",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Version, ABI and host compatibility require confirmation."
+      ],
+      "claims": [
+        {
+          "text": "Execution or build environment for compatible source and packages.",
+          "sources": [
+            "beam-docs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dart-runtime",
+      "kind": "runtime",
+      "title": "Dart runtime",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Version, ABI and host compatibility require confirmation."
+      ],
+      "claims": [
+        {
+          "text": "Execution or build environment for compatible source and packages.",
+          "sources": [
+            "dart-runtime-docs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swift-runtime",
+      "kind": "runtime",
+      "title": "Swift toolchain",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Version, ABI and host compatibility require confirmation."
+      ],
+      "claims": [
+        {
+          "text": "Execution or build environment for compatible source and packages.",
+          "sources": [
+            "swift-runtime-docs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "native-toolchain",
+      "kind": "runtime",
+      "title": "Native toolchain",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Version, ABI and host compatibility require confirmation."
+      ],
+      "claims": [
+        {
+          "text": "Execution or build environment for compatible source and packages.",
+          "sources": [
+            "native-toolchain-docs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "django",
+      "kind": "framework",
+      "title": "Django",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for web backend.",
+          "sources": [
+            "django-docs"
+          ]
+        },
+        {
+          "text": "PyPI release 5.2.1 declares Python requirement >=3.10.",
+          "sources": [
+            "pypi-django-d9c2106e1f82c4ef"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "cpython",
+        "purpose": "web backend",
+        "supported_versions": "unknown",
+        "platform": "unknown",
+        "release_metadata": {
+          "5.2.1": {
+            "requires_python": ">=3.10",
+            "source_id": "pypi-django-d9c2106e1f82c4ef"
+          }
+        }
+      }
+    },
+    {
+      "id": "flask",
+      "kind": "framework",
+      "title": "Flask",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for web backend.",
+          "sources": [
+            "flask-docs"
+          ]
+        },
+        {
+          "text": "PyPI release 3.1.0 declares Python requirement >=3.9.",
+          "sources": [
+            "pypi-flask-cdfe69d877104ed8"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "cpython",
+        "purpose": "web backend",
+        "supported_versions": "unknown",
+        "platform": "unknown",
+        "release_metadata": {
+          "3.1.0": {
+            "requires_python": ">=3.9",
+            "source_id": "pypi-flask-cdfe69d877104ed8"
+          }
+        }
+      }
+    },
+    {
+      "id": "fastapi",
+      "kind": "framework",
+      "title": "FastAPI",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for API service.",
+          "sources": [
+            "fastapi-docs"
+          ]
+        },
+        {
+          "text": "PyPI release 0.115.12 declares Python requirement >=3.8.",
+          "sources": [
+            "pypi-fastapi-89c60a79662e8659"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "cpython",
+        "purpose": "API service",
+        "supported_versions": "unknown",
+        "platform": "unknown",
+        "release_metadata": {
+          "0.115.12": {
+            "requires_python": ">=3.8",
+            "source_id": "pypi-fastapi-89c60a79662e8659"
+          }
+        }
+      }
+    },
+    {
+      "id": "starlette",
+      "kind": "framework",
+      "title": "Starlette",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for ASGI service.",
+          "sources": [
+            "starlette-docs"
+          ]
+        },
+        {
+          "text": "PyPI release 0.46.2 declares Python requirement >=3.9.",
+          "sources": [
+            "pypi-starlette-8e01a220d0d95a3e"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "cpython",
+        "purpose": "ASGI service",
+        "supported_versions": "unknown",
+        "platform": "unknown",
+        "release_metadata": {
+          "0.46.2": {
+            "requires_python": ">=3.9",
+            "source_id": "pypi-starlette-8e01a220d0d95a3e"
+          }
+        }
+      }
+    },
+    {
+      "id": "aiohttp",
+      "kind": "framework",
+      "title": "aiohttp",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for async HTTP service.",
+          "sources": [
+            "aiohttp-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "cpython",
+        "purpose": "async HTTP service",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "jinja",
+      "kind": "tool",
+      "title": "Jinja",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for templating.",
+          "sources": [
+            "jinja-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "cpython",
+        "purpose": "templating",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "sqlalchemy",
+      "kind": "tool",
+      "title": "SQLAlchemy",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for database access.",
+          "sources": [
+            "sqlalchemy-docs"
+          ]
+        },
+        {
+          "text": "PyPI release 2.0.40 declares Python requirement >=3.7.",
+          "sources": [
+            "pypi-sqlalchemy-3430219aeb4b837b"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "cpython",
+        "purpose": "database access",
+        "supported_versions": "unknown",
+        "platform": "unknown",
+        "release_metadata": {
+          "2.0.40": {
+            "requires_python": ">=3.7",
+            "source_id": "pypi-sqlalchemy-3430219aeb4b837b"
+          }
+        }
+      }
+    },
+    {
+      "id": "pytest",
+      "kind": "tool",
+      "title": "pytest",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for test runner.",
+          "sources": [
+            "pytest-docs"
+          ]
+        },
+        {
+          "text": "PyPI release 8.3.5 declares Python requirement >=3.8.",
+          "sources": [
+            "pypi-pytest-3c29b9046afeedfe"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "cpython",
+        "purpose": "test runner",
+        "supported_versions": "unknown",
+        "platform": "unknown",
+        "release_metadata": {
+          "8.3.5": {
+            "requires_python": ">=3.8",
+            "source_id": "pypi-pytest-3c29b9046afeedfe"
+          }
+        }
+      }
+    },
+    {
+      "id": "pip",
+      "kind": "tool",
+      "title": "pip",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for package installation.",
+          "sources": [
+            "pip-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "cpython",
+        "purpose": "package installation",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "numpy",
+      "kind": "tool",
+      "title": "NumPy",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for numerical arrays.",
+          "sources": [
+            "numpy-docs"
+          ]
+        },
+        {
+          "text": "PyPI release 2.2.5 declares Python requirement >=3.10.",
+          "sources": [
+            "pypi-numpy-4e269a8fe7f00770"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "cpython",
+        "purpose": "numerical arrays",
+        "supported_versions": "unknown",
+        "platform": "unknown",
+        "release_metadata": {
+          "2.2.5": {
+            "requires_python": ">=3.10",
+            "source_id": "pypi-numpy-4e269a8fe7f00770"
+          }
+        }
+      }
+    },
+    {
+      "id": "pandas",
+      "kind": "tool",
+      "title": "pandas",
+      "revision": 2,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for tabular data.",
+          "sources": [
+            "pandas-docs"
+          ]
+        },
+        {
+          "text": "PyPI release 2.2.3 declares Python requirement >=3.9.",
+          "sources": [
+            "pypi-pandas-cd4666ecf0b0ad31"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "cpython",
+        "purpose": "tabular data",
+        "supported_versions": "unknown",
+        "platform": "unknown",
+        "release_metadata": {
+          "2.2.3": {
+            "requires_python": ">=3.9",
+            "source_id": "pypi-pandas-cd4666ecf0b0ad31"
+          }
+        }
+      }
+    },
+    {
+      "id": "mkdocs",
+      "kind": "tool",
+      "title": "MkDocs",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for documentation build.",
+          "sources": [
+            "mkdocs-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "cpython",
+        "purpose": "documentation build",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "sphinx",
+      "kind": "tool",
+      "title": "Sphinx",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for documentation build.",
+          "sources": [
+            "sphinx-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "cpython",
+        "purpose": "documentation build",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "express",
+      "kind": "framework",
+      "title": "Express",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for HTTP service.",
+          "sources": [
+            "express-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "nodejs",
+        "purpose": "HTTP service",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "fastify",
+      "kind": "framework",
+      "title": "Fastify",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for HTTP service.",
+          "sources": [
+            "fastify-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "nodejs",
+        "purpose": "HTTP service",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "nestjs",
+      "kind": "framework",
+      "title": "NestJS",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for service architecture.",
+          "sources": [
+            "nestjs-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "nodejs",
+        "purpose": "service architecture",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "nextjs",
+      "kind": "framework",
+      "title": "Next.js",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for web application build and rendering.",
+          "sources": [
+            "nextjs-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "nodejs",
+        "purpose": "web application build and rendering",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "nuxt",
+      "kind": "framework",
+      "title": "Nuxt",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for web application build and rendering.",
+          "sources": [
+            "nuxt-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "nodejs",
+        "purpose": "web application build and rendering",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "astro",
+      "kind": "framework",
+      "title": "Astro",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for static or web application build.",
+          "sources": [
+            "astro-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "nodejs",
+        "purpose": "static or web application build",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "react",
+      "kind": "framework",
+      "title": "React",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for client interface.",
+          "sources": [
+            "react-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "browser-js",
+        "purpose": "client interface",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "vue",
+      "kind": "framework",
+      "title": "Vue",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for client interface.",
+          "sources": [
+            "vue-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "browser-js",
+        "purpose": "client interface",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "svelte",
+      "kind": "framework",
+      "title": "Svelte",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for client interface.",
+          "sources": [
+            "svelte-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "browser-js",
+        "purpose": "client interface",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "vite",
+      "kind": "tool",
+      "title": "Vite",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for frontend build.",
+          "sources": [
+            "vite-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "nodejs",
+        "purpose": "frontend build",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "webpack",
+      "kind": "tool",
+      "title": "webpack",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for bundling.",
+          "sources": [
+            "webpack-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "nodejs",
+        "purpose": "bundling",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "ts-compiler",
+      "kind": "tool",
+      "title": "TypeScript compiler",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for type checking and emission.",
+          "sources": [
+            "ts-compiler-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "nodejs",
+        "purpose": "type checking and emission",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "eslint",
+      "kind": "tool",
+      "title": "ESLint",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for linting.",
+          "sources": [
+            "eslint-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "nodejs",
+        "purpose": "linting",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "prettier",
+      "kind": "tool",
+      "title": "Prettier",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for formatting.",
+          "sources": [
+            "prettier-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "nodejs",
+        "purpose": "formatting",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "vitest",
+      "kind": "tool",
+      "title": "Vitest",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for test runner.",
+          "sources": [
+            "vitest-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "nodejs",
+        "purpose": "test runner",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "jest",
+      "kind": "tool",
+      "title": "Jest",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for test runner.",
+          "sources": [
+            "jest-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "nodejs",
+        "purpose": "test runner",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "playwright",
+      "kind": "tool",
+      "title": "Playwright",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for browser tests.",
+          "sources": [
+            "playwright-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "nodejs",
+        "purpose": "browser tests",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "npm",
+      "kind": "tool",
+      "title": "npm",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for dependency management.",
+          "sources": [
+            "npm-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "nodejs",
+        "purpose": "dependency management",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "pnpm",
+      "kind": "tool",
+      "title": "pnpm",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for dependency management.",
+          "sources": [
+            "pnpm-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "nodejs",
+        "purpose": "dependency management",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "spring",
+      "kind": "framework",
+      "title": "Spring Framework",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for service development.",
+          "sources": [
+            "spring-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "jvm",
+        "purpose": "service development",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "quarkus",
+      "kind": "framework",
+      "title": "Quarkus",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for service development.",
+          "sources": [
+            "quarkus-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "jvm",
+        "purpose": "service development",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "micronaut",
+      "kind": "framework",
+      "title": "Micronaut",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for service development.",
+          "sources": [
+            "micronaut-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "jvm",
+        "purpose": "service development",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "ktor",
+      "kind": "framework",
+      "title": "Ktor",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for Kotlin HTTP service.",
+          "sources": [
+            "ktor-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "jvm",
+        "purpose": "Kotlin HTTP service",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "gradle",
+      "kind": "tool",
+      "title": "Gradle",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for build automation.",
+          "sources": [
+            "gradle-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "jvm",
+        "purpose": "build automation",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "maven",
+      "kind": "tool",
+      "title": "Maven",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for build automation.",
+          "sources": [
+            "maven-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "jvm",
+        "purpose": "build automation",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "junit",
+      "kind": "tool",
+      "title": "JUnit",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for test runner.",
+          "sources": [
+            "junit-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "jvm",
+        "purpose": "test runner",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "aspnet",
+      "kind": "framework",
+      "title": "ASP.NET Core",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for HTTP service.",
+          "sources": [
+            "aspnet-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "dotnet",
+        "purpose": "HTTP service",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "efcore",
+      "kind": "tool",
+      "title": "EF Core",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for database access.",
+          "sources": [
+            "efcore-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "dotnet",
+        "purpose": "database access",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "xunit",
+      "kind": "tool",
+      "title": "xUnit.net",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for test runner.",
+          "sources": [
+            "xunit-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "dotnet",
+        "purpose": "test runner",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "rails",
+      "kind": "framework",
+      "title": "Ruby on Rails",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for web application.",
+          "sources": [
+            "rails-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "ruby-runtime",
+        "purpose": "web application",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "sinatra",
+      "kind": "framework",
+      "title": "Sinatra",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for HTTP service.",
+          "sources": [
+            "sinatra-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "ruby-runtime",
+        "purpose": "HTTP service",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "bundler",
+      "kind": "tool",
+      "title": "Bundler",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for dependency management.",
+          "sources": [
+            "bundler-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "ruby-runtime",
+        "purpose": "dependency management",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "laravel",
+      "kind": "framework",
+      "title": "Laravel",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for web application.",
+          "sources": [
+            "laravel-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "php-runtime",
+        "purpose": "web application",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "symfony",
+      "kind": "framework",
+      "title": "Symfony",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for web application.",
+          "sources": [
+            "symfony-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "php-runtime",
+        "purpose": "web application",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "composer",
+      "kind": "tool",
+      "title": "Composer",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for dependency management.",
+          "sources": [
+            "composer-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "php-runtime",
+        "purpose": "dependency management",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "phoenix",
+      "kind": "framework",
+      "title": "Phoenix",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for web application.",
+          "sources": [
+            "phoenix-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "beam",
+        "purpose": "web application",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "flutter",
+      "kind": "framework",
+      "title": "Flutter",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for multiplatform interface.",
+          "sources": [
+            "flutter-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "dart-runtime",
+        "purpose": "multiplatform interface",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "swiftpm",
+      "kind": "tool",
+      "title": "Swift Package Manager",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for package management.",
+          "sources": [
+            "swiftpm-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "swift-runtime",
+        "purpose": "package management",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "cmake",
+      "kind": "tool",
+      "title": "CMake",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify exact runtime versions, supported platforms and package compatibility for the selected release."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate for native build configuration.",
+          "sources": [
+            "cmake-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "runtime": "native-toolchain",
+        "purpose": "native build configuration",
+        "supported_versions": "unknown",
+        "platform": "unknown"
+      }
+    },
+    {
+      "id": "storage-mysql",
+      "kind": "storage",
+      "title": "MySQL",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify durability, concurrent writes, backup/restore and migration against the deployed version."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate as relational database when its data model matches the workload.",
+          "sources": [
+            "storage-mysql-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "family": "relational database",
+        "transactions": "unknown",
+        "consistency": "unknown",
+        "deployment": "unknown"
+      }
+    },
+    {
+      "id": "storage-mariadb",
+      "kind": "storage",
+      "title": "MariaDB",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify durability, concurrent writes, backup/restore and migration against the deployed version."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate as relational database when its data model matches the workload.",
+          "sources": [
+            "storage-mariadb-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "family": "relational database",
+        "transactions": "unknown",
+        "consistency": "unknown",
+        "deployment": "unknown"
+      }
+    },
+    {
+      "id": "storage-sqlserver",
+      "kind": "storage",
+      "title": "SQL Server",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify durability, concurrent writes, backup/restore and migration against the deployed version."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate as relational database when its data model matches the workload.",
+          "sources": [
+            "storage-sqlserver-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "family": "relational database",
+        "transactions": "unknown",
+        "consistency": "unknown",
+        "deployment": "unknown"
+      }
+    },
+    {
+      "id": "storage-duckdb",
+      "kind": "storage",
+      "title": "DuckDB",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify durability, concurrent writes, backup/restore and migration against the deployed version."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate as embedded analytics when its data model matches the workload.",
+          "sources": [
+            "storage-duckdb-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "family": "embedded analytics",
+        "transactions": "unknown",
+        "consistency": "unknown",
+        "deployment": "unknown"
+      }
+    },
+    {
+      "id": "storage-h2",
+      "kind": "storage",
+      "title": "H2",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify durability, concurrent writes, backup/restore and migration against the deployed version."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate as embedded SQL when its data model matches the workload.",
+          "sources": [
+            "storage-h2-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "family": "embedded SQL",
+        "transactions": "unknown",
+        "consistency": "unknown",
+        "deployment": "unknown"
+      }
+    },
+    {
+      "id": "storage-derby",
+      "kind": "storage",
+      "title": "Apache Derby",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify durability, concurrent writes, backup/restore and migration against the deployed version."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate as embedded SQL when its data model matches the workload.",
+          "sources": [
+            "storage-derby-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "family": "embedded SQL",
+        "transactions": "unknown",
+        "consistency": "unknown",
+        "deployment": "unknown"
+      }
+    },
+    {
+      "id": "storage-mongodb",
+      "kind": "storage",
+      "title": "MongoDB",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify durability, concurrent writes, backup/restore and migration against the deployed version."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate as document database when its data model matches the workload.",
+          "sources": [
+            "storage-mongodb-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "family": "document database",
+        "transactions": "unknown",
+        "consistency": "unknown",
+        "deployment": "unknown"
+      }
+    },
+    {
+      "id": "storage-couchdb",
+      "kind": "storage",
+      "title": "Apache CouchDB",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify durability, concurrent writes, backup/restore and migration against the deployed version."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate as document database when its data model matches the workload.",
+          "sources": [
+            "storage-couchdb-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "family": "document database",
+        "transactions": "unknown",
+        "consistency": "unknown",
+        "deployment": "unknown"
+      }
+    },
+    {
+      "id": "storage-redis",
+      "kind": "storage",
+      "title": "Redis",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify durability, concurrent writes, backup/restore and migration against the deployed version."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate as key-value store when its data model matches the workload.",
+          "sources": [
+            "storage-redis-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "family": "key-value store",
+        "transactions": "unknown",
+        "consistency": "unknown",
+        "deployment": "unknown"
+      }
+    },
+    {
+      "id": "storage-valkey",
+      "kind": "storage",
+      "title": "Valkey",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify durability, concurrent writes, backup/restore and migration against the deployed version."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate as key-value store when its data model matches the workload.",
+          "sources": [
+            "storage-valkey-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "family": "key-value store",
+        "transactions": "unknown",
+        "consistency": "unknown",
+        "deployment": "unknown"
+      }
+    },
+    {
+      "id": "storage-rocksdb",
+      "kind": "storage",
+      "title": "RocksDB",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify durability, concurrent writes, backup/restore and migration against the deployed version."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate as embedded key-value store when its data model matches the workload.",
+          "sources": [
+            "storage-rocksdb-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "family": "embedded key-value store",
+        "transactions": "unknown",
+        "consistency": "unknown",
+        "deployment": "unknown"
+      }
+    },
+    {
+      "id": "storage-neo4j",
+      "kind": "storage",
+      "title": "Neo4j",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify durability, concurrent writes, backup/restore and migration against the deployed version."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate as graph database when its data model matches the workload.",
+          "sources": [
+            "storage-neo4j-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "family": "graph database",
+        "transactions": "unknown",
+        "consistency": "unknown",
+        "deployment": "unknown"
+      }
+    },
+    {
+      "id": "storage-opensearch",
+      "kind": "storage",
+      "title": "OpenSearch",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify durability, concurrent writes, backup/restore and migration against the deployed version."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate as search engine when its data model matches the workload.",
+          "sources": [
+            "storage-opensearch-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "family": "search engine",
+        "transactions": "unknown",
+        "consistency": "unknown",
+        "deployment": "unknown"
+      }
+    },
+    {
+      "id": "storage-influxdb",
+      "kind": "storage",
+      "title": "InfluxDB",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify durability, concurrent writes, backup/restore and migration against the deployed version."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate as time-series storage when its data model matches the workload.",
+          "sources": [
+            "storage-influxdb-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "family": "time-series storage",
+        "transactions": "unknown",
+        "consistency": "unknown",
+        "deployment": "unknown"
+      }
+    },
+    {
+      "id": "storage-clickhouse",
+      "kind": "storage",
+      "title": "ClickHouse",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify durability, concurrent writes, backup/restore and migration against the deployed version."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate as analytical SQL when its data model matches the workload.",
+          "sources": [
+            "storage-clickhouse-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "family": "analytical SQL",
+        "transactions": "unknown",
+        "consistency": "unknown",
+        "deployment": "unknown"
+      }
+    },
+    {
+      "id": "storage-s3",
+      "kind": "storage",
+      "title": "Amazon S3",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify durability, concurrent writes, backup/restore and migration against the deployed version."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate as object storage when its data model matches the workload.",
+          "sources": [
+            "storage-s3-docs"
+          ]
+        }
+      ],
+      "profile": {
+        "family": "object storage",
+        "transactions": "unknown",
+        "consistency": "unknown",
+        "deployment": "unknown"
+      }
+    },
+    {
+      "id": "architecture-layered",
+      "kind": "architecture",
+      "title": "Layered application",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Review cross-layer coupling and avoid physical tiers without a deployment reason."
+      ],
+      "claims": [
+        {
+          "text": "Separate application concerns into layers with explicit dependency direction.",
+          "sources": [
+            "architecture-layered-docs"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "architecture",
+        "when": {
+          "layered": true,
+          "custom_server": true
+        },
+        "provides": [
+          "layered-boundaries"
+        ],
+        "traits": {},
+        "scores": {}
+      },
+      "profile": {
+        "prerequisites": {
+          "layered": true,
+          "custom_server": true
+        },
+        "tradeoff": "Review cross-layer coupling and avoid physical tiers without a deployment reason."
+      }
+    },
+    {
+      "id": "architecture-hexagonal",
+      "kind": "architecture",
+      "title": "Ports and adapters",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Keep the extra boundary work proportional to the number and stability of adapters."
+      ],
+      "claims": [
+        {
+          "text": "Isolate application logic from external systems behind ports.",
+          "sources": [
+            "architecture-hexagonal-docs"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "architecture",
+        "when": {
+          "ports_adapters": true,
+          "custom_server": true
+        },
+        "provides": [
+          "ports-adapters"
+        ],
+        "traits": {},
+        "scores": {}
+      },
+      "profile": {
+        "prerequisites": {
+          "ports_adapters": true,
+          "custom_server": true
+        },
+        "tradeoff": "Keep the extra boundary work proportional to the number and stability of adapters."
+      }
+    },
+    {
+      "id": "architecture-events",
+      "kind": "architecture",
+      "title": "Event-driven architecture",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Require an explicit position on retries, ordering, duplicate delivery and observability."
+      ],
+      "claims": [
+        {
+          "text": "Use events to decouple producers from consumers.",
+          "sources": [
+            "architecture-events-docs"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "architecture",
+        "when": {
+          "event_driven": true,
+          "custom_server": true
+        },
+        "provides": [
+          "event-driven"
+        ],
+        "traits": {},
+        "scores": {}
+      },
+      "profile": {
+        "prerequisites": {
+          "event_driven": true,
+          "custom_server": true
+        },
+        "tradeoff": "Require an explicit position on retries, ordering, duplicate delivery and observability."
+      }
+    },
+    {
+      "id": "architecture-serverless",
+      "kind": "architecture",
+      "title": "Managed functions architecture",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Review provider limits, cold starts, data locality and offline restrictions."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate managed functions for discrete triggered workloads.",
+          "sources": [
+            "architecture-serverless-docs"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "architecture",
+        "when": {
+          "managed_functions": true,
+          "custom_server": true
+        },
+        "provides": [
+          "managed-functions"
+        ],
+        "traits": {},
+        "scores": {}
+      },
+      "profile": {
+        "prerequisites": {
+          "managed_functions": true,
+          "custom_server": true
+        },
+        "tradeoff": "Review provider limits, cold starts, data locality and offline restrictions."
+      }
+    },
+    {
+      "id": "frontend-ssr",
+      "kind": "frontend",
+      "title": "Request-time HTML rendering",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Validate server capacity, caching and hydration."
+      ],
+      "claims": [
+        {
+          "text": "Render request-specific HTML when needed.",
+          "sources": [
+            "frontend-ssr-docs"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "frontend",
+        "when": {
+          "server_rendering": true,
+          "ui": true,
+          "web_ui": true
+        },
+        "provides": [
+          "server-rendering"
+        ],
+        "traits": {},
+        "scores": {}
+      },
+      "profile": {
+        "prerequisites": {
+          "server_rendering": true,
+          "ui": true,
+          "web_ui": true
+        },
+        "tradeoff": "Validate server capacity, caching and hydration."
+      }
+    },
+    {
+      "id": "frontend-ssg",
+      "kind": "frontend",
+      "title": "Build-time HTML generation",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Verify rebuild frequency and handling of personalized data."
+      ],
+      "claims": [
+        {
+          "text": "Generate HTML at build time for content with suitable refresh requirements.",
+          "sources": [
+            "frontend-ssg-docs"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "frontend",
+        "when": {
+          "static_generation": true,
+          "ui": true,
+          "web_ui": true
+        },
+        "provides": [
+          "static-generation"
+        ],
+        "traits": {},
+        "scores": {}
+      },
+      "profile": {
+        "prerequisites": {
+          "static_generation": true,
+          "ui": true,
+          "web_ui": true
+        },
+        "tradeoff": "Verify rebuild frequency and handling of personalized data."
+      }
+    },
+    {
+      "id": "frontend-cross-platform",
+      "kind": "frontend",
+      "title": "Cross-platform native frontend",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Budget for per-platform accessibility and input verification."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate a shared application UI across supported targets.",
+          "sources": [
+            "frontend-cross-platform-docs"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "frontend",
+        "when": {
+          "cross_platform": true,
+          "ui": true,
+          "web_ui": false
+        },
+        "provides": [
+          "cross-platform"
+        ],
+        "traits": {},
+        "scores": {}
+      },
+      "profile": {
+        "prerequisites": {
+          "cross_platform": true,
+          "ui": true,
+          "web_ui": false
+        },
+        "tradeoff": "Budget for per-platform accessibility and input verification."
+      }
+    },
+    {
+      "id": "backend-functions",
+      "kind": "backend",
+      "title": "Managed function backend",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Review duration, retries and required permissions."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate event-triggered execution supplied by a managed platform.",
+          "sources": [
+            "backend-functions-docs"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "backend",
+        "when": {
+          "managed_functions": true,
+          "custom_server": true
+        },
+        "provides": [
+          "managed-functions"
+        ],
+        "traits": {},
+        "scores": {}
+      },
+      "profile": {
+        "prerequisites": {
+          "managed_functions": true,
+          "custom_server": true
+        },
+        "tradeoff": "Review duration, retries and required permissions."
+      }
+    },
+    {
+      "id": "backend-embedded",
+      "kind": "backend",
+      "title": "Embedded local service",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Review lifecycle, permissions and the local trust boundary."
+      ],
+      "claims": [
+        {
+          "text": "Keep a bounded service on the device when inter-process coordination is needed.",
+          "sources": [
+            "backend-embedded-docs"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "backend",
+        "when": {
+          "embedded_service": true,
+          "custom_server": true
+        },
+        "provides": [
+          "embedded-service"
+        ],
+        "traits": {},
+        "scores": {}
+      },
+      "profile": {
+        "prerequisites": {
+          "embedded_service": true,
+          "custom_server": true
+        },
+        "tradeoff": "Review lifecycle, permissions and the local trust boundary."
+      }
+    },
+    {
+      "id": "protocol-openapi",
+      "kind": "protocol",
+      "title": "HTTP API with OpenAPI contract",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Version the contract and check input validation, authentication and compatibility."
+      ],
+      "claims": [
+        {
+          "text": "Document HTTP operations and payload structures explicitly.",
+          "sources": [
+            "protocol-openapi-docs"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "protocol",
+        "when": {
+          "http_contract": true,
+          "public_api": true
+        },
+        "provides": [
+          "openapi-contract"
+        ],
+        "traits": {},
+        "scores": {}
+      },
+      "profile": {
+        "prerequisites": {
+          "http_contract": true,
+          "public_api": true
+        },
+        "tradeoff": "Version the contract and check input validation, authentication and compatibility."
+      }
+    },
+    {
+      "id": "protocol-asyncapi",
+      "kind": "protocol",
+      "title": "Message API with AsyncAPI contract",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Review delivery semantics, errors, authentication and compatibility."
+      ],
+      "claims": [
+        {
+          "text": "Describe message channels, operations and schemas.",
+          "sources": [
+            "protocol-asyncapi-docs"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "protocol",
+        "when": {
+          "event_api": true,
+          "public_api": true
+        },
+        "provides": [
+          "asyncapi-contract"
+        ],
+        "traits": {},
+        "scores": {}
+      },
+      "profile": {
+        "prerequisites": {
+          "event_api": true,
+          "public_api": true
+        },
+        "tradeoff": "Review delivery semantics, errors, authentication and compatibility."
+      }
+    },
+    {
+      "id": "protocol-grpc",
+      "kind": "protocol",
+      "title": "gRPC interface",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Review deadlines, status handling, transport security and schema evolution."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate typed RPC contracts for request-response and streaming.",
+          "sources": [
+            "protocol-grpc-docs"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "protocol",
+        "when": {
+          "rpc_streaming": true,
+          "public_api": true
+        },
+        "provides": [
+          "grpc-streaming"
+        ],
+        "traits": {},
+        "scores": {}
+      },
+      "profile": {
+        "prerequisites": {
+          "rpc_streaming": true,
+          "public_api": true
+        },
+        "tradeoff": "Review deadlines, status handling, transport security and schema evolution."
+      }
+    },
+    {
+      "id": "protocol-sse",
+      "kind": "protocol",
+      "title": "Server-sent events",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Check reconnect behavior, authorization and proxy timeouts."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate one-way HTTP event delivery to a client.",
+          "sources": [
+            "protocol-sse-docs"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "protocol",
+        "when": {
+          "server_events": true,
+          "public_api": true
+        },
+        "provides": [
+          "server-events"
+        ],
+        "traits": {},
+        "scores": {}
+      },
+      "profile": {
+        "prerequisites": {
+          "server_events": true,
+          "public_api": true
+        },
+        "tradeoff": "Check reconnect behavior, authorization and proxy timeouts."
+      }
+    },
+    {
+      "id": "structure-layered",
+      "kind": "structure",
+      "title": "Layered service modules",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Adapt module boundaries to the runtime, organization and change patterns."
+      ],
+      "claims": [
+        {
+          "text": "Separate interface, application and data access modules.",
+          "sources": [
+            "structure-layered-docs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "structure-ports",
+      "kind": "structure",
+      "title": "Ports and adapters modules",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Adapt module boundaries to the runtime, organization and change patterns."
+      ],
+      "claims": [
+        {
+          "text": "Keep application ports separate from infrastructure adapters.",
+          "sources": [
+            "structure-ports-docs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "structure-events",
+      "kind": "structure",
+      "title": "Event processing modules",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Adapt module boundaries to the runtime, organization and change patterns."
+      ],
+      "claims": [
+        {
+          "text": "Separate message contracts, publishers, consumers and idempotency mechanisms.",
+          "sources": [
+            "structure-events-docs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control-input",
+      "kind": "control",
+      "title": "Validate inputs at trust boundaries",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "advisory",
+      "applicability": {
+        "public_api": true
+      },
+      "limitations": [
+        "Validate applicability and evidence against the actual project and source version."
+      ],
+      "claims": [
+        {
+          "text": "Review boundary validation, limits, and error handling.",
+          "sources": [
+            "asvs-spec"
+          ]
+        }
+      ],
+      "verification": "Boundary validation review and negative test evidence"
+    },
+    {
+      "id": "control-dependency-review",
+      "kind": "control",
+      "title": "Dependency and release review",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "advisory",
+      "applicability": {
+        "release_artifacts": true
+      },
+      "limitations": [
+        "Validate applicability and evidence against the actual project and source version."
+      ],
+      "claims": [
+        {
+          "text": "Record dependency provenance and a security update plan.",
+          "sources": [
+            "ssdf-spec"
+          ]
+        }
+      ],
+      "verification": "Dependency inventory and release review evidence"
+    },
+    {
+      "id": "control-data-access",
+      "kind": "control",
+      "title": "Least-privilege access to sensitive data",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "advisory",
+      "applicability": {
+        "sensitive_data": true
+      },
+      "limitations": [
+        "Validate applicability and evidence against the actual project and source version."
+      ],
+      "claims": [
+        {
+          "text": "Document identities, authorized flows and the minimum privileges each actor needs.",
+          "sources": [
+            "asvs-spec"
+          ]
+        }
+      ],
+      "verification": "Role matrix and access-control test evidence"
+    },
+    {
+      "id": "privacy-retention",
+      "kind": "privacy",
+      "title": "Retention and deletion",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "advisory",
+      "applicability": {
+        "sensitive_data": true
+      },
+      "limitations": [
+        "Validate applicability and evidence against the actual project and source version."
+      ],
+      "claims": [
+        {
+          "text": "Determine retention periods, deletion behavior and backup expiry before approval.",
+          "sources": [
+            "asvs-spec"
+          ]
+        }
+      ],
+      "verification": "Retention rules and validated deletion evidence"
+    },
+    {
+      "id": "privacy-jurisdiction",
+      "kind": "privacy",
+      "title": "Jurisdiction and consent",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "advisory",
+      "applicability": {
+        "sensitive_data": true
+      },
+      "limitations": [
+        "Validate applicability and evidence against the actual project and source version."
+      ],
+      "claims": [
+        {
+          "text": "Identify governing jurisdictions and the lawful basis and consent obligations that apply.",
+          "sources": [
+            "asvs-spec"
+          ]
+        }
+      ],
+      "verification": "Recorded jurisdiction and review decision"
+    },
+    {
+      "id": "quality-availability",
+      "kind": "quality",
+      "title": "Recovery and availability objectives",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "advisory",
+      "applicability": {
+        "high_availability": true
+      },
+      "limitations": [
+        "Validate applicability and evidence against the actual project and source version."
+      ],
+      "claims": [
+        {
+          "text": "Set measurable downtime and recovery objectives.",
+          "sources": [
+            "ssdf-spec"
+          ]
+        }
+      ],
+      "verification": "Observed downtime and recovery duration during a rehearsal"
+    },
+    {
+      "id": "quality-interaction",
+      "kind": "quality",
+      "title": "Keyboard and assistive-technology paths",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "advisory",
+      "applicability": {
+        "web_ui": true
+      },
+      "limitations": [
+        "Validate applicability and evidence against the actual project and source version."
+      ],
+      "claims": [
+        {
+          "text": "Map user workflows to applicable success criteria and concrete interaction checks.",
+          "sources": [
+            "wcag-spec"
+          ]
+        }
+      ],
+      "verification": "Recorded keyboard and assistive-technology outcomes on named workflows"
+    },
+    {
+      "id": "ops-service-lifecycle",
+      "kind": "operations",
+      "title": "Service upgrade and end-of-support plan",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "advisory",
+      "applicability": {
+        "custom_server": true
+      },
+      "limitations": [
+        "Validate applicability and evidence against the actual project and source version."
+      ],
+      "claims": [
+        {
+          "text": "Pin a supported runtime and assign ownership for upgrades and rollback.",
+          "sources": [
+            "ssdf-spec"
+          ]
+        }
+      ],
+      "verification": "Version inventory and rollback rehearsal"
+    },
+    {
+      "id": "ops-offline-recovery",
+      "kind": "operations",
+      "title": "Offline recovery and data migration",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "advisory",
+      "applicability": {
+        "offline": true
+      },
+      "limitations": [
+        "Validate applicability and evidence against the actual project and source version."
+      ],
+      "claims": [
+        {
+          "text": "Plan for local data backups and interrupted migrations without a remote dependency.",
+          "sources": [
+            "sqlite-docs"
+          ]
+        }
+      ],
+      "verification": "Backup restoration and repeatable migration test"
+    },
+    {
+      "id": "test-boundary-validation",
+      "kind": "test",
+      "title": "Boundary validation regression",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "advisory",
+      "applicability": {
+        "public_api": true
+      },
+      "limitations": [
+        "Validate applicability and evidence against the actual project and source version."
+      ],
+      "claims": [
+        {
+          "text": "Tie request validation and authorization checks to the represented requirements.",
+          "sources": [
+            "asvs-spec"
+          ]
+        }
+      ],
+      "verification": "Observed results for valid and invalid requests"
+    },
+    {
+      "id": "test-outage-recovery",
+      "kind": "test",
+      "title": "Offline and recovery regression",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "advisory",
+      "applicability": {
+        "offline": true
+      },
+      "limitations": [
+        "Validate applicability and evidence against the actual project and source version."
+      ],
+      "claims": [
+        {
+          "text": "Verify that core workflows can proceed and recover without a network connection.",
+          "sources": [
+            "ssdf-spec"
+          ]
+        }
+      ],
+      "verification": "Observed offline journey and recovery after interruption"
+    },
+    {
+      "id": "test-cross-platform-ui",
+      "kind": "test",
+      "title": "Cross-platform interaction regression",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "advisory",
+      "applicability": {
+        "cross_platform": true
+      },
+      "limitations": [
+        "Validate applicability and evidence against the actual project and source version."
+      ],
+      "claims": [
+        {
+          "text": "Test layouts and input methods on each supported target.",
+          "sources": [
+            "wcag-spec"
+          ]
+        }
+      ],
+      "verification": "Observed outcomes for the supported device and input matrix"
+    },
+    {
+      "id": "architecture-client",
+      "kind": "architecture",
+      "title": "Client-only application",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Review contract versioning, errors, authentication and compatibility before approval."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate client-only application when the capability is explicitly required.",
+          "sources": [
+            "architecture-client-docs"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "architecture",
+        "when": {
+          "client_only": true,
+          "custom_server": false,
+          "ui": true
+        },
+        "provides": [
+          "client-only"
+        ],
+        "traits": {},
+        "scores": {}
+      }
+    },
+    {
+      "id": "architecture-microservices",
+      "kind": "architecture",
+      "title": "Independently deployed services",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Review contract versioning, errors, authentication and compatibility before approval."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate independently deployed services when the capability is explicitly required.",
+          "sources": [
+            "architecture-microservices-docs"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "architecture",
+        "when": {
+          "microservices": true,
+          "custom_server": true,
+          "distributed": true
+        },
+        "provides": [
+          "independent-services"
+        ],
+        "traits": {},
+        "scores": {}
+      }
+    },
+    {
+      "id": "protocol-graphql",
+      "kind": "protocol",
+      "title": "GraphQL API",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Review contract versioning, errors, authentication and compatibility before approval."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate graphql api when the capability is explicitly required.",
+          "sources": [
+            "protocol-graphql-docs"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "protocol",
+        "when": {
+          "graphql": true,
+          "public_api": true
+        },
+        "provides": [
+          "graphql"
+        ],
+        "traits": {},
+        "scores": {}
+      }
+    },
+    {
+      "id": "protocol-websocket",
+      "kind": "protocol",
+      "title": "WebSocket interface",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Review contract versioning, errors, authentication and compatibility before approval."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate websocket interface when the capability is explicitly required.",
+          "sources": [
+            "protocol-websocket-docs"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "protocol",
+        "when": {
+          "websocket": true,
+          "public_api": true
+        },
+        "provides": [
+          "websocket"
+        ],
+        "traits": {},
+        "scores": {}
+      }
+    },
+    {
+      "id": "protocol-ipc",
+      "kind": "protocol",
+      "title": "Local process interface",
+      "revision": 1,
+      "license": "MIT",
+      "lifecycle": "proposed",
+      "confidence": "source_unverified",
+      "applicability": {},
+      "limitations": [
+        "Review contract versioning, errors, authentication and compatibility before approval."
+      ],
+      "claims": [
+        {
+          "text": "Evaluate local process interface when the capability is explicitly required.",
+          "sources": [
+            "protocol-ipc-docs"
+          ]
+        }
+      ],
+      "candidate": {
+        "layer": "protocol",
+        "when": {
+          "ipc": true,
+          "public_api": false
+        },
+        "provides": [
+          "ipc"
+        ],
+        "traits": {},
+        "scores": {}
+      }
     }
   ],
   "relationships": [
@@ -1770,6 +7397,366 @@
       "from": "control-release",
       "type": "verified_by",
       "to": "test-build-provenance"
+    },
+    {
+      "from": "nodejs",
+      "type": "supports",
+      "to": "javascript"
+    },
+    {
+      "from": "browser-js",
+      "type": "supports",
+      "to": "javascript"
+    },
+    {
+      "from": "jvm",
+      "type": "supports",
+      "to": "java"
+    },
+    {
+      "from": "dotnet",
+      "type": "supports",
+      "to": "csharp"
+    },
+    {
+      "from": "ruby-runtime",
+      "type": "supports",
+      "to": "ruby"
+    },
+    {
+      "from": "php-runtime",
+      "type": "supports",
+      "to": "php"
+    },
+    {
+      "from": "beam",
+      "type": "supports",
+      "to": "erlang"
+    },
+    {
+      "from": "dart-runtime",
+      "type": "supports",
+      "to": "dart"
+    },
+    {
+      "from": "swift-runtime",
+      "type": "supports",
+      "to": "swift"
+    },
+    {
+      "from": "native-toolchain",
+      "type": "supports",
+      "to": "c-lang"
+    },
+    {
+      "from": "django",
+      "type": "requires",
+      "to": "cpython"
+    },
+    {
+      "from": "flask",
+      "type": "requires",
+      "to": "cpython"
+    },
+    {
+      "from": "fastapi",
+      "type": "requires",
+      "to": "cpython"
+    },
+    {
+      "from": "starlette",
+      "type": "requires",
+      "to": "cpython"
+    },
+    {
+      "from": "aiohttp",
+      "type": "requires",
+      "to": "cpython"
+    },
+    {
+      "from": "jinja",
+      "type": "requires",
+      "to": "cpython"
+    },
+    {
+      "from": "sqlalchemy",
+      "type": "requires",
+      "to": "cpython"
+    },
+    {
+      "from": "pytest",
+      "type": "requires",
+      "to": "cpython"
+    },
+    {
+      "from": "pip",
+      "type": "requires",
+      "to": "cpython"
+    },
+    {
+      "from": "numpy",
+      "type": "requires",
+      "to": "cpython"
+    },
+    {
+      "from": "pandas",
+      "type": "requires",
+      "to": "cpython"
+    },
+    {
+      "from": "mkdocs",
+      "type": "requires",
+      "to": "cpython"
+    },
+    {
+      "from": "sphinx",
+      "type": "requires",
+      "to": "cpython"
+    },
+    {
+      "from": "express",
+      "type": "requires",
+      "to": "nodejs"
+    },
+    {
+      "from": "fastify",
+      "type": "requires",
+      "to": "nodejs"
+    },
+    {
+      "from": "nestjs",
+      "type": "requires",
+      "to": "nodejs"
+    },
+    {
+      "from": "nextjs",
+      "type": "requires",
+      "to": "nodejs"
+    },
+    {
+      "from": "nuxt",
+      "type": "requires",
+      "to": "nodejs"
+    },
+    {
+      "from": "astro",
+      "type": "requires",
+      "to": "nodejs"
+    },
+    {
+      "from": "react",
+      "type": "requires",
+      "to": "browser-js"
+    },
+    {
+      "from": "vue",
+      "type": "requires",
+      "to": "browser-js"
+    },
+    {
+      "from": "svelte",
+      "type": "requires",
+      "to": "browser-js"
+    },
+    {
+      "from": "vite",
+      "type": "requires",
+      "to": "nodejs"
+    },
+    {
+      "from": "webpack",
+      "type": "requires",
+      "to": "nodejs"
+    },
+    {
+      "from": "ts-compiler",
+      "type": "requires",
+      "to": "nodejs"
+    },
+    {
+      "from": "eslint",
+      "type": "requires",
+      "to": "nodejs"
+    },
+    {
+      "from": "prettier",
+      "type": "requires",
+      "to": "nodejs"
+    },
+    {
+      "from": "vitest",
+      "type": "requires",
+      "to": "nodejs"
+    },
+    {
+      "from": "jest",
+      "type": "requires",
+      "to": "nodejs"
+    },
+    {
+      "from": "playwright",
+      "type": "requires",
+      "to": "nodejs"
+    },
+    {
+      "from": "npm",
+      "type": "requires",
+      "to": "nodejs"
+    },
+    {
+      "from": "pnpm",
+      "type": "requires",
+      "to": "nodejs"
+    },
+    {
+      "from": "spring",
+      "type": "requires",
+      "to": "jvm"
+    },
+    {
+      "from": "quarkus",
+      "type": "requires",
+      "to": "jvm"
+    },
+    {
+      "from": "micronaut",
+      "type": "requires",
+      "to": "jvm"
+    },
+    {
+      "from": "ktor",
+      "type": "requires",
+      "to": "jvm"
+    },
+    {
+      "from": "gradle",
+      "type": "requires",
+      "to": "jvm"
+    },
+    {
+      "from": "maven",
+      "type": "requires",
+      "to": "jvm"
+    },
+    {
+      "from": "junit",
+      "type": "requires",
+      "to": "jvm"
+    },
+    {
+      "from": "aspnet",
+      "type": "requires",
+      "to": "dotnet"
+    },
+    {
+      "from": "efcore",
+      "type": "requires",
+      "to": "dotnet"
+    },
+    {
+      "from": "xunit",
+      "type": "requires",
+      "to": "dotnet"
+    },
+    {
+      "from": "rails",
+      "type": "requires",
+      "to": "ruby-runtime"
+    },
+    {
+      "from": "sinatra",
+      "type": "requires",
+      "to": "ruby-runtime"
+    },
+    {
+      "from": "bundler",
+      "type": "requires",
+      "to": "ruby-runtime"
+    },
+    {
+      "from": "laravel",
+      "type": "requires",
+      "to": "php-runtime"
+    },
+    {
+      "from": "symfony",
+      "type": "requires",
+      "to": "php-runtime"
+    },
+    {
+      "from": "composer",
+      "type": "requires",
+      "to": "php-runtime"
+    },
+    {
+      "from": "phoenix",
+      "type": "requires",
+      "to": "beam"
+    },
+    {
+      "from": "flutter",
+      "type": "requires",
+      "to": "dart-runtime"
+    },
+    {
+      "from": "swiftpm",
+      "type": "requires",
+      "to": "swift-runtime"
+    },
+    {
+      "from": "cmake",
+      "type": "requires",
+      "to": "native-toolchain"
+    },
+    {
+      "from": "structure-layered",
+      "type": "applicable_to",
+      "to": "architecture-layered"
+    },
+    {
+      "from": "structure-ports",
+      "type": "applicable_to",
+      "to": "architecture-hexagonal"
+    },
+    {
+      "from": "structure-events",
+      "type": "applicable_to",
+      "to": "architecture-events"
+    },
+    {
+      "from": "structure-static",
+      "type": "applicable_to",
+      "to": "architecture-static"
+    },
+    {
+      "from": "structure-cli",
+      "type": "applicable_to",
+      "to": "architecture-small"
+    },
+    {
+      "from": "structure-local",
+      "type": "applicable_to",
+      "to": "architecture-local"
+    },
+    {
+      "from": "structure-server",
+      "type": "applicable_to",
+      "to": "architecture-monolith"
+    },
+    {
+      "from": "control-input",
+      "type": "requires",
+      "to": "standard-asvs"
+    },
+    {
+      "from": "control-dependency-review",
+      "type": "requires",
+      "to": "standard-ssdf"
+    },
+    {
+      "from": "control-data-access",
+      "type": "requires",
+      "to": "standard-asvs"
     }
   ]
 }

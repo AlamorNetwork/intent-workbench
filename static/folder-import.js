@@ -92,7 +92,7 @@
     }
     const introduced=excerpts[0]?.[1].split('\n').find(line=>line.startsWith('# '))?.slice(2).trim();
     const detected=manifests.filter(name=>index.has(name));
-    const sourceDirs=[...directories].sort();
+    const sourceDirs=[...directories].sort((a,b)=>a===b ? 0 : a<b ? -1 : 1);
     const technical=[
       detected.length && `فایل‌های پیکربندی موجود: ${detected.join(', ')}`,
       sourceDirs.length && `پوشه‌های دیده‌شده: ${sourceDirs.join(', ')}`

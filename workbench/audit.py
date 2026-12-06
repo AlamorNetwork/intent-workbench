@@ -1,11 +1,16 @@
 """Deterministic contract validation and requirement traceability."""
 
+from graphlib import CycleError, TopologicalSorter
+
+from .conflicts import conflict_findings
+
 from .contracts import LINKS
 from .models import CATEGORIES, REFERENCE_MODES, task_issues
 from .storage import existing_upload
 
 def traceability(project):
-    items = {kind: {item['id']: item for item in project.get(kind, [])} for kind in LINKS}
+    items = {kind: {item['id']: item for item in project.get(kind, []) if item.get('id')}
+             for kind in LINKS}
     related = {ident: {kind: set() for kind in LINKS if kind != 'requirements'}
                for ident in items['requirements']}
     issues = []
@@ -57,6 +62,25 @@ def contract_audit(p):
         for refid in r.get('reference_ids',[]):
             if refid not in ref_ids:add('BROKEN_REFERENCE_LINK','warning',f'{rid}: تصویر/مرجع {refid} در پروژه وجود ندارد.',rid)
         if r.get('source') in ('inferred','unspecified') and r.get('policy')=='locked':add('LOCKED_INFERENCE','warning',f'{rid}: نیازمندی حدسی با سیاست ثابت؛ تأیید انسانی توصیه می‌شود.',rid)
+    dependencies={req['id']:list(dict.fromkeys(dependency for dependency in req.get('dependencies',[])
+                  if dependency in ids)) for req in reqs if req.get('id')}
+    for req in reqs:
+        rid=req.get('id','')
+        for dependency in req.get('dependencies',[]):
+            if dependency not in ids:
+                add('BROKEN_REQUIREMENT_DEPENDENCY','warning',
+                    f'{rid}: نیازمندی وابستهٔ {dependency} در قرارداد نیست.',rid)
+    try:
+        TopologicalSorter(dependencies).prepare()
+    except CycleError as error:
+        cycle=' → '.join(error.args[1])
+        add('CIRCULAR_REQUIREMENT_DEPENDENCY','warning',
+            f'وابستگی دوری میان نیازمندی‌ها: {cycle}','requirements')
+    coverage=traceability(p)
+    for row in coverage['rows']:
+        if 'tasks' in row['gaps'] and 'journeys' in row['gaps']:
+            add('NO_ACCEPTANCE_TRACE','info',
+                f"{row['id']}: وظیفه یا مسیر تست مرتبط ثبت نشده است.",row['id'])
     refs=p.get('references',[])
     for ref in refs:
         rid=ref.get('id','REF');mode=reference_mode(ref)
@@ -90,12 +114,7 @@ def contract_audit(p):
     if not p.get('journeys') and reqs:add('NO_USER_JOURNEYS','warning','تست مسیر کاربر ثبت نشده؛ حداقل مسیرهای حیاتی را تعریف کن.','journeys')
     if any(r.get('category') in ('ui','ux') for r in reqs) and not p.get('screens'):
         add('NO_SCREEN_SPEC','warning','نیازمندی UI/UX هست ولی مشخصات صفحه‌به‌صفحه ثبت نشده است.','screens')
-    # Detect only explicit contradictory constraints, not imagined contradictions in photos.
-    constraints='\n'.join([str(p.get('constraints',''))]+[str(r.get('text','')) for r in reqs]).lower()
-    explicit_pairs=[(('بدون بک‌اند','بک‌اند الزامی'), 'BACKEND_SCOPE'),(('فقط فرانت‌اند','پیاده‌سازی بک‌اند'), 'BACKEND_SCOPE'),(('dark only','light only'),'THEME_SCOPE')]
-    for (a,b),code in explicit_pairs:
-        if a in constraints and b in constraints:
-            add(code,'warning',f'دو عبارت بالقوه ناسازگار در مشخصات وجود دارد: «{a}» و «{b}». متن را بررسی کن.','intent.constraints')
+    issues.extend(conflict_findings(p))
     return dict(summary={v:sum(x['severity']==v for x in issues) for v in ('blocker','warning','info')},issues=issues,
                 ready_for_approval=not any(x['severity']=='blocker' for x in issues),
                 method='Deterministic validation only; no automatic interpretation of image pixels or true semantic contradictions.')

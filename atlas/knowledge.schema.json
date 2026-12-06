@@ -53,6 +53,14 @@
             "type": "string",
             "format": "date"
           },
+          "snapshot_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "review_scope": {
+            "enum": ["public-standard-entry", "published-specification", "official-documentation",
+                     "implementation-reference", "registry-metadata"]
+          },
           "role": {
             "enum": [
               "normative",
@@ -127,7 +135,18 @@
                     "type": "string",
                     "minLength": 1
                   }
+                },
+                "finding_id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{1,79}$"
+                },
+                "stance": {
+                  "enum": ["supports", "opposes"]
                 }
+              },
+              "dependentRequired": {
+                "finding_id": ["stance"],
+                "stance": ["finding_id"]
               },
               "required": [
                 "text",

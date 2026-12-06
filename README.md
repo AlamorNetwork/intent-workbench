@@ -60,9 +60,9 @@ Most AI coding workflows mix requirements discovery, product design, architectur
 ## 🖥️ Interface preview
 
 <div align="center">
-  <img src="assets/dashboard-concept.webp" alt="Approved charcoal dashboard design direction" width="94%" />
+  <img src="assets/workbench-demo.jpg" alt="Workbench dashboard with synthetic demo data" width="94%" />
   <br />
-  <sub>Design concept for the charcoal workspace.</sub>
+  <sub>Synthetic demo projects</sub>
 </div>
 
 ## 🚀 Quick start
@@ -246,6 +246,8 @@ Use a real user-acceptance pass before marking an application complete. Back up 
 
 ## Roadmap
 
+![Workbench dashboard with synthetic demo projects](assets/workbench-demo.jpg)
+
 The repository's `main` branch includes the modular server, Persian RTL interface,
 project-folder import, and workspace AI settings. Browser regression tests, JSON
 import and merge previews, and manual acceptance-evidence import are available.
@@ -254,11 +256,12 @@ passed on Windows and Ubuntu with Python 3.10 and 3.13.
 
 ### Remaining work
 
-- [ ] Audit keyboard and assistive-technology accessibility across workflows.
-- [ ] Replace the dashboard concept with screenshots and short walkthroughs using synthetic examples.
-- [ ] Document validation errors and add migration fixtures for older contract schemas.
+- [x] Run automated accessibility checks on representative desktop and mobile views.
+- [ ] Complete manual screen-reader testing across workflows.
+- [x] Add a real dashboard screenshot and [JSON update walkthrough](docs/CONTRACT_TOOLS.md#import-and-migration) with synthetic data.
+- [x] Document common validation errors and verify a Schema 1.0 update and Schema 1.6 export using a synthetic fixture.
 - [ ] Improve requirement coverage and contradiction checks.
-- [ ] Expand the Atlas catalog and implementation validation. The starter scope is documented in the [Atlas guide](docs/atlas/README.md).
+- [x] Expand the Atlas catalog and static implementation validation. See [coverage and limitations](docs/atlas/README.md).
 - [ ] Verify CodeQL and SonarCloud results, validate the distribution package, and publish the next tagged release.
 
 Tagged versions are listed on the [GitHub Releases page](https://github.com/AlamorNetwork/intent-workbench/releases).

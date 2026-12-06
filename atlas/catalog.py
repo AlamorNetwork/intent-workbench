@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
+from .yaml_input import load_yaml
+
 SCHEMA = '1.0'
 BUILTIN = Path(__file__).with_name('knowledge.json')
 KINDS = {'language','runtime','framework','tool','architecture','structure','frontend',
@@ -15,6 +17,9 @@ EDGES = {'supports','requires','conflicts_with','supersedes','applicable_to','ve
 LAYERS = ('architecture','frontend','backend','storage','protocol')
 CLASSES = {'desktop','mobile','web','cli','embedded','library','data-ai','distributed','hybrid'}
 CRITERIA = ('quality','security','simplicity','cost','maintenance','performance')
+STANCES = ('supports', 'opposes')
+REVIEW_SCOPES = {'public-standard-entry','published-specification','official-documentation',
+                 'implementation-reference','registry-metadata'}
 
 
 def canonical(value):
@@ -40,12 +45,35 @@ def strict_json(text):
     return json.loads(text,object_pairs_hook=pairs,parse_constant=invalid)
 
 
-def load_json(path,limit=2*1024*1024):
-    with Path(path).open('rb') as stream:
+def workspace_file(path, *, workspace=None):
+    """Resolve a data file under the caller's trusted working directory."""
+    root=Path.cwd().resolve() if workspace is None else Path(workspace).resolve()
+    candidate=(root / path).resolve()
+    if not candidate.is_relative_to(root):
+        raise ValueError('Atlas inputs must be inside the current working directory')
+    return candidate
+
+
+def load_json(path,limit=2*1024*1024, *, workspace=None):
+    path=workspace_file(path,workspace=workspace)
+    with path.open('rb') as stream:
         content = stream.read(limit+1)
     if len(content)>limit:
         raise ValueError('JSON input exceeds its size limit')
-    return strict_json(content.decode('utf-8-sig'))
+    text=content.decode('utf-8-sig')
+    if path.suffix.casefold() not in {'.yaml','.yml'}:
+        return strict_json(text)
+    if text.lstrip().startswith(('{','[')):
+        try:
+            return strict_json(text)
+        except json.JSONDecodeError:
+            pass
+    value=load_yaml(text)
+    try:
+        canonical(value)
+    except (ValueError,TypeError) as error:
+        raise ValueError('Use JSON-compatible YAML values; quote dates and version numbers') from error
+    return value
 
 
 def require(condition,message):
@@ -86,19 +114,51 @@ def validate_catalog(catalog):
             date.fromisoformat(source.get('verified_on',''))
         require(source.get('redistributable') is False and 'content' not in source,
                 f'{key}: external source content must not be redistributed')
+        require(set(source) <= {'id','title','authority','version','license','retrieval','url',
+                               'role','redistributable','verified_on','snapshot_sha256','review_scope'},
+                f'{key}: source entries contain metadata only')
+        if 'review_scope' in source:
+            require(isinstance(source['review_scope'],str) and source['review_scope'] in REVIEW_SCOPES
+                    and source['retrieval']=='verified',f'{key}: invalid verified source scope')
+        if 'snapshot_sha256' in source:
+            fingerprint = source['snapshot_sha256']
+            require(isinstance(fingerprint,str) and re.fullmatch(r'[0-9a-f]{64}',fingerprint),
+                    f'{key}: expected a SHA-256 snapshot fingerprint')
     for key,record in records.items():
         require(record.get('kind') in KINDS and type(record.get('revision')) is int and record['revision']>=1,
                 f'{key}: invalid kind or revision')
         for field in ('title','license','lifecycle','confidence'):
             require(isinstance(record.get(field),str) and record[field].strip(),f'{key}: missing {field}')
-        require(isinstance(record.get('applicability'),dict) and strings(record.get('limitations')),
+        require(isinstance(record.get('applicability'),dict)
+                and all(type(value) is bool for value in record['applicability'].values())
+                and strings(record.get('limitations')),
                 f'{key}: applicability and limitations are required')
+        if record['kind']=='control':
+            require(strings([record.get('verification')]), f'{key}: control verification is required')
+        profile=record.get('profile',{})
+        require(isinstance(profile,dict),f'{key}: expected a profile object')
+        release_metadata=profile.get('release_metadata',{})
+        require(isinstance(release_metadata,dict) and len(release_metadata)<=100,
+                f'{key}: invalid release metadata')
+        for release,entry in release_metadata.items():
+            require(isinstance(release,str) and release and isinstance(entry,dict)
+                    and isinstance(entry.get('source_id'),str)
+                    and entry['source_id'] in sources
+                    and sources[entry['source_id']].get('review_scope')=='registry-metadata'
+                    and sources[entry['source_id']]['version']==release
+                    and (entry.get('requires_python') is None or
+                         isinstance(entry['requires_python'],str) and len(entry['requires_python'])<=200),
+                    f'{key}: release metadata requires matching registry provenance')
         claims=record.get('claims')
         require(isinstance(claims,list) and claims,f'{key}: claims are required')
         for claim in claims:
             require(isinstance(claim,dict) and isinstance(claim.get('text'),str) and claim['text'].strip()
                     and strings(claim.get('sources')),f'{key}: malformed claim')
             require(all(source in sources for source in claim['sources']),f'{key}: unknown evidence source')
+            if 'finding_id' in claim or 'stance' in claim:
+                finding = claim.get('finding_id')
+                require(isinstance(finding,str) and re.fullmatch(r'[a-z][a-z0-9-]{1,79}',finding)
+                        and claim.get('stance') in STANCES,f'{key}: invalid finding ID or stance')
         if 'candidate' in record:
             option=record['candidate']
             require(isinstance(option,dict) and option.get('layer') in LAYERS and
@@ -120,7 +180,9 @@ def validate_catalog(catalog):
     return catalog
 
 
-def load_catalog(path=BUILTIN):
+def load_catalog(path=None):
+    if path is None:
+        return validate_catalog(load_json(BUILTIN.name,workspace=BUILTIN.parent))
     return validate_catalog(load_json(path))
 
 
@@ -136,6 +198,53 @@ def neighbors(catalog,ident):
     return [edge for edge in catalog['relationships'] if ident in (edge['from'],edge['to'])]
 
 
+def runtime_compatibility(catalog, component, runtime, *, release=None, python_version=None):
+    records={row['id']:row for row in catalog['records']}
+    require(component in records and records[component]['kind'] in {'framework','tool'},
+            'Unknown framework or tool')
+    require(runtime in records and records[runtime]['kind']=='runtime','Unknown runtime')
+    relations={edge['type'] for edge in catalog['relationships']
+               if edge['from']==component and edge['to']==runtime}
+    status=('incompatible' if 'conflicts_with' in relations else
+            'runtime-linked' if relations & {'requires','supports'} else 'unknown')
+    profile=records[component].get('profile',{})
+    result={'component':component,'runtime':runtime,'status':status,
+            'supported_versions':profile.get('supported_versions','unknown')}
+    if release is None and python_version is None:
+        return result
+    require(python_version is not None and release is not None and runtime=='cpython',
+            'A pinned release and Python version are required for a CPython version check')
+    version=profile.get('release_metadata',{}).get(release)
+    if not version or not version.get('requires_python'):
+        return {**result,'release':release,'python_version':python_version,'version_status':'unknown'}
+    try:
+        from packaging.specifiers import InvalidSpecifier, SpecifierSet
+        from packaging.version import InvalidVersion, Version
+    except ImportError as error:
+        raise ValueError('Version checks require the optional packaging library') from error
+    try:
+        matches=Version(python_version) in SpecifierSet(version['requires_python'])
+    except (InvalidVersion,InvalidSpecifier) as error:
+        raise ValueError('Invalid Python version or release requirement') from error
+    return {**result,'release':release,'python_version':python_version,
+            'version_status':'declared-match' if matches else 'incompatible',
+            'requires_python':version['requires_python'],'source_id':version['source_id']}
+
+
+def claim_conflicts(catalog):
+    """Keep both sides of declared disagreements for human review."""
+    findings = {}
+    for record in sorted(catalog['records'],key=lambda item:item['id']):
+        for index, claim in enumerate(record['claims']):
+            if 'finding_id' in claim:
+                findings.setdefault(claim['finding_id'], []).append({
+                    'record_id':record['id'], 'claim_index':index,
+                    'stance':claim['stance'], 'source_ids':sorted(set(claim['sources'])),
+                })
+    return [{'finding_id':ident,'claims':claims} for ident,claims in sorted(findings.items())
+            if {claim['stance'] for claim in claims} == set(STANCES)]
+
+
 def review_update(current,candidate):
     validate_catalog(current)
     validate_catalog(candidate)
@@ -148,4 +257,5 @@ def review_update(current,candidate):
         after={key(x):x for x in candidate[field]}
         groups[field]={'added':sorted(after.keys()-before.keys()),'removed':sorted(before.keys()-after.keys()),
                        'modified':sorted(k for k in before.keys()&after.keys() if before[k]!=after[k])}
-    return {'state':'proposed','current':digest(current),'candidate':digest(candidate),'changes':groups}
+    return {'state':'proposed','current':digest(current),'candidate':digest(candidate),
+            'changes':groups,'claim_conflicts':claim_conflicts(candidate)}

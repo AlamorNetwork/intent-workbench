@@ -5,7 +5,34 @@
 Import accepts Schema 1.0 through 1.6. Use the extraction kit template for new
 files. Open Import JSON to preview field errors, links, and image availability
 before creating a new draft. The project you already have open is separate
-from the imported draft. See the [Schema 1.6 template](../template_v0.9.json) for an example.
+from the imported draft. The [Schema 1.6 template](../template_v0.9.json) uses
+the historical filename `template_v0.9.json`. Read the `schema_version` field
+to identify the contract format. The running app serves the same template
+at `/api/template`. Atlas sidecars use a separate format.
+
+To update an existing project, open its overview and select **Update this
+project with JSON**. Reuse the saved IDs when updating existing items and use
+new IDs for new entries. For example, an update that links two existing
+requirements can contain:
+
+```json
+{
+  "schema_version": "1.6",
+  "requirements": [{"id": "REQ-001", "dependencies": ["REQ-002"]}]
+}
+```
+
+In the preview, `/schema_version` identifies an unsupported contract version,
+`/project/title` identifies a missing title for a new import, and
+`/requirements/0/dependencies` identifies an invalid dependency in the first
+requirement. Existing IDs and protected fields are preserved by the update.
+After a legacy 1.x import, exporting portable JSON writes Schema 1.6.
+
+Preflight reports both locations when recognized explicit clauses disagree
+about backend, theme, connectivity, or data persistence. Write one clause
+per line. Numeric ranges such as `latency >= 200 ms` and
+`latency <= 100 ms` produce a warning when the metric and unit match.
+The warning leaves approval to the reviewer.
 
 History keeps up to 30 named snapshots and 20 MiB of snapshot documents per
 project. Snapshots point to local image assets. Restore saves the prior

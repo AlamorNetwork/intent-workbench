@@ -1,0 +1,60 @@
+name: CodeQL release verification
+
+on:
+  push:
+    branches: [main, 'release/**']
+  pull_request:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          config: |
+            paths:
+              - atlas
+              - workbench
+              - static
+              - server.py
+      - uses: github/codeql-action/analyze@v4
+        with:
+          output: ${{ runner.temp }}/codeql-results
+          upload: never
+          upload-database: false
+      - name: Check CodeQL findings
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          directory = Path(os.environ["RUNNER_TEMP"]) / "codeql-results"
+          reports = list(directory.glob("*.sarif"))
+          if not reports:
+              raise SystemExit("CodeQL did not produce a SARIF report")
+          findings = []
+          for path in reports:
+              data = json.loads(path.read_text(encoding="utf-8"))
+              if not data.get("runs"):
+                  raise SystemExit("CodeQL report contains no analysis runs")
+              for run in data["runs"]:
+                  for result in run.get("results", []):
+                      location = result["locations"][0]["physicalLocation"]
+                      uri = location["artifactLocation"]["uri"]
+                      line = location.get("region", {}).get("startLine", 1)
+                      findings.append(f'{result["ruleId"]} {uri}:{line}')
+          print(f"CodeQL findings: {len(findings)}")
+          if findings:
+              raise SystemExit("\n".join(findings))
+          PY

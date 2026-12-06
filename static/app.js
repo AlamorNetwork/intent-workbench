@@ -74,7 +74,22 @@ function addTask(){if(!active)return;gather();const nums=active.tasks.map(t=>Num
 async function importTaskBoard(file){if(!file||!active)return;try{const raw=await file.text();if(raw.length>5_000_000)throw Error('فایل بزرگ است');const o=JSON.parse(raw);if(!Array.isArray(o.tasks)||o.tasks.length>500)throw Error('TASK_BOARD.json معتبر نیست');gather();const current=new Map(active.tasks.map(t=>[t.id,t]));let updated=0;for(const incoming of o.tasks){if(!incoming||typeof incoming.id!=='string')continue;const t=current.get(incoming.id);if(!t)continue;if(!Object.keys(taskStatusLabels).includes(incoming.status))continue;if(incoming.status==='done'&&!String(incoming.evidence||'').trim())continue;t.status=incoming.status;t.evidence=String(incoming.evidence||'').slice(0,6000);t.notes=String(incoming.notes||'').slice(0,6000);updated++;}if(!updated)throw Error('وظیفه مشابه معتبری پیدا نشد');markDirty();renderTasks();toast(`${updated} وضعیت از Task Board به‌روز شد. برای ثبت نهایی روی ذخیره کلیک کن.`)}catch(e){toast(e.message)}}
 function generateTasks(){if(!active)return;gather();if(!active.requirements.length){toast('اول نیازمندی ثبت کن.');return}const existing=new Set(active.tasks.flatMap(t=>t.requirement_ids||[]));const missing=active.requirements.filter(r=>!existing.has(r.id));if(!missing.length){toast('همه نیازمندی‌ها وظیفه مرتبط دارند.');return}const nums=active.tasks.map(t=>Number((t.id||'').match(/^TASK-(\d+)$/)?.[1]||0));let n=Math.max(0,...nums)+1;for(const r of missing){active.tasks.push({id:'TASK-'+String(n++).padStart(3,'0'),title:r.title||r.id,description:r.text||'',phase:r.phase||'',status:'todo',priority:r.priority||'medium',owner:'agent',depends_on:[],requirement_ids:[r.id],acceptance:r.acceptance||'',evidence:'',notes:'پیشنهاد اولیه از نیازمندی؛ وابستگی‌ها را قبل از اجرا بازبینی کنید.'})}markDirty();renderTasks();toast(`${missing.length} وظیفه پیشنهادی ایجاد شد؛ قبل از خروجی بازبینی کن.`)}
 function renderReview(){if(!active)return;$('stat-req').textContent=active.requirements.length;$('stat-ref').textContent=active.references.length;$('stat-missing').textContent=active.requirements.filter(r=>!r.acceptance?.trim()).length}
-async function audit(){if(!active)return;if(dirty&&!(await save()))return;try{const r=await api(`/api/projects/${active.id}/audit`);$('audit-results').innerHTML=`<p>نتیجه: <b>${r.summary.blocker}</b> مانع · <b>${r.summary.warning}</b> هشدار · <b>${r.summary.info}</b> اطلاعیه</p>`+r.issues.map(x=>`<div class="audit-item ${esc(x.severity)}"><b>${esc(x.code)}</b>${esc(x.message)}<small>${esc(x.location)}</small></div>`).join('')+`<p class="hint">بررسی ساختاری؛ تشخیص تمام تعارض‌های معنایی یا تحلیل بصری تضمین نمی‌شود.</p>`}catch(e){toast(e.message)}}
+async function audit(){
+  if(!active)return;
+  if(dirty&&!(await save()))return;
+  try{
+    const report=await api(`/api/projects/${active.id}/audit`);
+    const {blocker,warning,info}=report.summary;
+    $('audit-summary').textContent=`نتیجه: ${blocker} مانع، ${warning} هشدار، ${info} اطلاعیه`;
+    $('audit-results').innerHTML=report.issues.map(issue=>{
+      const evidence=issue.sources?.length ? `<ul>${issue.sources.map(source=>
+        `<li><bdi>${esc(source.location)}</bdi> — <bdi>${esc(source.clause)}</bdi></li>`
+      ).join('')}</ul>` : `<small><bdi>${esc(issue.location)}</bdi></small>`;
+      return `<div class="audit-item ${esc(issue.severity)}"><bdi>${esc(issue.code)}</bdi>
+        <p>${esc(issue.message)}</p>${evidence}</div>`;
+    }).join('')+'<p class="hint">بررسی ساختاری و گزاره‌های صریح قرارداد.</p>';
+  }catch(e){toast(e.message)}
+}
 function aiAudit(){if(active) switchTab('ai-review');}
 let importUpdateId=null;
 function openContractImport(project=null){

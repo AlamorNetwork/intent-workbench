@@ -72,6 +72,28 @@ class HTTPTestCase(unittest.TestCase):
 
 
 class ContractWorkflowTests(HTTPTestCase):
+    def test_old_schema_update_preserves_ids_and_reports_dependency_gaps(self):
+        project=self.request('/api/import',self.fixture)
+        path='/api/projects/'+project['id']
+        draft={'schema_version':'1.0','project':{'title':project['title']},
+               'requirements':[{'id':'REQ-001','dependencies':['REQ-002','REQ-404']}]}
+        preview=self.request(path+'/import-update/preview',{'contract':draft})
+        self.assertTrue(preview['errors'])
+        draft['requirements'][0]['dependencies']=['REQ-002']
+        preview=self.request(path+'/import-update/preview',{'contract':draft})
+        self.assertEqual([],preview['errors'])
+        project=self.request(path+'/import-update',{'contract':draft,'confirm':True,
+                                                    'digest':preview['digest']})
+        baseline=self.request(path+'/json')
+        self.assertEqual('1.6',baseline['schema_version'])
+        self.assertEqual(['REQ-001','REQ-002'],[row['id'] for row in baseline['requirements']])
+        project['requirements'][0]['dependencies']=['REQ-002','REQ-404']
+        project['requirements'][1]['dependencies']=['REQ-001']
+        self.request(path,{'requirements':project['requirements']},method='PUT')
+        findings={row['code'] for row in self.request(path+'/audit')['issues']}
+        self.assertTrue({'BROKEN_REQUIREMENT_DEPENDENCY','CIRCULAR_REQUIREMENT_DEPENDENCY',
+                         'NO_ACCEPTANCE_TRACE'} <= findings)
+
     def test_preview_traceability_history_and_handoff(self):
         invalid = json.loads(json.dumps(self.fixture))
         invalid['requirements'].append(invalid['requirements'][0])

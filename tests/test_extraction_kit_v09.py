@@ -17,7 +17,7 @@ class V09Tests(unittest.TestCase):
         codes={i['code'] for i in audit.contract_audit(p)['issues']}
         self.assertTrue({'NO_SKILLS_SELECTED','NO_ROLES_SELECTED','NO_USER_JOURNEYS','NO_SCREEN_SPEC'}<=codes)
     def test_enriched_content_export_portable(self):
-        # Synthetic fixture: this test must not depend on private Velvet files
+        # This fixture is self-contained and uses synthetic data.
         # or on a machine-specific /mnt/data path.
         d={
             'schema_version':'1.6',
