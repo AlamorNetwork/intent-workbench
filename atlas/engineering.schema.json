@@ -2,6 +2,23 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Engineering Atlas technical contract sidecar",
   "type": "object",
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "vaultCitation": {
+      "type": "object",
+      "properties": {
+        "snapshot": {"$ref": "#/$defs/sha256"},
+        "source_sha256": {"$ref": "#/$defs/sha256"},
+        "source_id": {"type": "string"},
+        "version": {"type": "string"},
+        "locator": {"type": "string"},
+        "kind": {"type": "string"},
+        "license": {"type": "string"},
+        "attribution": {"type": "string"}
+      },
+      "required": ["snapshot", "source_sha256", "source_id", "version", "locator", "kind", "license", "attribution"]
+    }
+  },
   "properties": {
     "schema_version": {
       "const": "1.0"
@@ -53,6 +70,7 @@
           "type": "string",
           "minLength": 1
         },
+        "vault_snapshot": {"$ref": "#/$defs/sha256"},
         "hash": {
           "type": "string",
           "pattern": "^[a-f0-9]{64}$"
@@ -226,6 +244,24 @@
           "minLength": 1
         }
       }
+    },
+    "offline_evidence": {
+      "type": "object",
+      "properties": {
+        "coverage": {"enum": ["matched", "missing"]},
+        "mode": {"enum": ["lexical", "hybrid"]},
+        "semantic_status": {"enum": ["available", "unavailable"]},
+        "citations": {"type": "array", "items": {"$ref": "#/$defs/vaultCitation"}}
+      },
+      "required": ["coverage", "mode", "semantic_status", "citations"]
+    },
+    "local_review": {
+      "type": "object",
+      "properties": {
+        "status": {"enum": ["advisory", "unavailable"]},
+        "citations": {"type": "array", "items": {"$ref": "#/$defs/vaultCitation"}}
+      },
+      "required": ["status"]
     },
     "blueprint": {
       "type": "object"

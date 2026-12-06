@@ -1,0 +1,272 @@
+[
+  {
+    "pack": "core",
+    "version": "2026-12-06",
+    "family": "core",
+    "languages": [],
+    "dependencies": {},
+    "sources": [
+      {
+        "manifest": {
+          "id": "sqlite-transactions",
+          "title": "SQLite transactions",
+          "url": "https://www.sqlite.org/lang_transaction.html",
+          "license_url": "https://www.sqlite.org/copyright.html",
+          "license": "LicenseRef-SQLite-Public-Domain",
+          "attribution": "SQLite authors",
+          "domain": "storage",
+          "language": "en",
+          "version": "2026-12-06",
+          "format": "html",
+          "visibility": "public",
+          "permissions": {
+            "acquire": true,
+            "index": true,
+            "derive": true,
+            "redistribute": true
+          },
+          "verified_on": "2026-12-06",
+          "stale_after_days": 180,
+          "kind": "guidance",
+          "sha256": "b65dc308fd9e0ce471844c97366a4f5ad3a1f42833a3b19486ad7d6555a8e24e"
+        },
+        "bytes": 27068
+      }
+    ]
+  },
+  {
+    "pack": "security",
+    "version": "2026-12-06",
+    "family": "security",
+    "languages": [],
+    "dependencies": {},
+    "sources": [
+      {
+        "manifest": {
+          "id": "sqlite-input-hardening",
+          "title": "SQLite guidance for untrusted input",
+          "url": "https://www.sqlite.org/security.html",
+          "license_url": "https://www.sqlite.org/copyright.html",
+          "license": "LicenseRef-SQLite-Public-Domain",
+          "attribution": "SQLite authors",
+          "domain": "security",
+          "language": "en",
+          "version": "2026-12-06",
+          "format": "html",
+          "visibility": "public",
+          "permissions": {
+            "acquire": true,
+            "index": true,
+            "derive": true,
+            "redistribute": true
+          },
+          "verified_on": "2026-12-06",
+          "stale_after_days": 180,
+          "kind": "guidance",
+          "sha256": "b9034bba326f3984cf9e8d018445d9b2551c2f19141e1ae807cb56d1da881ebd"
+        },
+        "bytes": 15359
+      }
+    ]
+  },
+  {
+    "pack": "language-python",
+    "version": "2026-12-06",
+    "family": "language",
+    "languages": [
+      "python"
+    ],
+    "dependencies": {},
+    "sources": [
+      {
+        "manifest": {
+          "id": "python-virtual-environments",
+          "title": "Python virtual environments",
+          "url": "https://docs.python.org/3.14/tutorial/venv.html",
+          "license_url": "https://docs.python.org/3.14/license.html",
+          "license": "PSF-2.0",
+          "attribution": "Python Software Foundation",
+          "domain": "language",
+          "language": "en",
+          "version": "3.14",
+          "format": "html",
+          "visibility": "public",
+          "permissions": {
+            "acquire": true,
+            "index": true,
+            "derive": true,
+            "redistribute": false
+          },
+          "verified_on": "2026-12-06",
+          "stale_after_days": 180,
+          "kind": "guidance",
+          "sha256": "96f9331b8e6dd3278f2c08e2c46004716fd30ae7cb258ead2091259b24c1f78d"
+        },
+        "bytes": 31997
+      }
+    ]
+  },
+  {
+    "pack": "framework-fastapi",
+    "version": "2026-12-06",
+    "family": "framework",
+    "languages": [
+      "python"
+    ],
+    "dependencies": {
+      "language-python": "2026-12-06"
+    },
+    "sources": [
+      {
+        "manifest": {
+          "id": "fastapi-query-parameters",
+          "title": "FastAPI query parameters",
+          "url": "https://raw.githubusercontent.com/fastapi/fastapi/628c34e0cae200564d191c95d7edea78c88c4b5e/docs/en/docs/tutorial/query-params.md",
+          "license_url": "https://raw.githubusercontent.com/fastapi/fastapi/628c34e0cae200564d191c95d7edea78c88c4b5e/LICENSE",
+          "license": "MIT",
+          "attribution": "Sebastian Ramirez and FastAPI contributors",
+          "domain": "framework",
+          "language": "en",
+          "version": "0.115.12",
+          "format": "markdown",
+          "visibility": "public",
+          "permissions": {
+            "acquire": true,
+            "index": true,
+            "derive": true,
+            "redistribute": true
+          },
+          "verified_on": "2026-12-06",
+          "stale_after_days": 180,
+          "kind": "guidance",
+          "sha256": "6a9834004e61bc70c47616c85e0100b39ee6636e34eda6510f0a523b77b6d346"
+        },
+        "bytes": 4511
+      },
+      {
+        "manifest": {
+          "id": "fastapi-license",
+          "title": "FastAPI MIT license",
+          "url": "https://raw.githubusercontent.com/fastapi/fastapi/628c34e0cae200564d191c95d7edea78c88c4b5e/LICENSE",
+          "license_url": "https://raw.githubusercontent.com/fastapi/fastapi/628c34e0cae200564d191c95d7edea78c88c4b5e/LICENSE",
+          "license": "MIT",
+          "attribution": "Sebastian Ramirez and FastAPI contributors",
+          "domain": "license",
+          "language": "en",
+          "version": "0.115.12",
+          "format": "text",
+          "visibility": "public",
+          "permissions": {
+            "acquire": true,
+            "index": true,
+            "derive": true,
+            "redistribute": true
+          },
+          "verified_on": "2026-12-06",
+          "stale_after_days": 180,
+          "kind": "guidance",
+          "sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e"
+        },
+        "bytes": 1086
+      }
+    ]
+  },
+  {
+    "pack": "standards-openapi",
+    "version": "2026-12-06",
+    "family": "standards",
+    "languages": [],
+    "dependencies": {},
+    "sources": [
+      {
+        "manifest": {
+          "id": "openapi-spec-311",
+          "title": "OpenAPI Specification 3.1.1",
+          "url": "https://spec.openapis.org/oas/v3.1.1.html",
+          "license_url": "https://raw.githubusercontent.com/OAI/OpenAPI-Specification/69d8b7953c3259e243cf746388a0951b89649763/LICENSE",
+          "license": "Apache-2.0",
+          "attribution": "The Linux Foundation and OpenAPI Initiative contributors",
+          "domain": "api-standard",
+          "language": "en",
+          "version": "3.1.1",
+          "format": "html",
+          "visibility": "public",
+          "permissions": {
+            "acquire": true,
+            "index": true,
+            "derive": true,
+            "redistribute": true
+          },
+          "verified_on": "2026-12-06",
+          "stale_after_days": 180,
+          "kind": "normative",
+          "sha256": "95a797a55918e5c9278148ecc7c4a4bd571329f51fbcb5de12672c131c873463"
+        },
+        "bytes": 576103
+      },
+      {
+        "manifest": {
+          "id": "openapi-license",
+          "title": "OpenAPI Apache license",
+          "url": "https://raw.githubusercontent.com/OAI/OpenAPI-Specification/69d8b7953c3259e243cf746388a0951b89649763/LICENSE",
+          "license_url": "https://raw.githubusercontent.com/OAI/OpenAPI-Specification/69d8b7953c3259e243cf746388a0951b89649763/LICENSE",
+          "license": "Apache-2.0",
+          "attribution": "The Linux Foundation",
+          "domain": "license",
+          "language": "en",
+          "version": "3.1.1",
+          "format": "text",
+          "visibility": "public",
+          "permissions": {
+            "acquire": true,
+            "index": true,
+            "derive": true,
+            "redistribute": true
+          },
+          "verified_on": "2026-12-06",
+          "stale_after_days": 180,
+          "kind": "guidance",
+          "sha256": "4948367c65e1ce06690e2cadc6e86fce1a6a6db55ef874ce4b78c0f472ce5f13"
+        },
+        "bytes": 11345
+      }
+    ]
+  },
+  {
+    "pack": "extended-sqlite",
+    "version": "2026-12-06",
+    "family": "extended",
+    "languages": [],
+    "dependencies": {
+      "core": "2026-12-06"
+    },
+    "sources": [
+      {
+        "manifest": {
+          "id": "sqlite-source-guide",
+          "title": "SQLite source and build guide",
+          "url": "https://raw.githubusercontent.com/sqlite/sqlite/398900625d8889f9335482267b507805369b75a9/README.md",
+          "license_url": "https://www.sqlite.org/copyright.html",
+          "license": "LicenseRef-SQLite-Public-Domain",
+          "attribution": "SQLite authors",
+          "domain": "operations",
+          "language": "en",
+          "version": "398900625d8889f9335482267b507805369b75a9",
+          "format": "markdown",
+          "visibility": "public",
+          "permissions": {
+            "acquire": true,
+            "index": true,
+            "derive": true,
+            "redistribute": true
+          },
+          "verified_on": "2026-12-06",
+          "stale_after_days": 180,
+          "kind": "guidance",
+          "sha256": "65044b0fd85a7cc84356a7e84e9c3eb569b2ff32480f94be076e1e3d464f5522"
+        },
+        "bytes": 21275
+      }
+    ]
+  }
+]

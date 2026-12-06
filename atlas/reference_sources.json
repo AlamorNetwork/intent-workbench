@@ -1,0 +1,261 @@
+[
+  {
+    "id": "REF-001",
+    "title": "IEEE SWEBOK",
+    "url": "https://www.computer.org/education/bodies-of-knowledge/software-engineering/topics",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-002",
+    "title": "ISO standards catalogue",
+    "url": "https://www.iso.org/standards.html",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-003",
+    "title": "OWASP ASVS",
+    "url": "https://github.com/OWASP/ASVS",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-004",
+    "title": "OWASP MASVS",
+    "url": "https://github.com/OWASP/owasp-masvs",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-005",
+    "title": "OWASP Cheat Sheets",
+    "url": "https://github.com/OWASP/CheatSheetSeries",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-006",
+    "title": "NIST SSDF",
+    "url": "https://csrc.nist.gov/projects/ssdf",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-007",
+    "title": "MITRE CWE",
+    "url": "https://cwe.mitre.org/",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-008",
+    "title": "OpenSSF Scorecard",
+    "url": "https://github.com/ossf/scorecard",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-009",
+    "title": "SLSA",
+    "url": "https://slsa.dev/",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-010",
+    "title": "SEI CERT",
+    "url": "https://wiki.sei.cmu.edu/confluence/",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-011",
+    "title": "GitHub Linguist",
+    "url": "https://github.com/github-linguist/linguist",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-012",
+    "title": "Rosetta Code",
+    "url": "https://rosettacode.org/",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-013",
+    "title": "TechEmpower benchmarks",
+    "url": "https://github.com/TechEmpower/FrameworkBenchmarks",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-014",
+    "title": "Language Benchmarks Game",
+    "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-015",
+    "title": "DB-Engines",
+    "url": "https://db-engines.com/en/systems",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-016",
+    "title": "MDN compatibility data",
+    "url": "https://github.com/mdn/browser-compat-data",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-017",
+    "title": "endoflife.date",
+    "url": "https://github.com/endoflife-date/endoflife.date",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-018",
+    "title": "System Design Primer",
+    "url": "https://github.com/donnemartin/system-design-primer",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-019",
+    "title": "arc42",
+    "url": "https://github.com/arc42/arc42-template",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-020",
+    "title": "ADR",
+    "url": "https://adr.github.io/",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-021",
+    "title": "C4 Model",
+    "url": "https://c4model.com/",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-022",
+    "title": "OpenAPI",
+    "url": "https://github.com/OAI/OpenAPI-Specification",
+    "state": "pinned-starter",
+    "reason": "The standards-openapi starter pins OpenAPI 3.1.1 and carries the upstream Apache 2.0 license."
+  },
+  {
+    "id": "REF-023",
+    "title": "AsyncAPI",
+    "url": "https://github.com/asyncapi/spec",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-024",
+    "title": "JSON Schema",
+    "url": "https://json-schema.org/",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-025",
+    "title": "WCAG 2.2",
+    "url": "https://www.w3.org/TR/WCAG22/",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-026",
+    "title": "IETF RFC",
+    "url": "https://www.rfc-editor.org/",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-027",
+    "title": "OpenTelemetry",
+    "url": "https://github.com/open-telemetry/opentelemetry-specification",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-028",
+    "title": "SPDX",
+    "url": "https://spdx.dev/",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-029",
+    "title": "Semantic Versioning",
+    "url": "https://semver.org/",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-030",
+    "title": "MCP specification",
+    "url": "https://modelcontextprotocol.io/",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-031",
+    "title": "Thoughtworks Technology Radar",
+    "url": "https://www.thoughtworks.com/radar",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-032",
+    "title": "Developer Roadmap",
+    "url": "https://github.com/kamranahmedse/developer-roadmap",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-033",
+    "title": "DevDocs",
+    "url": "https://github.com/freeCodeCamp/devdocs",
+    "state": "metadata-only",
+    "reason": "DevDocs licenses its viewer separately from upstream documentation. Each document feed needs its own rights review and checksum."
+  },
+  {
+    "id": "REF-034",
+    "title": "Zeal",
+    "url": "https://github.com/zealdocs/zeal",
+    "state": "local-adapter",
+    "reason": "Install an unpacked Dash-compatible DocSet with reviewed rights. A viewer license does not grant rights to the documents it indexes."
+  },
+  {
+    "id": "REF-035",
+    "title": "RosettaCodeData",
+    "url": "https://github.com/acmeism/RosettaCodeData",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-036",
+    "title": "docsdown",
+    "url": "https://github.com/sandrinodm/docsdown",
+    "state": "metadata-only",
+    "reason": "Record a source-specific license, acquisition rights, and immutable checksum before downloading."
+  },
+  {
+    "id": "REF-037",
+    "title": "SQLite FTS5",
+    "url": "https://www.sqlite.org/fts5.html",
+    "state": "metadata-only",
+    "reason": "SQLite documents its public-domain dedication. A complete copy of this page still needs a verified checksum."
+  }
+]

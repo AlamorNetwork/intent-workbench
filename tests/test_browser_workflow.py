@@ -382,8 +382,8 @@ class BrowserWorkflow(HTTPTestCase):
             page.set_viewport_size({'width': 1440, 'height': 940})
             expect(menu).to_be_hidden()
             expect(sidebar).to_be_visible()
-            self.assertFalse(page.locator('.main').evaluate('el => el.inert'))
-            self.assertFalse(sidebar.evaluate('el => el.inert'))
+            expect(page.locator('.main')).not_to_have_attribute('inert', '')
+            expect(sidebar).not_to_have_attribute('inert', '')
             self.assertGreater(sidebar.bounding_box()['x'], page.locator('.main').bounding_box()['x'])
             browser.close()
 

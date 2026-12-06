@@ -1,5 +1,6 @@
 """HTTP endpoints for engineering."""
 
+import os
 from urllib.parse import parse_qs, urlparse
 
 from atlas.catalog import digest as atlas_digest
@@ -9,6 +10,8 @@ from atlas.engine import build_engineering_contract
 from atlas.engine import decide as atlas_decide
 from atlas.validation import evaluate_policies as atlas_policies
 from atlas.validation import validate_artifacts as atlas_validate_artifacts
+from atlas.vault import Vault
+from atlas.vault_search import attach_evidence, search_passages
 
 from ..atlas_adapter import atlas_current, store_atlas_contract
 from ..contracts import portable_contract
@@ -47,6 +50,14 @@ def update_sidecar(request, engineering):
         project=read_stored_project(folder)
         if operation in ('preview','save'):
             report=build_engineering_contract(portable_contract(project),data.get('profile'))
+            if 'offline_query' in data:
+                vault_path=os.environ.get('IW_ATLAS_VAULT')
+                if not vault_path:
+                    raise ValueError('Configure IW_ATLAS_VAULT to use offline evidence')
+                retrieval=search_passages(Vault(vault_path),data['offline_query'],
+                                          pack=data.get('offline_pack','core'),
+                                          snapshot=data.get('offline_snapshot'),public_only=True)
+                attach_evidence(report,retrieval)
             fingerprint=atlas_digest(report)
             if operation=='preview':
                 return request.send(200,{'contract':report,'digest':fingerprint})

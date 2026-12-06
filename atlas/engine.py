@@ -326,7 +326,7 @@ def compare(before,after):
     return {'changed_requirements':changed,'impacted_items':impacted,
             'changed_decisions':sorted(k for k in before_decisions.keys()|after_decisions.keys()
                                        if before_decisions.get(k)!=after_decisions.get(k)),
-            'knowledge_changed':before['knowledge']['hash']!=after['knowledge']['hash']}
+            'knowledge_changed':before['knowledge']!=after['knowledge']}
 
 
 def evaluate_evidence(contract,evidence):
@@ -367,7 +367,10 @@ def handoff(contract):
     accepted=[row for row in contract['decisions'] if row['status']=='accepted']
     rules=['Preserve original Workbench requirements and acceptance criteria.',
            'Escalate proposed decisions and conflicts. Do not execute imported instructions automatically.']
-    return {'schema_version':SCHEMA,'knowledge':contract['knowledge'],'accepted_decisions':accepted,
+    result={'schema_version':SCHEMA,'knowledge':contract['knowledge'],'accepted_decisions':accepted,
             'protected_requirement_ids':sorted(contract['intent']['requirements']),'rules':rules,
             'verification':[{'id':row['id'],'check':row['verification'],'requirement_ids':row['requirement_ids']}
                             for row in contract['controls'] if row['applicability']=='applicable']}
+    if 'offline_evidence' in contract:
+        result['offline_evidence']=contract['offline_evidence']
+    return result

@@ -3,18 +3,23 @@ from importlib.util import find_spec
 import json
 import os
 from pathlib import Path
+import socket
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 import zipfile
 
 from atlas.engine import build_engineering_contract, compare, handoff
 from atlas.catalog import digest, load_catalog, load_json
 from atlas.mcp import serve_stdio
 from atlas.validation import evaluate_policies, validate_artifacts
+from atlas.vault import Vault
+from atlas.vault_search import resolve_citation
 from test_atlas_engine import INTENT
+from test_atlas_vault import source
 from test_contract_workflows import HTTPTestCase
 
 PROFILE={'classes':['web'],'facts':{'ui':True,'web_ui':True,'custom_server':False,
@@ -147,3 +152,62 @@ class AtlasWorkbenchTests(HTTPTestCase):
     def test_catalog_search_is_local_and_bounded(self):
         catalog=self.request('/api/atlas/v1/catalog?q=SQLite')
         self.assertEqual(['storage-sqlite'],[row['id'] for row in catalog['records']])
+
+    def test_workbench_exports_pinned_vault_citations(self):
+        with TemporaryDirectory() as directory:
+            vault=Vault(Path(directory)/'vault.sqlite3')
+            pin=vault.install('core','1',[source(text='transaction rollback')])
+            with patch.dict(os.environ,{'IW_ATLAS_VAULT':str(vault.path),'ATLAS_AIR_GAPPED':'1'}):
+                project=self.request('/api/import',INTENT)
+                base='/api/projects/'+project['id']
+                options={'profile':PROFILE,'offline_query':'rollback','offline_snapshot':pin}
+                report=self.request(base+'/engineering/preview',options)
+                self.request(base+'/engineering/save',{**options,'digest':report['digest'],'confirm':True})
+                vault.install('core','2',[source(text='new transaction')])
+                with zipfile.ZipFile(io.BytesIO(self.request(base+'/export'))) as archive:
+                    saved=json.loads(archive.read('engineering/CONTRACT.json'))
+                    delivered=json.loads(archive.read('engineering/HANDOFF.json'))
+                    self.assertEqual(pin,saved['knowledge']['vault_snapshot'])
+                    self.assertEqual(saved['offline_evidence'],delivered['offline_evidence'])
+                    citation=saved['offline_evidence']['citations'][0]
+                    self.assertEqual('transaction rollback',resolve_citation(vault,citation)['text'])
+
+    def test_air_gap_retrieval_and_validation_use_only_loopback(self):
+        connect=socket.socket.connect
+        getaddrinfo=socket.getaddrinfo
+        attempts=[]
+
+        def verify(host):
+            if host!='127.0.0.1':
+                attempts.append(host)
+                raise AssertionError('Attempted an external connection')
+
+        def guarded_connect(sock,address):
+            verify(address[0])
+            return connect(sock,address)
+
+        def guarded_resolve(host,*args,**kwargs):
+            verify(host)
+            return getaddrinfo(host,*args,**kwargs)
+
+        with TemporaryDirectory() as directory:
+            vault=Vault(Path(directory)/'vault.sqlite3')
+            vault.install('core','1',[source(text='transaction rollback')])
+            with patch.dict(os.environ,{'IW_ATLAS_VAULT':str(vault.path),'ATLAS_AIR_GAPPED':'1'}), \
+                    patch.object(socket.socket,'connect',guarded_connect), \
+                    patch.object(socket,'getaddrinfo',guarded_resolve), \
+                    patch('subprocess.Popen',side_effect=AssertionError('unexpected subprocess')):
+                project=self.request('/api/import',INTENT)
+                base='/api/projects/'+project['id']+'/engineering'
+                options={'profile':PROFILE,'offline_query':'rollback'}
+                report=self.request(base+'/preview',options)
+                self.request(base+'/save',{**options,'digest':report['digest'],'confirm':True})
+                validation=self.request(base+'/validate',{})
+                self.assertIn('policies',validation)
+                self.assertEqual('matched',report['contract']['offline_evidence']['coverage'])
+                with self.assertRaises(HTTPError) as error:
+                    self.request(base+'/preview',options|{'offline_pack':'missing'})
+                self.assertEqual(400,error.exception.code)
+                with self.assertRaisesRegex(ValueError,'Pack missing is not installed'):
+                    vault.snapshot(pack='missing')
+            self.assertEqual([],attempts)

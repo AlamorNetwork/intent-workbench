@@ -1,6 +1,7 @@
 """CLI for building and checking portable engineering sidecars."""
 import argparse
 import json
+import sqlite3
 import sys
 
 from .catalog import load_catalog, load_json, neighbors, review_update, runtime_compatibility, search, workspace_file
@@ -10,6 +11,11 @@ from .facts import propose_facts
 from .mcp import serve_stdio
 from .pypi_source import stage_pypi
 from .validation import evaluate_policies, validate_artifacts
+from .vault import Vault
+from .vault_acquire import online_allowed
+from .vault_cli import execute as execute_vault, local_model, register as register_vault, register_model
+from .vault_model import ModelUnavailable
+from .vault_search import attach_evidence, search_passages
 
 
 def main(argv=None):
@@ -34,6 +40,12 @@ def main(argv=None):
         action.add_argument('intent')
         action.add_argument('--profile')
         action.add_argument('--format',choices=('json','markdown'),default='json')
+        action.add_argument('--vault')
+        action.add_argument('--vault-query')
+        action.add_argument('--vault-pack',default='core')
+        action.add_argument('--vault-snapshot')
+        action.add_argument('--local-tools',action='store_true',help='Allow one read-only public passage request')
+        register_model(action)
     difference=commands.add_parser('compare')
     difference.add_argument('before')
     difference.add_argument('after')
@@ -62,18 +74,22 @@ def main(argv=None):
     benchmark_diff=commands.add_parser('compare-benchmarks')
     benchmark_diff.add_argument('before')
     benchmark_diff.add_argument('after')
-    commands.add_parser('mcp')
+    mcp=commands.add_parser('mcp')
+    mcp.add_argument('--vault',help='Enable public read-only knowledge tools for this workspace vault')
+    register_vault(commands)
     options=parser.parse_args(argv)
     try:
         command=options.command
         if command=='mcp':
-            serve_stdio()
+            serve_stdio(vault=Vault(workspace_file(options.vault)) if options.vault else None)
             return 0
         catalog=load_catalog(options.catalog) if command in {
             'validate-catalog','search','neighbors','compatibility','analyze','export',
             'review-catalog-update','stage-pypi','benchmark'
         } else None
-        if command=='validate-catalog':
+        if command=='vault':
+            result=execute_vault(options)
+        elif command=='validate-catalog':
             result={'valid':True,'version':catalog['version'],'records':len(catalog['records'])}
         elif command=='search':
             result=search(catalog,options.query,options.kind)
@@ -91,6 +107,22 @@ def main(argv=None):
         elif command in ('analyze','export'):
             profile=load_json(options.profile) if options.profile else None
             result=validate_engineering_contract(build_engineering_contract(load_json(options.intent),profile,catalog))
+            model=local_model(options)
+            if options.local_tools and not model:
+                raise ValueError('Local passage requests require an explicitly configured local model')
+            if options.vault or options.vault_query or options.vault_snapshot or model:
+                if not options.vault or not options.vault_query:
+                    raise ValueError('Provide a local vault and query for offline evidence')
+                vault=Vault(workspace_file(options.vault))
+                retrieval=search_passages(vault,options.vault_query,pack=options.vault_pack,
+                                          snapshot=options.vault_snapshot,public_only=True)
+                attach_evidence(result,retrieval)
+                if model:
+                    try:
+                        result['local_review']={'status':'advisory',**model.suggest(
+                            result,retrieval,use_tools=options.local_tools)}
+                    except ModelUnavailable as error:
+                        result['local_review']={'status':'unavailable','reason':str(error)}
         elif command=='compare':
             result=compare(load_json(options.before),load_json(options.after))
         elif command=='decide':
@@ -100,6 +132,8 @@ def main(argv=None):
         elif command=='review-catalog-update':
             result=review_update(catalog,load_catalog(options.candidate))
         elif command=='stage-pypi':
+            if not online_allowed():
+                raise ValueError('Network acquisition is disabled')
             staged=stage_pypi(catalog,options.package,options.version)
             result=staged['candidate'] if options.format=='catalog' else staged
         elif command=='benchmark':
@@ -118,7 +152,7 @@ def main(argv=None):
             output=f'# Engineering contract\n\n{fence}json\n{output}\n{fence}'
         print(output)
         return 0
-    except (OSError,ValueError,TypeError,KeyError,RecursionError) as error:
+    except (OSError,ValueError,TypeError,KeyError,AttributeError,RecursionError,sqlite3.Error) as error:
         print(json.dumps({'error':str(error)},ensure_ascii=True),file=sys.stderr)
         return 2
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — Atlas Offline Knowledge Extension
+
+- Add a local SQLite knowledge vault with versioned packs, rollback, full-text
+  search, license checks and portable import and export.
+- Preserve offline citations in engineering exports. Add public read-only MCP
+  queries and optional loopback embeddings and advisory review.
+- Add an outbound guard for Atlas downloads and external AI in air-gapped mode.
+- Add six pinned starter packs and import indexed HTML from unpacked native
+  DocSets.
+
 ## 1.1.0
 
 - Split the Python server into feature modules and keep `python server.py` as its entry point.
