@@ -47,10 +47,13 @@ def _read_passage(calls, matches):
 
 
 class _LoopbackConnection(HTTPConnection):
+    def __init__(self, port, *, timeout):
+        super().__init__('127.0.0.1',port,timeout=timeout)
+
     def connect(self):
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         self.sock.settimeout(self.timeout)
-        self.sock.connect((self.host,self.port))
+        self.sock.connect(('127.0.0.1',self.port))
 
 
 def unit_vector(values):
@@ -64,8 +67,10 @@ def unit_vector(values):
 
 class LocalModel:
     def __init__(self, endpoint, model, version, license):
-        match = re.fullmatch(r'http://127\.0\.0\.1:(\d{1,5})/?',endpoint)
-        require(match and 1<=int(match[1])<=65535,'Use http://127.0.0.1 with an explicit port')
+        scheme,_,authority=endpoint.partition('://')
+        match=re.fullmatch(r'127\.0\.0\.1:([0-9]{1,5})/?',authority)
+        require(scheme=='http' and match and 1<=int(match[1])<=65535,
+                'Use 127.0.0.1 over HTTP with an explicit port')
         require(all(isinstance(value,str) and 0<len(value.strip())<=200 for value in (model,version,license)),
                 'Model name, version and license are required')
         self.port=int(match[1])
@@ -75,7 +80,7 @@ class LocalModel:
         raw=canonical({'model':self.metadata['name'],**payload}).encode('utf-8')
         require(len(raw)<=128*1024,'Local model request exceeds its size limit')
         try:
-            with closing(_LoopbackConnection('127.0.0.1',self.port,timeout=10)) as connection:
+            with closing(_LoopbackConnection(self.port,timeout=10)) as connection:
                 connection.request('POST',path,body=raw,headers={'Content-Type':'application/json'})
                 reply=connection.getresponse()
                 if reply.status!=200:

@@ -26,17 +26,21 @@ def _markdown(text, title):
     body=[]
     fence=None
     for line,content in enumerate(text.splitlines(),1):
-        marker=re.match(r'^\s*(`{3,}|~{3,})(.*)$',content)
+        stripped=content.lstrip()
+        marker=re.match(r'`{3,}|~{3,}',stripped)
         if marker:
-            token=marker[1]
+            token=marker[0]
             if fence is None:
                 fence=token
-            elif token[0]==fence[0] and len(token)>=len(fence) and not marker[2].strip():
+            elif token[0]==fence[0] and len(token)>=len(fence) and not stripped[marker.end():].strip():
                 fence=None
-        header=None if marker or fence else re.match(r'^#{1,6}\s+(.+)$',content)
+        rest=content.lstrip('#')
+        depth=len(content)-len(rest)
+        is_header=not (marker or fence) and 1<=depth<=6 and rest[:1].isspace()
+        header=rest.strip() if is_header else ''
         if header:
             _append(rows,locator,heading,'\n'.join(body))
-            heading=header[1].strip()
+            heading=header
             locator=f'line:{line}'
             body=[]
         else:

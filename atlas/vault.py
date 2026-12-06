@@ -228,7 +228,8 @@ class Vault:
         pin=self.snapshot(snapshot,pack=pack)
         metadata=next((row for row in pin['sources'] if row['id']==source),None)
         require(metadata is not None,'Source is missing from this snapshot')
-        return list(self.documents(pin,[metadata]))[0]
+        with closing(self.documents(pin,[metadata])) as documents:
+            return next(documents)
 
     def documents(self, pin, sources):
         with self._open() as db:

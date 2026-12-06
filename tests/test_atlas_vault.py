@@ -323,6 +323,8 @@ class VaultTests(unittest.TestCase):
                 worker.join()
         with self.assertRaisesRegex(ValueError,'127.0.0.1'):
             LocalModel('http://localhost:9000','fixture','1','CC0-1.0')
+        with self.assertRaisesRegex(ValueError,'127.0.0.1'):
+            LocalModel('http://127.0.0.1:9000@external.invalid','fixture','1','CC0-1.0')
         with patch('atlas.vault_model._LoopbackConnection',side_effect=OSError):
             result=search_passages(self.vault,'rollback',model=model)
         self.assertEqual('lexical',result['mode'])
