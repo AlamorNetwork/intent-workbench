@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   actions: read
+  security-events: read
 
 jobs:
   analyze:
@@ -18,16 +19,17 @@ jobs:
         language: [python, javascript-typescript]
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        if: matrix.language == 'python'
+        with:
+          python-version: '3.13'
       - uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
           build-mode: none
           config: |
-            paths:
-              - atlas
-              - workbench
-              - static
-              - server.py
+            paths-ignore:
+              - tests
       - uses: github/codeql-action/analyze@v4
         with:
           output: ${{ runner.temp }}/codeql-results
