@@ -3,6 +3,7 @@
 import base64
 import json
 import mimetypes
+from copy import deepcopy
 
 from .bank import norm_bank
 from .images import restore_embedded_images
@@ -17,10 +18,16 @@ from .models import (
 )
 from .settings import ROOT
 from .storage import existing_upload
+from .portable_schema import FIELDS, LIST_FIELDS, VERSION, VERSIONS, fingerprint, validate_authored
 
-def import_contract(payload):
+def import_contract(payload, *, existing=None):
     if not isinstance(payload,dict):raise ValueError('JSON root must be an object')
-    if payload.get('schema_version') not in ('1.0','1.1','1.2','1.3','1.4','1.5','1.6'):raise ValueError('Unsupported schema_version; expected 1.0–1.6')
+    version=payload.get('schema_version')
+    if version not in VERSIONS:raise ValueError('Unsupported schema_version; expected 1.0–1.7')
+    if version==VERSION:
+        issues=validate_authored(payload,existing)
+        if issues:
+            raise ValueError('\n'.join(issues[:12]))
     src=payload.get('project')
     if not isinstance(src,dict):raise ValueError('Missing project object')
     title=str(src.get('title') or '').strip()
@@ -30,6 +37,7 @@ def import_contract(payload):
     if not isinstance(reqs,list) or len(reqs)>500:raise ValueError('requirements must be a list of at most 500')
     if not isinstance(refs,list) or len(refs)>100:raise ValueError('references must be a list of at most 100')
     p=default_project(title[:150])
+    p['_source_contract_schema']=version
     for key in ('summary','audience','goals','non_goals','technical','constraints'):
         val=src.get(key,'')
         if isinstance(val,list):val='\n'.join(str(v) for v in val)
@@ -46,6 +54,11 @@ def import_contract(payload):
     if not isinstance(tasks,list) or len(tasks)>500:raise ValueError('tasks must be a list of at most 500')
     p['tasks']=[norm_task(t,i) for i,t in enumerate(tasks)]
     p['status']='draft'  # Imported AI output always needs human review
+    if version==VERSION:
+        p['title']=src['title']
+        p['_contract_schema']=VERSION
+        p['_portable_lists']={key:deepcopy(src[key]) for key in LIST_FIELDS if isinstance(src.get(key),list)}
+        p.update({key:deepcopy(payload[key]) for key in FIELDS if key in payload})
     return reconcile_reference_links(p)
 
 LINKS = {
@@ -61,8 +74,13 @@ LIMITS = dict(zip(LINKS, (500,100,200,200,500)))
 def import_preview(payload, existing=None):
     if not isinstance(payload, dict):
         raise ValueError('/: expected an object')
-    if payload.get('schema_version') not in tuple(f'1.{i}' for i in range(7)):
-        raise ValueError('/schema_version: supported versions are 1.0 through 1.6')
+    version=payload.get('schema_version')
+    if version not in VERSIONS:
+        raise ValueError('/schema_version: supported versions are 1.0 through 1.7')
+    if version==VERSION:
+        issues=validate_authored(payload,existing)
+        if issues:
+            return {'errors':issues}
     project = payload.get('project')
     if not isinstance(project, dict):
         raise ValueError('/project: expected an object')
@@ -109,7 +127,7 @@ def import_preview(payload, existing=None):
             check_fields(item, template[kind][0], path)
             ident = item.get('id')
             if not isinstance(ident, str) or not ident.strip():
-                if 'id' in item or payload['schema_version'] == '1.6' or existing is not None:
+                if 'id' in item or version in ('1.6',VERSION) or existing is not None:
                     errors.append(f'{path}/id: expected a nonempty identifier')
             elif ident.strip() in ids[kind]:
                 errors.append(f'{path}/id: duplicate {ident}')
@@ -117,7 +135,7 @@ def import_preview(payload, existing=None):
                 ids[kind].add(ident.strip())
     if errors:
         return {'errors': errors}
-    project = import_contract(payload)
+    project = import_contract(payload,existing=existing)
     normalized = {kind:{row['id'] for row in project[kind]} for kind in LINKS}
     for kind, fields in LINKS.items():
         if len(normalized[kind]) != len(project[kind]):
@@ -141,11 +159,19 @@ def import_preview(payload, existing=None):
          'url_only' if ref.get('url') else 'unavailable'}
         for ref, raw in zip(project['references'], payload.get('references', []))
     ]
-    return {'errors': [], 'title': project['title'], 'schema_version': payload['schema_version'],
-            'counts': {key: len(project[key]) for key in LINKS}, 'references': references}
+    result={'errors':[],'title':project['title'],'schema_version':version,
+            'counts':{key:len(project[key]) for key in LINKS},'references':references}
+    if version==VERSION:
+        result['digest']=fingerprint(payload)
+        result['opaque_extensions']=[key for key,entry in payload.get('extensions',{}).items()
+                                     if not entry['required']]
+    return result
 
 
-def portable_contract(p,embed_images=False):
+def portable_contract(p,embed_images=False, *, version=None):
+    version=version or p.get('_contract_schema','1.6')
+    if version not in ('1.6',VERSION):
+        raise ValueError('Choose Schema 1.6 or 1.7')
     refs=[]
     for r in p.get('references',[]):
         item={k:v for k,v in r.items() if k!='filename'}
@@ -162,10 +188,25 @@ def portable_contract(p,embed_images=False):
         elif item.get('url'):
             item['image_status']='external_url_only'
         refs.append(item)
-    return {'schema_version':'1.6', 'tasks':p.get('tasks',[]), 'bank':norm_bank(p), 'project':{k:p.get(k,'') for k in ('title','summary','audience','goals','non_goals','technical','constraints')},
+    result={'schema_version':version, 'tasks':p.get('tasks',[]), 'bank':norm_bank(p), 'project':{k:p.get(k,'') for k in ('title','summary','audience','goals','non_goals','technical','constraints')},
       'requirements':p.get('requirements',[]), 'screens':p.get('screens',[]),'journeys':p.get('journeys',[]),
       'references':refs,
       **{key:p.get(key,'') for key in ('design_system','architecture','workflow','conflicts','notes')}}
+    if version==VERSION:
+        result.update({key:deepcopy(p[key]) for key in FIELDS if key in p})
+        for key,original in p.get('_portable_lists',{}).items():
+            if '\n'.join(original)==result['project'][key]:
+                result['project'][key]=deepcopy(original)
+        result['journeys']=[{**row,'actual':'','status':row['status'] if row['status'] in
+                             ('not_run','unverified') else 'unverified'} for row in result['journeys']]
+        result['tasks']=[{**row,'evidence':'','status':'todo' if row['status']=='done' else row['status']}
+                         for row in result['tasks']]
+    return result
+
+
+def compatibility_losses(project):
+    return [f'/{key}' for key in FIELDS if key in project and
+            (key!='decisions' or project.get('_contract_schema')==VERSION)]
 
 
 # Include contract content and asset pointers, excluding mutable workbench metadata.

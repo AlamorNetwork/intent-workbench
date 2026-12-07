@@ -58,6 +58,13 @@ toolRenderers.trace=async id=>{
   const report=await api(projectPath('traceability',id));
   if(active?.id!==id || currentTab!=='trace') return;
   const result=$('trace-result');
+  const typed=$('portable-trace-links');
+  typed.replaceChildren(...(report.typed_links||[]).map(link=>{
+    const row=document.createElement('li');
+    row.textContent=link.from_id+' · '+link.relation+' · '+link.to_id;
+    return row;
+  }));
+  typed.hidden=!typed.children.length;
   const order=['screens','references','tasks','journeys'];
   const captions=['صفحه','مرجع','وظیفه','مسیر تست'];
   const link=(kind,key)=>`<button class="mini" data-trace-kind="${kind}" data-trace-id="${esc(key)}"><bdi>${esc(key)}</bdi></button>`;

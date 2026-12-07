@@ -36,7 +36,10 @@ def traceability(project):
             gaps.append('acceptance')
         rows.append({'id':ident, 'title':req.get('title',''), 'links':links, 'acceptance':criteria,
                      'gaps':gaps, 'coverage':'complete' if not gaps else 'partial' if len(gaps)<5 else 'missing'})
-    return {'rows':rows, 'issues':issues}
+    result={'rows':rows,'issues':issues}
+    if 'trace_links' in project:
+        result['typed_links']=project['trace_links']
+    return result
 
 def reference_mode(r):
     return r.get('mode') if r.get('mode') in REFERENCE_MODES else 'inspiration'
@@ -115,6 +118,13 @@ def contract_audit(p):
     if any(r.get('category') in ('ui','ux') for r in reqs) and not p.get('screens'):
         add('NO_SCREEN_SPEC','warning','نیازمندی UI/UX هست ولی مشخصات صفحه‌به‌صفحه ثبت نشده است.','screens')
     issues.extend(conflict_findings(p))
+    for question in p.get('questions',[]):
+        add('OPEN_QUESTION','info',question['text'],question['id'])
+    if p.get('artifacts'):
+        from .portable_artifacts import artifact_states
+        for item in artifact_states(p):
+            add('ARTIFACT_'+item['state'].upper(),'warning',
+                f'{item["id"]}: وضعیت مدرک {item["state"]}',item['id'])
     return dict(summary={v:sum(x['severity']==v for x in issues) for v in ('blocker','warning','info')},issues=issues,
                 ready_for_approval=not any(x['severity']=='blocker' for x in issues),
                 method='Deterministic validation only; no automatic interpretation of image pixels or true semantic contradictions.')

@@ -8,6 +8,8 @@ import shutil
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
+from atlas.catalog import strict_json
+
 from . import storage
 from .common import safe_header_value, utc
 from .routes import dispatch
@@ -52,7 +54,7 @@ class Handler(BaseHTTPRequestHandler):
         n=int(self.headers.get('Content-Length','0'))
         if n<0 or n>MAX_BODY:raise ValueError('Request must be between 0 and 24 MiB')
         return self.rfile.read(n)
-    def json_body(self):return json.loads(self.body())
+    def json_body(self):return strict_json(self.body().decode('utf-8-sig'))
     def require_local_host(self):
         if HOST in ('127.0.0.1','localhost','::1'):
             value = self.headers.get('Host','')

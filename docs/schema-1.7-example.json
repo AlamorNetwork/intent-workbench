@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.7",
+  "project": {
+    "title": "Verification Project"
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "Linked requirement",
+      "acceptance": "Visible result"
+    },
+    {
+      "id": "REQ-002",
+      "title": "Unverified requirement"
+    }
+  ],
+  "screens": [
+    {
+      "id": "UI-001",
+      "name": "Test screen",
+      "related_requirements": [
+        "REQ-001"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "REF-001",
+      "url": "https://example.test/image",
+      "related_requirements": [
+        "REQ-001"
+      ]
+    }
+  ],
+  "journeys": [
+    {
+      "id": "UAT-001",
+      "name": "Smoke test",
+      "related_requirements": [
+        "REQ-001"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "title": "Test task",
+      "requirement_ids": [
+        "REQ-001"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-001",
+      "title": "Compare storage choices",
+      "state": "proposed",
+      "requirement_ids": [
+        "REQ-001"
+      ]
+    }
+  ],
+  "review_policy": {
+    "focus": "Review the draft",
+    "weights": {
+      "Traceability": 80
+    }
+  },
+  "handoff_preferences": {
+    "profile": "claude",
+    "include_references": true
+  },
+  "context_policy": {
+    "max_characters": 5000,
+    "exclude": [
+      "notes"
+    ]
+  },
+  "engineering_profile": {
+    "classes": [
+      "web"
+    ],
+    "facts": {
+      "web_ui": true
+    },
+    "constraints": [
+      {
+        "layer": "storage",
+        "dimension": "deployment",
+        "allow": [
+          "local"
+        ],
+        "requirement_ids": [
+          "REQ-001"
+        ]
+      }
+    ],
+    "knowledge_packs": [
+      {
+        "id": "core",
+        "version": "1"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": "ART-001",
+      "kind": "engineering",
+      "version": "1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "engineering/CONTRACT.json"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-001",
+      "state": "unknown",
+      "description": "Offline cache"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q-001",
+      "text": "Which browser?",
+      "requirement_ids": [
+        "REQ-001"
+      ]
+    }
+  ],
+  "trace_links": [
+    {
+      "id": "TR-001",
+      "from_type": "decisions",
+      "from_id": "DEC-001",
+      "to_type": "requirements",
+      "to_id": "REQ-001",
+      "relation": "supports"
+    }
+  ],
+  "extensions": {
+    "example.notes": {
+      "version": "1",
+      "required": false,
+      "data": {
+        "count": 0,
+        "flag": false
+      }
+    }
+  }
+}

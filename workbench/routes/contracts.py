@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 from ..audit import contract_audit, traceability
-from ..contracts import import_contract, import_preview, portable_contract
+from ..contracts import compatibility_losses, import_contract, import_preview, portable_contract
 from ..handoff import generate_package
 from ..history import (
     SNAPSHOT_FIELDS,
@@ -22,6 +22,8 @@ from ..history import (
     snapshot_warnings,
 )
 from ..images import restore_embedded_images
+from ..portable_artifacts import artifact_states, preview_artifact
+from ..portable_schema import VERSION, fingerprint
 from ..settings import MAX_BODY
 from ..storage import (
     MUTATIONS,
@@ -33,7 +35,24 @@ from ..storage import (
 )
 
 def get_json(request, match):
-    return request.send(200,portable_contract(read_project(match.group(1)),embed_images=parse_qs(urlparse(request.path).query).get('include_images',['0'])[0]=='1'))
+    project=read_project(match.group(1))
+    params=parse_qs(urlparse(request.path).query)
+    version=params.get('schema_version',[None])[0]
+    images=params.get('include_images',['0'])[0]=='1'
+    if version=='1.6' and project.get('_contract_schema')==VERSION:
+        losses=compatibility_losses(project)
+        digest=fingerprint([project['id'],project['version'],losses,images])
+        if params.get('preview',['0'])[0]=='1':
+            return request.send(200,{'schema_version':'1.6','losses':losses,'digest':digest,
+                                     'project_version':project['version']})
+        if params.get('confirm',[''])[0]!=digest:
+            return request.send(409,{'error':'Confirm the compatibility loss report first','losses':losses})
+    result=portable_contract(project,embed_images=images,version=version)
+    if version==VERSION and project.get('_contract_schema')!=VERSION:
+        preview=import_preview(result)
+        if preview['errors']:
+            return request.send(422,{'error':'Resolve legacy data before upgrading','errors':preview['errors']})
+    return request.send(200,result)
 
 
 def get_history(request, match):
@@ -54,6 +73,31 @@ def get_history(request, match):
 
 def get_traceability(request, match):
     return request.send(200,traceability(read_project(match.group(1))))
+
+
+def get_portable_artifacts(request, match):
+    project=read_project(match.group(1))
+    return request.send(200,{'artifacts':artifact_states(project)})
+
+
+def update_portable_artifacts(request, match):
+    data=request.json_body()
+    folder=stored_project_folder(match.group(1))
+    with MUTATIONS:
+        project=read_stored_project(folder)
+        preview=preview_artifact(project,data)
+        if match.group(2)=='preview':
+            return request.send(200,preview)
+        if data.get('confirm') is not True or data.get('digest')!=preview['digest']:
+            return request.send(409,{'error':'Confirm a current sidecar preview first'})
+        artifacts=project.setdefault('_portable_artifacts',{})
+        size=sum(len(json.dumps(item['content'],ensure_ascii=True)) for key,item in artifacts.items()
+                 if key!=preview['id'])+len(json.dumps(data['content'],ensure_ascii=True))
+        if size>4*1024*1024:
+            raise ValueError('Stored sidecars exceed 4 MiB')
+        artifacts[preview['id']]={**preview,'content':data['content']}
+        save_project(project,folder)
+    return request.send(200,{'artifact':preview})
 
 
 def get_audit(request, match):
@@ -84,7 +128,7 @@ def get_export(request, match):
     profile=params.get('profile',[None])[0]
     if params.get('version',[str(p['version'])])[0]!=str(p['version']):
         return request.send(409,{'error':'Project changed. Refresh the handoff preview.'})
-    payload=generate_package(p,profile)
+    payload=generate_package(p,profile,include_engineering=params.get('include_engineering',['0'])[0]=='1')
     return request.send_bytes(payload,'application/zip',{'Content-Disposition':'attachment; filename="intent-contract.zip"'})
 
 
@@ -146,15 +190,30 @@ def preview_import(request, _match):
 
 
 def import_json(request, _match):
-    payload=request.json_body();preview=import_preview(payload)
+    data=request.json_body()
+    payload=data.get('contract') if isinstance(data,dict) and 'contract' in data else data
+    preview=import_preview(payload)
     if preview['errors']:raise ValueError('; '.join(preview['errors'][:12]))
-    p=import_contract(payload);restore_embedded_images(p,payload);save_project(p);return request.send(201,p)
+    if payload['schema_version']==VERSION and (data.get('confirm') is not True or
+                                                 data.get('digest')!=preview['digest']):
+        raise ValueError('Confirm a current Schema 1.7 import preview first')
+    p=import_contract(payload)
+    written=[]
+    try:
+        restore_embedded_images(p,payload,written=written)
+        save_project(p)
+    except (ValueError,OSError):
+        for asset in written:
+            asset.unlink(missing_ok=True)
+        raise
+    return request.send(201,public_project(p))
 
 
 GET = (
     ('/api/projects/([a-f0-9]{32})/json', get_json),
     ('/api/projects/([a-f0-9]{32})/history(?:/(diff|backup))?', get_history),
     ('/api/projects/([a-f0-9]{32})/traceability', get_traceability),
+    ('/api/projects/([a-f0-9]{32})/portable-artifacts', get_portable_artifacts),
     ('/api/projects/([a-f0-9]{32})/audit', get_audit),
     ('/api/projects/([a-f0-9]{32})/install-manifest', get_install_manifest),
     ('/api/projects/([a-f0-9]{32})/handoff', get_handoff),
@@ -162,6 +221,7 @@ GET = (
 )
 
 POST = (
+    ('/api/projects/([a-f0-9]{32})/portable-artifacts/(preview|apply)', update_portable_artifacts),
     ('/api/projects/([a-f0-9]{32})/history(?:/(restore|remove))?', update_history),
     ('/api/projects/([a-f0-9]{32})/import-update(?:/(preview))?', update_from_json),
     ('/api/import/preview', preview_import),
