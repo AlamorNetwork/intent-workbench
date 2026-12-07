@@ -8,17 +8,20 @@ import zipfile
 from copy import deepcopy
 
 from .common import utc
-from .contracts import LIMITS, LINKS, import_contract, import_preview
+from .contracts import LIMITS, LINKS, import_contract, import_preview, portable_contract
 from .handoff import lines
 from .models import reconcile_reference_links
+from .portable_schema import FIELDS, LIST_FIELDS, VERSION
 from .storage import existing_upload
 
 SNAPSHOT_FIELDS = ('title','summary','audience','goals','non_goals','technical','constraints',
                    'design_system','architecture','workflow','conflicts','notes',
-                   'requirements','references','screens','journeys','tasks','bank','decisions','status')
+                   'requirements','references','screens','journeys','tasks','bank','status',
+                   '_contract_schema','_portable_lists','_source_contract_schema','_migrated_from',*FIELDS)
 
 def snapshot_content(project):
-    return {'schema_version':'1.6', **{key:project[key] for key in SNAPSHOT_FIELDS if key in project}}
+    return {'schema_version':project.get('_contract_schema','1.6'),
+            **{key:deepcopy(project[key]) for key in SNAPSHOT_FIELDS if key in project}}
 
 
 def snapshot_metadata(snapshot):
@@ -34,7 +37,7 @@ def create_snapshot(project, label, notes, *, content=None):
     if not isinstance(label,str) or not label.strip() or not isinstance(notes,str):
         raise ValueError('A snapshot label is required')
     snapshot = {'id':uuid.uuid4().hex, 'label':label.strip()[:150], 'notes':notes[:4000],
-                'schema_version':'1.6', 'timestamp':utc(), 'size':len(body),
+                'schema_version':contract['schema_version'], 'timestamp':utc(), 'size':len(body),
                 'hash':hashlib.sha256(body).hexdigest(), 'contract':contract}
     history.append(snapshot)
     return snapshot_metadata(snapshot)
@@ -77,6 +80,40 @@ def semantic_diff(before, after):
     return changes
 
 
+def _merge_authored(draft, payload, project):
+    draft['_contract_schema']=VERSION
+    if project.get('_contract_schema')!=VERSION:
+        draft['_migrated_from']=project.get('_source_contract_schema','1.6')
+    for key in FIELDS:
+        if key not in payload:
+            continue
+        value=payload[key]
+        if isinstance(value,list):
+            records={row['id']:row for row in draft.get(key,[])}
+            records.update({row['id']:deepcopy(row) for row in value})
+            draft[key]=list(records.values())
+        else:
+            draft[key]={**draft.get(key,{}),**deepcopy(value)}
+    for key in LIST_FIELDS:
+        original=payload.get('project',{}).get(key)
+        if isinstance(original,list) and '\n'.join(original)==draft[key]:
+            draft.setdefault('_portable_lists',{})[key]=deepcopy(original)
+    for index,operation in enumerate(payload.get('operations',[])):
+        _,*parts=operation['path'].split('/')
+        if operation['op']=='clear' and len(parts)==2 and parts[0]=='project' and parts[1] in (
+                'summary','audience','technical','goals','non_goals','constraints'):
+            draft[parts[1]]=''
+            draft.get('_portable_lists',{}).pop(parts[1],None)
+        elif operation['op']=='delete' and len(parts)==2 and parts[0] in ('decisions','questions','capabilities','trace_links','artifacts'):
+            collection=draft.get(parts[0],[])
+            target=next((row for row in collection if row['id']==parts[1]),None)
+            if target is None:
+                raise ValueError(f'/operations/{index}/path: unknown authored record')
+            collection.remove(target)
+        else:
+            raise ValueError(f'/operations/{index}/path: unsupported clear or delete target')
+
+
 def merge_project_update(project, payload):
     """Build a draft and a stable preview without writing to disk."""
     if not isinstance(payload,dict) or not isinstance(payload.get('project',{}),dict):
@@ -87,7 +124,7 @@ def merge_project_update(project, payload):
     validation = import_preview(delta,existing=project)
     if validation['errors']:
         return validation, None, None
-    incoming = import_contract(delta)
+    incoming = import_contract(delta,existing=project)
     draft = deepcopy(project)
     warnings = []
 
@@ -153,6 +190,14 @@ def merge_project_update(project, payload):
         if body.strip():
             bank.setdefault('documents',{})[name] = body
     reconcile_reference_links(draft)
+    if delta.get('schema_version')==VERSION:
+        try:
+            _merge_authored(draft,delta,project)
+        except ValueError as error:
+            return {'errors':[str(error)],'warnings':warnings},None,None
+        merged=import_preview(portable_contract(draft))
+        if merged['errors']:
+            return {'errors':merged['errors'],'warnings':warnings},None,None
 
     embedded = {ref['id']:raw['image_data'] for ref,raw in zip(incoming['references'],delta.get('references',[]))
                 if raw.get('image_data')}

@@ -1,7 +1,7 @@
 # Engineering Atlas on Intent Workbench
 
 Atlas runs beside Workbench as an offline Python standard-library module. It
-ingests Workbench Schema 1.0–1.6 and produces an advisory engineering sidecar.
+ingests Workbench Schema 1.0–1.7 and produces an advisory engineering sidecar.
 It uses a pinned, inspectable knowledge snapshot and never executes
 imported source, commands, or documents.
 

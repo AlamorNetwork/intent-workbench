@@ -22,8 +22,15 @@ async function create(){const title=prompt('نام پروژه جدید چیست�
 async function save(){if(!active)return false;gather();try{active=await api(`/api/projects/${active.id}`,json('PUT',active));dirty=false;$('save').disabled=true;$('save-indicator').textContent='ذخیره‌شده';renderContractStamp();await loadProjects();return true}catch(e){toast(e.message);return false}}
 function downloadBlob(data,filename){const blob=data instanceof Blob?data:new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
 async function downloadContract(){if(!active)return;if(dirty&&!(await save()))return;try{const data=await api(`/api/projects/${active.id}/export`);downloadBlob(data,'intent-contract-'+active.id.slice(0,8)+'.zip');toast('بسته قرارداد دریافت شد')}catch(e){toast(e.message)}}
-async function downloadJSON(){if(!active)return;if(dirty&&!(await save()))return;try{downloadBlob(await api(`/api/projects/${active.id}/json?include_images=1`),'project-'+active.id.slice(0,8)+'.json')}catch(e){toast(e.message)}}
-async function template(){try{downloadBlob(await api('/api/template'),'intent-workbench-template.json')}catch(e){toast(e.message)}}
+async function downloadJSON(){
+  if(!active || (dirty && !await save())) return;
+  const id=active.id;
+  try{
+    const contract=await api(`/api/projects/${id}/json?include_images=1`);
+    downloadBlob(contract,`project-${id.slice(0,8)}-schema-${contract.schema_version}.json`);
+  }catch(e){toast(e.message);}
+}
+async function template(){try{downloadBlob(await api('/api/template'),'intent-workbench-template-1.6.json')}catch(e){toast(e.message)}}
 function switchTab(tab){currentTab=tab;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));document.querySelectorAll('.panel').forEach(x=>x.hidden=x.id!==tab);if(tab==='review')renderReview();if(tab==='tasks')renderTasks();if(tab==='bank'&&window.renderBank)window.renderBank();window.loadContractTool?.(tab)}
 function effectiveRefIds(req){return new Set([...(req.reference_ids||[]), ...active.references.filter(ref=>(ref.related_requirements||[]).includes(req.id)).map(ref=>ref.id)])}
 function reqCard(r,i){let expanded=openReq.has(r.id);return `<article class="req-card ${expanded?'':'collapsed'}" data-req-index="${i}"><div class="req-head"><span class="req-id">${esc(r.id||`REQ-${i+1}`)}</span><button class="req-title" data-toggle="${i}" title="باز و بسته کردن">${esc(r.title||r.text?.slice(0,90)||'نیازمندی جدید')} ${expanded?'⌃':'⌄'}</button><span class="req-sub">${esc(categories[r.category]||r.category)} · ${esc(policies[r.policy]||'')}</span><button class="mini danger" data-delete="${i}">حذف</button></div><div class="req-body"><div class="req-grid"><label>عنوان کوتاه<input data-rfield="title" value="${esc(r.title)}"></label><label>حوزه<select data-rfield="category">${options(categories,r.category)}</select></label><label class="wide">شرح دقیق نیازمندی<textarea data-rfield="text" rows="3">${esc(r.text)}</textarea></label><label>سیاست تغییر<select data-rfield="policy">${options(policies,r.policy)}</select></label><label>اولویت<select data-rfield="priority">${options(priorities,r.priority||'medium')}</select></label><label>منشأ<select data-rfield="source">${options(sources,r.source)}</select></label><label>وابستگی‌ها (شناسه‌ها با کاما)<input data-rfield="dependencies" value="${esc((r.dependencies||[]).join(', '))}"></label><label class="wide">شواهد منشأ<input data-rfield="source_note" value="${esc(r.source_note||'')}"></label><label class="wide">معیارهای پذیرش<textarea data-rfield="acceptance" rows="4">${esc(r.acceptance)}</textarea></label><label>فاز اجرا<input data-rfield="phase" value="${esc(r.phase||'')}"></label></div><div class="req-images"><b>🖼 تصاویر و مراجع همین نیازمندی</b><p class="hint">بعد از Import JSON یا ثبت دستی، می‌توانی برای این نیازمندی تصویر اضافه کنی یا یکی از مراجع موجود را لینک بدهی.</p><div class="req-image-actions"><button class="button secondary" type="button" data-add-req-image="${i}">+ آپلود تصویر برای این نیازمندی</button><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-req-file="${i}" hidden multiple></div><div class="req-ref-list">${active.references.map(ref=>`<label class="req-ref-option"><input type="checkbox" data-ref-link="${esc(ref.id)}" ${effectiveRefIds(r).has(ref.id)?'checked':''}><span>${ref.filename?`<img src="/api/projects/${active.id}/images/${esc(ref.filename)}" alt="تصویر">`:`<span class="image-missing">${ref.url?'لینک فقط':'بدون تصویر'}</span>`}${esc(ref.id)} — ${esc(ref.name||'مرجع')}</span></label>`).join('')||'<p class="hint">هنوز مرجعی نیست؛ با دکمه بالا اضافه کن.</p>'}</div></div></div></article>`}
@@ -73,7 +80,7 @@ function renderTasks(){if(!active)return;let tasks=active.tasks||[];$('task-coun
 function addTask(){if(!active)return;gather();const nums=active.tasks.map(t=>Number((t.id||'').match(/^TASK-(\d+)$/)?.[1]||0));let next=Math.max(0,...nums)+1;active.tasks.push({id:'TASK-'+String(next).padStart(3,'0'),title:'',description:'',phase:'',status:'todo',priority:'medium',owner:'agent',depends_on:[],requirement_ids:[],acceptance:'',evidence:'',notes:''});markDirty();$('task-search').value='';$('task-filter').value='';renderTasks()}
 async function importTaskBoard(file){if(!file||!active)return;try{const raw=await file.text();if(raw.length>5_000_000)throw Error('فایل بزرگ است');const o=JSON.parse(raw);if(!Array.isArray(o.tasks)||o.tasks.length>500)throw Error('TASK_BOARD.json معتبر نیست');gather();const current=new Map(active.tasks.map(t=>[t.id,t]));let updated=0;for(const incoming of o.tasks){if(!incoming||typeof incoming.id!=='string')continue;const t=current.get(incoming.id);if(!t)continue;if(!Object.keys(taskStatusLabels).includes(incoming.status))continue;if(incoming.status==='done'&&!String(incoming.evidence||'').trim())continue;t.status=incoming.status;t.evidence=String(incoming.evidence||'').slice(0,6000);t.notes=String(incoming.notes||'').slice(0,6000);updated++;}if(!updated)throw Error('وظیفه مشابه معتبری پیدا نشد');markDirty();renderTasks();toast(`${updated} وضعیت از Task Board به‌روز شد. برای ثبت نهایی روی ذخیره کلیک کن.`)}catch(e){toast(e.message)}}
 function generateTasks(){if(!active)return;gather();if(!active.requirements.length){toast('اول نیازمندی ثبت کن.');return}const existing=new Set(active.tasks.flatMap(t=>t.requirement_ids||[]));const missing=active.requirements.filter(r=>!existing.has(r.id));if(!missing.length){toast('همه نیازمندی‌ها وظیفه مرتبط دارند.');return}const nums=active.tasks.map(t=>Number((t.id||'').match(/^TASK-(\d+)$/)?.[1]||0));let n=Math.max(0,...nums)+1;for(const r of missing){active.tasks.push({id:'TASK-'+String(n++).padStart(3,'0'),title:r.title||r.id,description:r.text||'',phase:r.phase||'',status:'todo',priority:r.priority||'medium',owner:'agent',depends_on:[],requirement_ids:[r.id],acceptance:r.acceptance||'',evidence:'',notes:'پیشنهاد اولیه از نیازمندی؛ وابستگی‌ها را قبل از اجرا بازبینی کنید.'})}markDirty();renderTasks();toast(`${missing.length} وظیفه پیشنهادی ایجاد شد؛ قبل از خروجی بازبینی کن.`)}
-function renderReview(){if(!active)return;$('stat-req').textContent=active.requirements.length;$('stat-ref').textContent=active.references.length;$('stat-missing').textContent=active.requirements.filter(r=>!r.acceptance?.trim()).length}
+function renderReview(){if(!active)return;$('stat-req').textContent=active.requirements.length;$('stat-ref').textContent=active.references.length;$('stat-missing').textContent=active.requirements.filter(r=>!r.acceptance?.trim()).length;if($('portable-settings').dataset.project!==active.id)renderPortableSettings()}
 async function audit(){
   if(!active)return;
   if(dirty&&!(await save()))return;
@@ -187,7 +194,8 @@ async function importJSON(){
       const id=importUpdateId;
       if(active?.id!==id || dirty) throw Error('پیش از به‌روزرسانی، پروژه را باز و تغییرات فعلی را ذخیره کنید.');
       const url=`/api/projects/${id}/import-update`;
-      const preview=await api(url+'/preview',json('POST',{contract:data}));
+      const preview=await api(url+'/preview',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:'{"contract":'+raw+'}'});
       if(preview.errors.length) throw Error([...preview.errors,...(preview.warnings||[])].join('\n'));
       const summary=describeUpdate(preview);
       feedback.textContent=summary;
@@ -199,11 +207,12 @@ async function importJSON(){
       toast(`پیش‌نویس نسخهٔ ${updated.version} ثبت شد. برای انتقال به پوشهٔ قبلی، «نصب در پوشه پروژه» را بزنید.`);
       return;
     }
-    const preview=await api('/api/import/preview',json('POST',data));
+    const preview=await api('/api/import/preview',{method:'POST',headers:{'Content-Type':'application/json'},body:raw});
     if(preview.errors.length) throw Error(preview.errors.join('\n'));
     feedback.textContent=JSON.stringify(preview,null,2);
     if(!confirm('پیش‌نمایش معتبر است. یک پروژهٔ پیش‌نویس جدید ساخته شود؟\n'+JSON.stringify(preview,null,2))) return;
-    const p=await api('/api/import',json('POST',data));
+    const payload=data.schema_version==='1.7'?{contract:data,digest:preview.digest,confirm:true}:data;
+    const p=await api('/api/import',json('POST',payload));
     $('import-dialog').close();
     await openProject(p.id);
     toast('پروژه در حالت پیش‌نویس وارد شد.');
@@ -219,6 +228,65 @@ $('copy-extraction').onclick=async()=>{
     await navigator.clipboard.writeText(kit.instructions);
     toast('پرامپت کپی شد');
   } catch(e) { $('import-feedback').textContent=e.message; }
+};
+$('template-v17').onclick=async()=>{
+  try { downloadBlob(await api('/api/template?schema_version=1.7'),'intent-workbench-template-1.7.json'); }
+  catch(e) { toast(e.message); }
+};
+$('extraction-kit-v17').onclick=async()=>{
+  try { downloadBlob(await api('/api/extraction-kit?schema_version=1.7'),'intent-workbench-extraction-kit-1.7.json'); }
+  catch(e) { toast(e.message); }
+};
+async function downloadVersionedJSON(version){
+  if(!active || (dirty && !await save())) return;
+  const url=projectPath('json',active.id)+'?include_images=1&schema_version='+version;
+  try{
+    let query=url;
+    if(version==='1.6'){
+      const report=await api(url+'&preview=1');
+      if(report.digest){
+        const loss=report.losses.length?report.losses.join('\n'):'—';
+        if(!confirm('خروجی سازگار با 1.6 ساخته شود؟ فیلدهای خارج از این قالب:\n'+loss)) return;
+        query+='&confirm='+encodeURIComponent(report.digest);
+      }
+    }
+    downloadBlob(await api(query),'intent-project-'+version+'.json');
+  }catch(e){toast(e.message);}
+}
+$('json-export-v17').onclick=()=>downloadVersionedJSON('1.7');
+$('json-export-v16').onclick=()=>downloadVersionedJSON('1.6');
+const portableSettings=['review_policy','handoff_preferences','context_policy','engineering_profile',
+  'decisions','questions','capabilities','trace_links','artifacts','extensions'];
+function renderPortableSettings(){
+  if(!active) return;
+  const entries=portableSettings.filter(key=>Object.hasOwn(active,key) &&
+    (key!=='decisions' || active.decisions.every(row=>row.id)));
+  $('portable-settings').dataset.project=active.id;
+  $('portable-settings-json').value=JSON.stringify(Object.fromEntries(entries.map(key=>[key,active[key]])),null,2);
+  $('portable-settings-feedback').textContent='';
+}
+$('portable-settings-save').onclick=async()=>{
+  const id=active?.id, button=$('portable-settings-save'), feedback=$('portable-settings-feedback');
+  if(!id) return;
+  button.disabled=true;
+  try{
+    const data=JSON.parse($('portable-settings-json').value);
+    if(!data || Array.isArray(data) || typeof data!=='object' ||
+      Object.keys(data).some(key=>!portableSettings.includes(key))){
+      throw Error('فقط فیلدهای قابل انتقال را وارد کنید.');
+    }
+    if(dirty && !await save()) return;
+    const url=projectPath('import-update',id);
+    const contract={...data,schema_version:'1.7'};
+    const preview=await api(url+'/preview',json('POST',{contract}));
+    if(preview.errors.length) throw Error(preview.errors.join('\n'));
+    if(active?.id!==id || !confirm('تنظیمات به‌عنوان پیش‌نویس ثبت شوند؟\n'+describeUpdate(preview))) return;
+    await api(url,json('POST',{contract,digest:preview.digest,confirm:true}));
+    await openProject(id);
+    switchTab('review');
+    feedback.textContent='تنظیمات ثبت شد.';
+  }catch(e){feedback.textContent=e.message;}
+  finally{button.disabled=false;}
 };
 function bind(){ $('new').onclick=$('empty-new').onclick=create;$('import-launch').onclick=$('empty-import').onclick=$('open-json').onclick=importDialog;$('template').onclick=$('template-modal').onclick=template;$('extraction-kit').onclick=async()=>{try{const kit=await api('/api/extraction-kit');const blob=new Blob([JSON.stringify(kit,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Intent_Workbench_AI_Extraction_Kit_v0.9.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('بسته مدل شامل قالب و بانک مهارت و نقش دانلود شد')}catch(e){toast(e.message)}};$('save').onclick=save;$('export').onclick=$('export-bottom').onclick=downloadContract;$('json-export').onclick=downloadJSON;$('add-req').onclick=addReq;$('add-screen').onclick=addScreen;$('add-journey').onclick=addJourney;$('add-task').onclick=addTask;$('auto-tasks').onclick=generateTasks;$('import-task-board').onclick=()=>$('task-board-file').click();$('task-board-file').onchange=async e=>{await importTaskBoard(e.target.files[0]);e.target.value=''};$('task-search').oninput=()=>{gather();renderTasks()};$('task-filter').onchange=()=>{gather();renderTasks()};$('add-ref').onclick=addRef;$('audit').onclick=audit;$('audit-ai').onclick=aiAudit;$('approved').onchange=markDirty;$('do-import').onclick=importJSON;$('import-file-tab').onclick=()=>{$('import-text').hidden=true;$('import-file').hidden=false};$('import-text-tab').onclick=()=>{$('import-file').hidden=true;$('import-text').hidden=false};for(const t of document.querySelectorAll('.tab'))t.onclick=()=>{gather();switchTab(t.dataset.tab)};for(const x of document.querySelectorAll('[data-field]'))x.addEventListener('input',markDirty);$('req-search').oninput=()=>{gather();renderReqs()};$('category-filter').onchange=$('policy-filter').onchange=()=>{gather();renderReqs()};$('file').onchange=e=>upload(e.target.files);$('drop').onclick=()=>$('file').click();$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag')};$('drop').ondragleave=()=>$('drop').classList.remove('drag');$('drop').ondrop=e=>{e.preventDefault();e.stopPropagation();$('drop').classList.remove('drag');void upload(e.dataTransfer.files)};window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})}
 (function(){for(const [k,v] of Object.entries(categories))$('category-filter').insertAdjacentHTML('beforeend',`<option value="${k}">${v}</option>`);bind();loadProjects().catch(e=>toast(e.message))})();

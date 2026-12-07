@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.7",
+  "project": {
+    "title": "New project",
+    "summary": "",
+    "audience": "",
+    "technical": "",
+    "goals": [],
+    "non_goals": [],
+    "constraints": []
+  },
+  "requirements": [],
+  "references": [],
+  "screens": [],
+  "journeys": [],
+  "tasks": [],
+  "decisions": [],
+  "capabilities": [],
+  "questions": [],
+  "trace_links": [],
+  "artifacts": [],
+  "bank": {
+    "skills": [],
+    "roles": [],
+    "documents": {}
+  },
+  "design_system": "",
+  "architecture": "",
+  "workflow": "",
+  "conflicts": "",
+  "notes": "",
+  "review_policy": {},
+  "handoff_preferences": {},
+  "context_policy": {},
+  "engineering_profile": {},
+  "extensions": {}
+}

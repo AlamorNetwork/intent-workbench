@@ -1,8 +1,10 @@
 """HTTP endpoints for workspace."""
 
 import json
+from urllib.parse import parse_qs, urlparse
 
 from ..bank import DEFAULT_SKILLS, role_items
+from ..portable_schema import VERSION, specification
 from ..settings import ROOT, STATIC, STATIC_FILES
 
 def get_bank_catalog(request, _match):
@@ -15,17 +17,31 @@ def get_bank_playbook(request, _match):
 
 
 def get_template(request, _match):
-    return request.send(200,json.loads((ROOT/'template_v0.9.json').read_text('utf-8')))
+    version=parse_qs(urlparse(request.path).query).get('schema_version',['1.6'])[0]
+    return request.send(200,_template(version))
+
+
+def _template(version):
+    paths={'1.6':'template_v0.9.json',VERSION:'template_v1.7.json'}
+    if version not in paths:
+        raise ValueError('Choose Schema 1.6 or 1.7')
+    return json.loads((ROOT/paths[version]).read_text('utf-8'))
 
 
 def get_extraction_kit(request, _match):
-    template=json.loads((ROOT/'template_v0.9.json').read_text('utf-8'))
-    prompt=(ROOT/'AI_EXTRACTION_PROMPT.md').read_text('utf-8')
-    return request.send(200,{'schema_version':'1.6','template':template,
+    version=parse_qs(urlparse(request.path).query).get('schema_version',['1.6'])[0]
+    template=_template(version)
+    name='AI_EXTRACTION_PROMPT_1.7.md' if version==VERSION else 'AI_EXTRACTION_PROMPT.md'
+    prompt=(ROOT/name).read_text('utf-8')
+    return request.send(200,{'schema_version':version,'template':template,
         'available_skills':[{k:v for k,v in x.items() if k in ('id','name','category','description','content')} for x in DEFAULT_SKILLS],
         'available_roles':role_items(),
         'instructions':prompt,
         'important':'Only select relevant entries, do not invent identifiers or treat recommendations as user approvals. Complete screens and journeys where evidence supports them.'})
+
+
+def get_portable_schema(request, _match):
+    return request.send(200,specification())
 
 
 def serve_static(request, path):
@@ -42,6 +58,7 @@ GET = (
     ('/api/bank/playbook', get_bank_playbook),
     ('/api/template', get_template),
     ('/api/extraction-kit', get_extraction_kit),
+    ('/api/schema/1[.]7', get_portable_schema),
 )
 
 POST = (

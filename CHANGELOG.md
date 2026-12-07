@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — Portable Schema 1.7
+
+- Add a strict 1.7 schema, a versioned extraction kit, typed authored settings
+  and confirmed compatibility export to 1.6.
+- Verify explicitly supplied sidecars by checksum and keep their contents
+  separate from portable project JSON.
+
 ## Unreleased — Atlas Offline Knowledge Extension
 
 - Provide all 15 project destinations in the project tab bar.

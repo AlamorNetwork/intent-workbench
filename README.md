@@ -143,6 +143,14 @@ Exact filenames and contents depend on the exported project and selected resourc
 
 ## Generate your Project JSON with any AI model
 
+**Schema 1.7** is available from the import dialog. Use the
+[current template](template_v1.7.json) and
+[1.7 extraction prompt](AI_EXTRACTION_PROMPT_1.7.md) for portable settings,
+proposed decisions and typed references to local evidence and reports.
+[Schema guide and examples](docs/PORTABLE_CONTRACT.md#schema-17)
+
+### Schema 1.6 compatibility
+
 1. Run `python server.py`, open the local address it prints, and use **Import JSON → Download AI Extraction Kit**. You can also retrieve `/api/extraction-kit` from the running app.
 2. Give the kit and the prompt below to your chosen AI model with the conversation, files, and images you intend it to use.
 3. Save the response as UTF-8 JSON or paste it into **Import JSON**. Review the import as a draft, run Preflight, and approve only after a human review.

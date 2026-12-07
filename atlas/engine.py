@@ -17,8 +17,8 @@ DEFAULT_WEIGHTS = {'quality':1,'security':1,'simplicity':2,'cost':1,'maintenance
 
 
 def contract_requirements(intent):
-    require(isinstance(intent,dict) and intent.get('schema_version') in tuple(f'1.{i}' for i in range(7)),
-            'Unsupported Workbench schema; use Schema 1.0 through 1.6')
+    require(isinstance(intent,dict) and intent.get('schema_version') in tuple(f'1.{i}' for i in range(8)),
+            'Unsupported Workbench schema; use Schema 1.0 through 1.7')
     project=intent.get('project')
     require(isinstance(project,dict) and isinstance(project.get('title'),str) and project['title'].strip(),
             'Expected a project title')

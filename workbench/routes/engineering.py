@@ -15,6 +15,7 @@ from atlas.vault_search import attach_evidence, search_passages
 
 from ..atlas_adapter import atlas_current, store_atlas_contract
 from ..contracts import portable_contract
+from ..portable_schema import atlas_profile
 from ..storage import (
     MUTATIONS,
     read_project,
@@ -49,9 +50,17 @@ def update_sidecar(request, engineering):
         folder=stored_project_folder(pid)
         project=read_stored_project(folder)
         if operation in ('preview','save'):
-            report=build_engineering_contract(portable_contract(project),data.get('profile'))
+            authored=project.get('engineering_profile',{})
+            selected=data.get('profile')
+            report=build_engineering_contract(portable_contract(project),
+                                              atlas_profile(authored) if selected is None else selected)
+            vault_path=os.environ.get('IW_ATLAS_VAULT')
+            if authored.get('knowledge_packs'):
+                available={pack['pack']:pack['version'] for pack in (Vault(vault_path).packs() if vault_path else [])}
+                report['knowledge']['requested_packs']=[
+                    {**pack,'status':'available' if available.get(pack['id'])==pack['version'] else 'missing'}
+                    for pack in authored['knowledge_packs']]
             if 'offline_query' in data:
-                vault_path=os.environ.get('IW_ATLAS_VAULT')
                 if not vault_path:
                     raise ValueError('Configure IW_ATLAS_VAULT to use offline evidence')
                 retrieval=search_passages(Vault(vault_path),data['offline_query'],
