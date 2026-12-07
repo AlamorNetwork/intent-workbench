@@ -75,6 +75,8 @@ class Schema17Tests(HTTPTestCase):
             ('/extensions/example.notes',lambda doc: doc['extensions']['example.notes'].update(required=True)),
             ('/extensions/example.notes/data/api_key',lambda doc: doc['extensions']['example.notes']['data'].update(api_key='secret-marker')),
             ('/extensions/example.notes/data',lambda doc: doc['extensions']['example.notes'].update(data={'note':'C:/Users/private/file'})),
+            ('/extensions/example.notes/data',lambda doc: doc['extensions']['example.notes'].update(
+                data={'note':'Example text with Bearer '+('x'*24)})),
         ]
         for path,modify in cases:
             with self.subTest(path=path):

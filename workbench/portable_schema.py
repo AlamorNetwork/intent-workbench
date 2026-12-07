@@ -19,7 +19,8 @@ FIELDS=('decisions','review_policy','handoff_preferences','context_policy','engi
 LIST_FIELDS=('goals','non_goals','constraints')
 EXTENSION_REGISTRY={'workbench.annotations':('1',)}
 PRIVATE_KEY=re.compile(r'^(?:apikey|apitoken|accesstoken|refreshtoken|authtoken|bearertoken|token|password|credential|secret|privatekey|providerconfig|authorization|baseurl|localpath|absolutepath)$')
-PRIVATE_VALUE=re.compile(r'(?:^\s*(?:[A-Za-z]:[\\/]|\\\\|/(?:Users|home|tmp|etc)/)|-----BEGIN [A-Z ]*PRIVATE KEY-----|\bBearer\s+[A-Za-z0-9._~-]{12,}|\bsk-[A-Za-z0-9_-]{20,})')
+LOCAL_PATH=re.compile(r'(?:[A-Za-z]:[\\/]|\\\\|/(?:Users|home|tmp|etc)/)')
+PRIVATE_VALUE=re.compile(r'(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|\bBearer\s+[A-Za-z0-9._~-]{12,}|\bsk-[A-Za-z0-9_-]{20,})')
 
 
 @lru_cache(maxsize=1)
@@ -112,7 +113,8 @@ def _privacy(value, path, issues, depth=0):
             _privacy(child,_pointer(path,index),issues,depth+1)
             if len(issues)>=80:
                 break
-    elif isinstance(value,str) and not path.endswith('/image_data') and PRIVATE_VALUE.search(value):
+    elif (isinstance(value,str) and not path.endswith('/image_data') and
+          (LOCAL_PATH.match(value.lstrip()) or PRIVATE_VALUE.search(value))):
         issues.append(f'{path}: private value or machine-local path')
     elif type(value) is float and not math.isfinite(value):
         issues.append(f'{path}: expected a finite number')
