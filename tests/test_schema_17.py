@@ -36,6 +36,28 @@ class Schema17Tests(HTTPTestCase):
         digest=self.request('/api/import/preview',payload)['digest']
         return self.request('/api/import',{'contract':payload,'digest':digest,'confirm':True})
 
+    def test_extraction_kit_catalog_is_current_and_legacy_shape_is_preserved(self):
+        legacy=self.request('/api/extraction-kit')
+        kit=self.request('/api/extraction-kit?schema_version=1.7')
+        self.assertEqual({'schema_version','template','available_skills','available_roles',
+                          'instructions','important'},set(legacy))
+        self.assertEqual('1.6',legacy['schema_version'])
+        self.assertEqual(self.request(kit['schema_endpoint']),kit['schema'])
+        self.assertEqual(self.request('/api/template?schema_version=1.7'),kit['template'])
+        new_skills={'context-integrity-review','offline-source-review'}
+        self.assertTrue(new_skills.isdisjoint(skill['id'] for skill in legacy['available_skills']))
+        self.assertEqual(self.request('/api/bank/catalog')['skills'],kit['available_skills'])
+        features={row['id']:row for row in kit['available_capabilities']}
+        self.assertIn('Real-model',features['CAP-079']['description'])
+        self.assertIn('lexical',features['CAP-090']['description'])
+        self.assertIn('cursor',kit['handoff_profiles'])
+        self.assertEqual({'claude','codex','generic'},set(kit['authored_handoff_preferences']))
+        for target in kit['handoff_profiles'].values():
+            self.assertEqual({'unknown'},set(target['capabilities'].values()))
+        contract={**kit['template'],'capabilities':kit['available_capabilities'],
+                  'bank':{**kit['template']['bank'],'skills':kit['available_skills']}}
+        self.assertEqual([],self.request('/api/import/preview',contract)['errors'])
+
     def test_blank_template_and_real_http_round_trip(self):
         blank=self.request('/api/template?schema_version=1.7')
         self.assertEqual('1.7',blank['schema_version'])

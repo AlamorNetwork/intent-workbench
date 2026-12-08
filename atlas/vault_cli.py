@@ -2,7 +2,10 @@
 
 import base64
 from datetime import date
+from io import BytesIO
 import os
+from pathlib import PurePosixPath
+from zipfile import BadZipFile, ZipFile
 
 from .catalog import canonical, load_json, require, workspace_file
 from .vault import MAX_DOCUMENT, MAX_PACK, Vault, fingerprint, source_manifest
@@ -12,6 +15,7 @@ from .vault_bundle import export_bundle, import_bundle
 from .vault_docset import read_docset
 from .vault_documents import normalize
 from .vault_model import LocalModel
+from .vault_review import coverage, evaluate_retrieval
 from .vault_search import resolve_citation, search_passages
 
 
@@ -19,10 +23,16 @@ def register(commands):
     parser = commands.add_parser('vault', help='Manage and query pinned documentation')
     parser.add_argument('--db', default='data/atlas-vault.sqlite3')
     actions = parser.add_subparsers(dest='vault_action', required=True)
-    for action in ('packs', 'stats', 'inventory', 'clear-embeddings'):
+    for action in ('packs', 'stats', 'inventory', 'clear-embeddings', 'coverage'):
         actions.add_parser(action)
+    evaluation = actions.add_parser('evaluate', help='Evaluate retrieval against pinned passage labels')
+    evaluation.add_argument('dataset')
+    evaluation.add_argument('--limit', type=int, default=5)
+    register_model(evaluation)
     starters=actions.add_parser('starters',help='List pinned starter packs and download sizes')
     starters.add_argument('--language')
+    preview=actions.add_parser('preview-starter',help='Inspect requirements and source pins without acquiring them')
+    preview.add_argument('pack')
     starter=actions.add_parser('install-starter',help='Install one selected starter pack')
     starter.add_argument('pack')
     source=starter.add_mutually_exclusive_group()
@@ -78,7 +88,10 @@ def _install(vault, path, online):
 
 def _originals(vault,parent,entry,online):
     manifest=source_manifest(entry['manifest'])
-    if 'path' in entry:
+    if 'archive' in entry:
+        require('path' not in entry and 'sha256' in manifest, 'An archive member needs its own pinned checksum')
+        original = _zip_source(parent, entry['archive'])
+    elif 'path' in entry:
         source=workspace_file(entry['path'],workspace=parent)
         if source.is_dir() and manifest['format']=='docset':
             require('sha256' not in manifest,'Pin native DocSet pages individually to verify their checksums')
@@ -90,6 +103,32 @@ def _originals(vault,parent,entry,online):
     else:
         original=acquire(manifest,vault.path.parent/'atlas-cache',online=online)
     yield manifest,original
+
+
+def _zip_source(parent, descriptor):
+    require(isinstance(descriptor, dict) and set(descriptor) == {'path', 'member', 'sha256'}
+            and all(isinstance(value, str) for value in descriptor.values()), 'Invalid archive descriptor')
+    member = descriptor['member']
+    parts = PurePosixPath(member).parts
+    require(member and not member.startswith('/') and not any(part in ('..', '.') for part in parts)
+            and '\\' not in member and ':' not in member,
+            'Invalid archive member path')
+    with workspace_file(descriptor['path'], workspace=parent).open('rb') as stream:
+        payload = stream.read(MAX_PACK + 1)
+    require(len(payload) <= MAX_PACK and fingerprint(payload) == descriptor['sha256'], 'Archive size or checksum mismatch')
+    try:
+        with ZipFile(BytesIO(payload)) as archive:
+            matches = [item for item in archive.infolist() if item.filename == member]
+            require(len(matches) == 1, 'Archive member must exist exactly once')
+            item = matches[0]
+            require(not item.is_dir() and not item.flag_bits & 1 and (item.external_attr >> 28) != 0xA
+                    and item.file_size <= MAX_DOCUMENT, 'Unsafe archive member')
+            with archive.open(item) as source:
+                result = source.read(MAX_DOCUMENT + 1)
+            require(len(result) <= MAX_DOCUMENT, 'Archive member is too large')
+            return result
+    except (BadZipFile, NotImplementedError):
+        raise ValueError('Invalid or unsupported ZIP archive') from None
 
 
 def _install_spec(vault, spec, parent, online):
@@ -131,7 +170,7 @@ def execute(options):
     action = options.vault_action
     if action == 'install':
         return _install(vault, options.manifest, options.online)
-    if action in ('starters','install-starter'):
+    if action in ('starters','preview-starter','install-starter'):
         catalog=load_json('starter_packs.json',workspace=os.path.dirname(__file__))
         if action=='starters':
             return [{
@@ -142,6 +181,13 @@ def execute(options):
             } for spec in catalog if not options.language or options.language in spec['languages']]
         selected=next((spec for spec in catalog if spec['pack']==options.pack),None)
         require(selected is not None,'Unknown starter pack; run atlas vault starters')
+        if action=='preview-starter':
+            installed={pin['pack']:pin for pin in vault.packs()}
+            current=installed.get(selected['pack'])
+            return {**selected, 'active_snapshot': current['id'] if current else None,
+                    'dependencies_ready': all(installed.get(pack,{}).get('version')==version
+                                              for pack,version in selected['dependencies'].items()),
+                    'online_available': online_allowed()}
         if options.media:
             media=workspace_file(options.media)
             require(media.is_dir(),'Starter media directory is missing')
@@ -157,6 +203,10 @@ def execute(options):
         return {'removed_embeddings':vault.clear_embeddings()}
     if action == 'inventory':
         return load_json('reference_sources.json', workspace=os.path.dirname(__file__))
+    if action == 'coverage':
+        return coverage(vault)
+    if action == 'evaluate':
+        return evaluate_retrieval(vault, load_json(options.dataset), limit=options.limit, model=local_model(options))
     if action == 'search':
         return search_passages(vault, options.query, pack=options.pack, snapshot=options.snapshot,
                                language=options.language, version=options.version, domain=options.domain,

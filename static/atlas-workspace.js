@@ -4,6 +4,27 @@
   const previewButton=$('atlas-preview'), saveButton=$('atlas-save'), download=$('atlas-download');
   const initialProfile={classes:[],facts:{}};
   let visibleReport=null, pending=null, generation=0;
+  const coveragePanel=$('atlas-coverage'), coverageFilter=$('atlas-coverage-filter'), coverageResult=$('atlas-coverage-result');
+  let coverageRows=[];
+  function drawCoverage(){
+    const filter=coverageFilter.value.trim().toLowerCase();
+    const list=document.createElement('ul');
+    for(const row of coverageRows.filter(row=>`${row.id} ${row.name}`.toLowerCase().includes(filter))){
+      const item=document.createElement('li');
+      const local=row.local_sources.map(source=>`${source.id} · ${source.license} · ${source.sections} بخش · ${source.bytes} B · ${source.snapshot.slice(0,12)}`);
+      item.dir='auto';
+      item.textContent=`${row.name} · ${local.join(' / ') || 'مستند محلی در دسترس نیست'}`;
+      list.append(item);
+    }
+    coverageResult.replaceChildren(list);
+  }
+  coverageFilter.oninput=drawCoverage;
+  coveragePanel.ontoggle=async()=>{
+    if(!coveragePanel.open) return;
+    coverageResult.textContent='در حال بررسی منابع محلی…';
+    try { coverageRows=(await api('/api/atlas/v1/coverage')).rows; drawCoverage(); }
+    catch(error) { coverageResult.textContent=error.message; }
+  };
 
   function draw(report, label){
     visibleReport=report;

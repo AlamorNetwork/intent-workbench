@@ -82,13 +82,15 @@
 <div class="toolbar"><label>جست‌وجو<input id="trace-search" type="search"></label>
 <label>پوشش<select id="trace-group"><option value="">همه</option><option value="complete">کامل</option><option value="partial">ناقص</option><option value="missing">بدون پوشش</option></select></label>
 <label>پیوند یا معیار ناموجود<select id="trace-gap"><option value="">همه</option><option value="screens">صفحه</option><option value="references">مرجع</option><option value="tasks">وظیفه</option><option value="journeys">مسیر تست</option><option value="acceptance">معیار پذیرش</option></select></label></div>
-<label>ترتیب<select id="trace-sort"><option value="id">شناسه</option><option value="title">عنوان</option><option value="gaps">تعداد شکاف‌ها</option></select></label><div id="trace-result"></div><ul id="portable-trace-links" hidden></ul><p role="status" class="hint" data-tool-status></p></section><section class="panel contract-tool" id="history" hidden><div class="section-title"><h2>تاریخچه قرارداد</h2></div>
+<label>ترتیب<select id="trace-sort"><option value="id">شناسه</option><option value="title">عنوان</option><option value="gaps">تعداد شکاف‌ها</option></select></label><div id="trace-result"></div><ul id="portable-trace-links" hidden></ul><details><summary>اثر تغییر یک نیازمندی</summary><div class="toolbar"><label>نیازمندی<select id="trace-impact-requirement"></select></label><button class="button" id="trace-impact-load">نمایش وابستگی‌ها</button></div><div id="trace-impact-result" aria-live="polite"></div></details><p role="status" class="hint" data-tool-status></p></section><section class="panel contract-tool" id="history" hidden><div class="section-title"><h2>تاریخچه قرارداد</h2></div>
 <div class="toolbar"><label>نام نسخه<input id="history-label" maxlength="150"></label><label>یادداشت تغییر<input id="history-notes" maxlength="4000"></label><button class="button primary" id="history-create">ثبت نسخه</button><button class="button secondary" id="history-backup">پشتیبان کامل</button></div>
 <div id="history-list"></div>
 <div class="toolbar"><label>نسخهٔ مبنا<select id="history-from"></select></label><label>مقایسه با<select id="history-to"></select></label><button class="button secondary" id="history-compare">مقایسه</button><button class="button secondary" id="history-restore">پیش‌نمایش بازیابی نسخه</button></div>
 <div id="history-diff"></div><p role="status" class="hint" data-tool-status></p></section><section class="panel contract-tool" id="handoff" hidden><div class="section-title"><h2>پروفایل‌های تحویل</h2></div>
-<div class="toolbar"><label>محیط تحویل<select id="handoff-profile"><option value="codex">Codex</option><option value="claude">Claude Code</option><option value="generic">Generic Coding Agent</option></select></label>
+<div class="toolbar"><label>محیط تحویل<select id="handoff-profile"><option value="codex">Codex</option><option value="claude">Claude Code</option><option value="generic">Generic Coding Agent</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option><option value="copilot">GitHub Copilot CLI</option><option value="local">Local</option></select></label>
 <button class="button primary" id="handoff-export" disabled>دریافت ZIP</button></div>
+<div class="toolbar"><label>تسک<select id="context-task"></select></label><label>بودجهٔ توکن (اختیاری)<input id="context-limit" type="number" min="1" step="1" dir="ltr"></label><button class="button" id="context-preview">پیش‌نمایش تسک</button><button class="button" id="context-export" disabled>دریافت JSON تسک</button></div>
+<div id="context-packet" aria-live="polite"></div>
 <div id="handoff-manifest"></div><p role="status" class="hint" data-tool-status></p></section><section class="panel contract-tool" id="ai-review" hidden><div class="section-title"><h2>ارزیابی اختیاری AI</h2></div>
 <p class="hint">نتیجهٔ مدل مشورتی است. ارائه‌دهنده در تنظیمات فضای کاری انتخاب می‌شود.</p>
 <p id="ai-provider" dir="auto"></p><button class="button secondary" type="button" data-ai-settings>تنظیمات اتصال AI</button>
@@ -122,6 +124,7 @@
     <button class="button secondary" type="submit">جست‌وجوی کاتالوگ</button>
   </form>
   <div id="atlas-catalog-result" aria-live="polite"></div>
+  <details id="atlas-coverage"><summary>پوشش مستندات آفلاین</summary><label>فیلتر زبان<input type="search" id="atlas-coverage-filter"></label><div id="atlas-coverage-result" aria-live="polite"></div></details>
   <label for="atlas-profile">پروفایل مهندسی JSON</label>
   <textarea id="atlas-profile" rows="7" dir="ltr" spellcheck="false"></textarea>
   <div class="toolbar">

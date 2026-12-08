@@ -1,7 +1,9 @@
 """Portable Markdown and ZIP handoff generation."""
 
 import io
+import hashlib
 import json
+import re
 import zipfile
 
 from atlas.engine import handoff as atlas_handoff
@@ -11,6 +13,8 @@ from .audit import contract_audit, reference_mode
 from .bank import norm_bank
 from .common import escape_md, utc
 from .contracts import portable_contract
+from .handoff_profiles import TARGETS, profile as target_profile
+from .portable_schema import fingerprint
 from .storage import existing_upload
 
 def lines(text): return [x.strip() for x in str(text or '').splitlines() if x.strip()]
@@ -35,9 +39,11 @@ HANDOFF_PROFILES = {
     'generic': ('adapters/HANDOFF.md', 'Start with adapters/GENERIC_AGENT.md and the approved contract. Consult the skill and role registries for relevant guidance.'),
 }
 
-def generate_package(p, profile=None, *, include_engineering=False):
-    if profile is not None and profile not in HANDOFF_PROFILES:
-        raise ValueError('Unknown handoff profile')
+def generate_package(p, profile=None, *, include_engineering=False, allow_fallback=False):
+    requested = profile
+    if allow_fallback and profile is not None and profile not in TARGETS:
+        profile = 'generic'
+    target = target_profile(profile) if profile is not None else None
     portable=portable_contract(p)
     title=p['title']; reqs=p.get('requirements',[]); refs=p.get('references',[])
     audit=contract_audit(p)
@@ -215,28 +221,61 @@ Provide `PROJECT_INTENT.md`, `REQUIREMENTS.md`, `ACCEPTANCE_TESTS.md`, and the r
     result['SKILL_REGISTRY.md']='\n'.join(skill_registry)
     result['AGENTS.md'] += '\n\n## Optional specialist resources\nConsult `AGENT_ROLE_REGISTRY.md` and `SKILL_REGISTRY.md` when relevant. These roles and skills are advisory; agent execution depends on the host.\n'
     b=io.BytesIO()
-    engineering=atlas_current(p) if include_engineering or portable['schema_version']=='1.6' else None
+    engineering=atlas_current(p) if include_engineering or target or portable['schema_version']=='1.6' else None
     if engineering:
         if engineering['stale']:
             result['README.md'] += '\n\nThe Atlas sidecar needs review because the Workbench intent changed.'
         else:
             report=engineering['contract']
-            result['engineering/CONTRACT.json']=json.dumps(report,ensure_ascii=False,indent=2)
+            if not target:
+                result['engineering/CONTRACT.json']=json.dumps(report,ensure_ascii=False,indent=2)
             result['engineering/HANDOFF.json']=json.dumps(atlas_handoff(report),ensure_ascii=False,indent=2)
-    if profile is not None:
-        entry, instructions = HANDOFF_PROFILES[profile]
+    if target:
+        entry = target['archive_entry']
+        instructions = HANDOFF_PROFILES.get(profile, HANDOFF_PROFILES['generic'])[1]
         result[entry] = '# '+profile+' handoff\n\n'+instructions
         references = portable_contract(p)['references']
         images = [{'id':ref['id'],'status':ref['image_status']} for ref in references]
         warnings = [f"{ref['id']}: {ref['status']}" for ref in images if ref['status'] != 'attached']
+        if requested != profile:
+            warnings.insert(0, 'Unknown requested target. Generic handoff was selected explicitly.')
         if p['status'] != 'approved':
             warnings.insert(0,'Draft contract: human approval is pending.')
+        if 'engineering/HANDOFF.json' not in result:
+            warnings.append('No current accepted engineering sidecar included.')
+        uncovered = [row['id'] for row in portable['requirements'] if not row.get('acceptance')]
+        if uncovered:
+            warnings.append('Missing acceptance criteria: ' + ', '.join(uncovered))
+        files = archive_files(result, image_bytes)
         manifest = {'profile':profile,'schema_version':portable['schema_version'],'version':p['version'],'status':p['status'],
                     'entrypoint':entry,'images':images,'warnings':warnings,
+                    'target':target,'requested_profile':requested,'compiler_version':1,'contract_hash':fingerprint(portable),
+                    'requirement_ids':sorted(row['id'] for row in portable['requirements']),
+                    'file_hashes':{path:hashlib.sha256(body).hexdigest() for path,body in files.items()},
                     'scope':'Portable instructions and files. External tools are operated by the recipient.',
                     'files':sorted([*result,*image_bytes,'HANDOFF_MANIFEST.json'])}
         result['HANDOFF_MANIFEST.json'] = json.dumps(manifest,ensure_ascii=False,indent=2)
     with zipfile.ZipFile(b,'w',zipfile.ZIP_DEFLATED) as z:
-        for path,content in result.items():z.writestr(path,filetext(content))
-        for path,content in image_bytes.items():z.writestr(path,content)
+        for path,content in sorted(archive_files(result, image_bytes).items()):
+            info = zipfile.ZipInfo(path)
+            z.writestr(info, content, compress_type=zipfile.ZIP_DEFLATED)
     return b.getvalue()
+
+
+def archive_files(documents, images):
+    files = {}
+    seen = set()
+    text_files = ((path, filetext(body).encode('utf-8')) for path, body in documents.items())
+    for entries in (text_files, images.items()):
+        for path, body in entries:
+            parts = path.split('/')
+            key = path.casefold()
+            if (not all(part and part not in {'.', '..'} and part == part.rstrip(' .') for part in parts)
+                    or re.search(r'[\\:*?"<>|\x00-\x1f]', path) or key in seen
+                    or any(re.fullmatch(r'(?i)CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9]', part.split('.')[0]) for part in parts)
+                    or any('/'.join(key.split('/')[:index]) in seen for index in range(1, len(parts)))
+                    or any(name.startswith(key + '/') for name in seen)):
+                raise ValueError(f'Unsafe or conflicting export path: {path}')
+            seen.add(key)
+            files[path] = body
+    return files

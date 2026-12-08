@@ -120,10 +120,11 @@ def _hybrid(vault, model, query, passages, lexical, limit):
 
 
 def search_passages(vault, query, *, pack='core', snapshot=None, language=None, version=None,
-                    domain=None, limit=8, budget=8000, public_only=False, model=None):
+                    domain=None, limit=8, budget=8000, public_only=False, model=None, ranking='hybrid'):
     require(isinstance(query,str) and 0<len(query)<=500,'Search requires a bounded query')
     require(type(limit) is int and 1<=limit<=30 and type(budget) is int and 100<=budget<=30000,
             'Invalid search limit or context budget')
+    require(ranking in ('lexical','semantic','hybrid'),'Unknown ranking method')
     terms=_terms(query)
     require(0<len(terms)<=30,'Query must contain 1 to 30 words')
     pin=vault.snapshot(snapshot,pack=pack)
@@ -132,10 +133,10 @@ def search_passages(vault, query, *, pack='core', snapshot=None, language=None, 
     passages=list(_eligible(vault,pin,filters))
     indices,engine=_rank_vault(vault,passages,terms,limit)
     state={'mode':'lexical','semantic_status':'unavailable'}
-    if model is not None and passages:
+    if model is not None and passages and ranking != 'lexical':
         try:
-            indices=_hybrid(vault,model,query,passages,indices,limit)
-            state={'mode':'hybrid','semantic_status':'available','embedding_model':model.metadata}
+            indices=_hybrid(vault,model,query,passages,indices if ranking=='hybrid' else [],limit)
+            state={'mode':ranking,'semantic_status':'available','embedding_model':model.metadata}
         except (ModelUnavailable,ValueError) as error:
             state['semantic_reason']=str(error)
     matches=[]

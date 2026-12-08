@@ -43,6 +43,18 @@ explicitly with the `decide` command and a reason.
 
 ## Offline knowledge vault
 
+Use `vault coverage` to distinguish language profiles, source metadata and installed searchable sections. The selectable Go, Rust and TypeScript starters cover the pinned Go specification, a Rust ownership chapter and a TypeScript narrowing chapter. Their originals stay in the local vault under the acquisition and indexing policy for each source.
+
+For a reproducible lexical evaluation, install `core`, `security`, `standards-openapi`, `language-python`, `language-go`, `language-rust` and `language-typescript`, then use the pinned dataset with the vault offline.
+
+```bash
+python -m atlas vault --db data/atlas-vault.sqlite3 evaluate docs/atlas/retrieval-evaluation.json
+```
+
+The report includes resolved citations, recall and precision at the selected search limit, reciprocal rank, context sizes, latency and measured Python memory. A case without applicable material reports missing coverage. Hybrid evaluation is available with explicit local-model arguments.
+
+For local ZIP media, a vault install entry can provide `archive` with `path`, `member` and the archive `sha256` in addition to the member's own pinned `manifest.sha256`. Atlas reads the named member directly and validates both checksums before activation.
+
 The vault is a separate SQLite file. The repository includes a synthetic guide
 for trying the workflow without fetching any external content.
 

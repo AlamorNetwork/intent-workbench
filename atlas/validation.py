@@ -1,11 +1,52 @@
 """Artifact and policy checks that never execute imported code."""
 import ast
+import hashlib
 from configparser import ConfigParser, Error as ConfigError
 import csv
 import io
 
 from .catalog import require, strict_json, strings
 from .engine import evaluate_evidence, validate_engineering_contract
+
+REPORT_TOOLS = {'ruff-json': 'Ruff', 'eslint-json': 'ESLint', 'clippy-cargo-json': 'Clippy'}
+
+
+def imported_tool_report(row):
+    kind, text = row['kind'], row['text']
+    result = {'check': 'reported-diagnostics', 'tool': REPORT_TOOLS[kind], 'status': 'unknown',
+              'provenance': 'imported', 'report_sha256': hashlib.sha256(text.encode()).hexdigest()}
+    version = row.get('tool_version')
+    if not isinstance(version, str) or not version.strip() or len(version) > 80:
+        return {**result, 'detail': 'Declare the tool version to interpret this report'}
+    result['tool_version'] = version
+    try:
+        document = [strict_json(line) for line in text.splitlines() if line.strip()] if kind == 'clippy-cargo-json' else strict_json(text)
+        require(isinstance(document, list) and all(isinstance(item, dict) for item in document), 'Expected report records')
+        if kind == 'eslint-json':
+            require(all(isinstance(item.get('messages'), list) for item in document), 'Invalid ESLint record')
+            messages = [message for item in document for message in item['messages']]
+            require(all(isinstance(message, dict) and type(message.get('severity')) is int
+                        and message['severity'] in (1, 2) for message in messages), 'Invalid ESLint message')
+            errors = sum(message['severity'] == 2 for message in messages)
+            warnings = len(messages) - errors
+        elif kind == 'ruff-json':
+            require(all(isinstance(item.get('message'), str) and isinstance(item.get('location'), dict)
+                        for item in document), 'Invalid Ruff message')
+            errors, warnings = len(document), 0
+        else:
+            messages = [item.get('message') for item in document if item.get('reason') == 'compiler-message']
+            builds = [item for item in document if item.get('reason') == 'build-finished']
+            require(bool(builds) and type(builds[-1].get('success')) is bool
+                    and all(isinstance(message, dict) and isinstance(message.get('level'), str) for message in messages),
+                    'Clippy report requires a complete build result')
+            errors = sum(message['level'] == 'error' for message in messages)
+            warnings = sum(message['level'] == 'warning' for message in messages)
+            if not builds[-1]['success'] and not errors:
+                return {**result, 'detail': 'Build failed without an error diagnostic'}
+        return {**result, 'status': 'fail' if errors else 'warning' if warnings else 'pass',
+                'errors': errors, 'warnings': warnings}
+    except (ValueError, RecursionError):
+        return {**result, 'detail': 'Malformed or incomplete tool report'}
 
 
 def validate_artifacts(contract,artifacts):
@@ -23,7 +64,9 @@ def validate_artifacts(contract,artifacts):
                 'Required keys are supported only for JSON')
         result={'name':row['name'],'requirement_ids':linked,'check':'syntax','status':'unknown'}
         try:
-            if row['kind']=='python':
+            if row['kind'] in REPORT_TOOLS:
+                result.update(imported_tool_report(row))
+            elif row['kind']=='python':
                 ast.parse(row['text'],feature_version=(3,10))
                 result['status']='pass'
             elif row['kind']=='json':
@@ -50,6 +93,8 @@ def validate_artifacts(contract,artifacts):
                 result['detail']='Unsupported artifact type'
         except (SyntaxError,ValueError,RecursionError,ConfigError,csv.Error):
             result.update(status='fail',detail='Syntax or input structure could not be validated')
+        if row['kind'] in {'python', 'json', 'csv', 'ini'} and result['status'] in {'pass', 'fail'}:
+            result.update(verification_state='observed', artifact_sha256=hashlib.sha256(row['text'].encode()).hexdigest())
         results.append(result)
     return results
 

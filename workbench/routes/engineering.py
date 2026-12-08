@@ -11,9 +11,11 @@ from atlas.engine import decide as atlas_decide
 from atlas.validation import evaluate_policies as atlas_policies
 from atlas.validation import validate_artifacts as atlas_validate_artifacts
 from atlas.vault import Vault
+from atlas.vault_review import coverage
 from atlas.vault_search import attach_evidence, search_passages
 
 from ..atlas_adapter import atlas_current, store_atlas_contract
+from ..change_review import drift_review
 from ..contracts import portable_contract
 from ..portable_schema import atlas_profile
 from ..storage import (
@@ -78,8 +80,10 @@ def update_sidecar(request, engineering):
                 return request.send(409,{'error':'Generate an engineering report for the current contract first'})
             report=current['contract']
             if operation=='validate':
-                return request.send(200,{'artifacts':atlas_validate_artifacts(report,data.get('artifacts',[])),
-                                      'policies':atlas_policies(report,data.get('evidence',[]),data.get('exceptions'))})
+                results=atlas_validate_artifacts(report,data.get('artifacts',[]))
+                return request.send(200,{'artifacts':results,
+                                      'policies':atlas_policies(report,data.get('evidence',[]),data.get('exceptions')),
+                                      'drift':drift_review(project, [], results, baseline=project)})
             if data.get('confirm') is not True or data.get('digest')!=current['digest']:
                 return request.send(409,{'error':'Confirm the current engineering report before reviewing'})
             report=atlas_decide(report,data.get('decision'),data.get('state'),data.get('reason'))
@@ -88,8 +92,14 @@ def update_sidecar(request, engineering):
     return request.send(200,atlas_current(project))
 
 
+def get_coverage(request, _match):
+    path = os.environ.get('IW_ATLAS_VAULT')
+    return request.send(200, coverage(Vault(path) if path else None))
+
+
 GET = (
     ('/api/atlas/v1/catalog', get_catalog),
+    ('/api/atlas/v1/coverage', get_coverage),
     ('/api/projects/([a-f0-9]{32})/engineering', get_sidecar),
 )
 

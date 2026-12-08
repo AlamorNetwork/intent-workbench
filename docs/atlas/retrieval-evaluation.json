@@ -1,0 +1,13 @@
+{
+  "version": "2026-12-07.1",
+  "cases": [
+    {"id":"go-select","query":"select","pack":"language-go","snapshot":"3a07f1c2a44cb67d73fe17978092bc85ca3fc34be8afc7c8aed52c9577215fe1","expected":[{"source_id":"go-reference","locator":"line:9604"}]},
+    {"id":"rust-ownership","query":"ownership stack heap memory","pack":"language-rust","snapshot":"56ea0c808bd5ef21715523693474498c22aaaf1a8e5c75cf5ec6f80de0e1163f","expected":[{"source_id":"rust-reference","locator":"line:1"}]},
+    {"id":"typescript-narrowing","query":"typescript narrowing type guards typeof","pack":"language-typescript","snapshot":"07427895f00689b655a3316521a70d8d5b47407076841297ff9a219ca8758bb8","expected":[{"source_id":"typescript-reference","locator":"line:1"}]},
+    {"id":"python-virtual-environments","query":"venv","pack":"language-python","snapshot":"a4e29d852d0e1c52e210090e04ef70216e6996155e6a7e3a4113f89b6d77f125","expected":[{"source_id":"python-virtual-environments","locator":"line:282"}]},
+    {"id":"sqlite-transaction-mode","query":"sqlite begin deferred immediate exclusive transactions","pack":"core","snapshot":"d92f8fd24a174769a3f46ff21d94cd5d800165be0addc5f99499889941b66a18","expected":[{"source_id":"sqlite-transactions","locator":"line:301"}]},
+    {"id":"sqlite-untrusted-input","query":"untrusted","pack":"security","snapshot":"b09e296af74c800fd025e1f5a6b39cc72db9fafd6c3345847f8190aeb19bf116","expected":[{"source_id":"sqlite-input-hardening","locator":"line:106"}]},
+    {"id":"http-security-scheme","query":"Security Scheme Object","pack":"standards-openapi","snapshot":"79aa7f6b969345c18ec611372aec9810de57a043e2c099f83be75c02814c4a86","expected":[{"source_id":"openapi-spec-311","locator":"line:6524"}]},
+    {"id":"missing-go-in-sqlite-pack","query":"goroutine select statement","pack":"core","snapshot":"d92f8fd24a174769a3f46ff21d94cd5d800165be0addc5f99499889941b66a18","expected":[]}
+  ]
+}

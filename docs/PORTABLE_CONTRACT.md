@@ -70,7 +70,16 @@ URL with an 8 MiB decoded limit per image. Keep an existing URL or ID when
 you lack the original image bytes.
 
 For HTTP integrations, use `GET /api/template?schema_version=1.7` or
-`GET /api/extraction-kit?schema_version=1.7`. Send a new contract to
+`GET /api/extraction-kit?schema_version=1.7`. The latter returns the versioned
+kit with the embedded formal schema, skill and role catalogs, scoped Workbench
+capability declarations, and supported handoff export targets. The
+`authored_handoff_preferences` list gives the values accepted by Schema 1.7.
+Host and model capabilities are recorded as unknown in the profile metadata.
+The optional `workbench.extraction-kit` extension in the [Engineering Atlas
+project JSON](extraction/PROJECT_CONTEXT.json) is an inert locator with catalog IDs. Project skill instructions and
+feature declarations are portable in `bank.skills` and `capabilities`.
+
+Send a new contract to
 `POST /api/import/preview`, then send `contract`, `digest` and
 `confirm: true` to `POST /api/import`. For an existing 1.7 project,
 `GET /api/projects/ID/json?schema_version=1.6&preview=1` returns the

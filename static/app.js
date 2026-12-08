@@ -85,7 +85,9 @@ async function audit(){
   if(!active)return;
   if(dirty&&!(await save()))return;
   try{
-    const report=await api(`/api/projects/${active.id}/audit`);
+    const id=active.id;
+    const [report,completeness]=await Promise.all([api(`/api/projects/${id}/audit`),api(`/api/projects/${id}/completeness`)]);
+    if(active?.id!==id) return;
     const {blocker,warning,info}=report.summary;
     $('audit-summary').textContent=`نتیجه: ${blocker} مانع، ${warning} هشدار، ${info} اطلاعیه`;
     $('audit-results').innerHTML=report.issues.map(issue=>{
@@ -94,7 +96,8 @@ async function audit(){
       ).join('')}</ul>` : `<small><bdi>${esc(issue.location)}</bdi></small>`;
       return `<div class="audit-item ${esc(issue.severity)}"><bdi>${esc(issue.code)}</bdi>
         <p>${esc(issue.message)}</p>${evidence}</div>`;
-    }).join('')+'<p class="hint">بررسی ساختاری و گزاره‌های صریح قرارداد.</p>';
+    }).join('')+`<h3>کامل‌بودن قرارداد</h3><ul>${completeness.criteria.map(row=>
+      `<li dir="auto">${esc(row.question)} <bdi>${esc(row.state)} ${esc((row.evidence_ids || []).join('، '))}</bdi></li>`).join('')}</ul>`;
   }catch(e){toast(e.message)}
 }
 function aiAudit(){if(active) switchTab('ai-review');}

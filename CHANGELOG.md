@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — Handoff, contract review and Atlas coverage
+
+- Refresh the Schema 1.7 extraction kit with the formal schema, current skill
+  and capability catalogs, and handoff targets. Link the kit from the portable
+  project JSON.
+- Add target-specific handoff manifests and reviewable task context downloads with dependency checks, budget estimates and pinned deferred records.
+- Add advisory classifications and impact summaries beside the structural history diff. Check imported evidence artifact digests and surface stale or conflicting results.
+- Add local documentation coverage and pinned Go, Rust and TypeScript starter sources. Evaluate retrieval against resolved citations and import Ruff, ESLint and Clippy reports as data.
+
 ## Unreleased — Portable Schema 1.7
 
 - Add a strict 1.7 schema, a versioned extraction kit, typed authored settings

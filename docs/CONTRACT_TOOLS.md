@@ -2,7 +2,7 @@
 
 ## Import and migration
 
-Import accepts Schema 1.0 through 1.6. Use the extraction kit template for new
+Import accepts Schema 1.0 through 1.7. Use the extraction kit template for new
 files. Open Import JSON to preview field errors, links, and image availability
 before creating a new draft. The project you already have open is separate
 from the imported draft. The [Schema 1.6 template](../template_v0.9.json) uses
@@ -153,3 +153,13 @@ REQ-007,UAT-001,not_run,2026-11-25T12:00:00Z,Example QA plan,browser,Execution p
 Artifact references are inert text. Shared handoff archives, portable schema
 exports and AI requests exclude evidence. Evidence reports are exported
 explicitly from the Evidence page as JSON, CSV, or Markdown.
+
+## Task context and revision review
+
+In Handoff, select a target and a task, then generate a task preview. The preview lists mandatory records with their inclusion reason and deferred IDs that can be retrieved from the same project revision. A stale digest or a budget overflow blocks download. Token counts are UTF-8 byte estimates unless an exact local tokenizer is supplied to the compiler. ZIP downloads carry file hashes and a pinned target profile.
+
+History includes structural changes, advisory classifications, impact links and invariant findings. A classification describes a detected pattern and requires review. Review also shows explicit applicability questions for missing engineering facts.
+
+Evidence JSON may include `artifact_metadata` containing `test_id`, `revision`, `producer`, `scope`, `method`, `sha256` and `content_base64`. The importer checks the content digest and discards the raw bytes after the check. It displays the producer's result as a reported result. A matching digest verifies artifact integrity.
+
+With `method` set to `workbench-result-v1`, the decoded UTF-8 JSON must also match the metadata's test ID, revision, producer and scope and the evidence row's status and sorted requirement IDs. Local Atlas parsers produce observations for the submitted artifact. Imported tool reports carry their own provenance and execution claims.

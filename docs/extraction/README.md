@@ -4,4 +4,4 @@ Give an advisory model the [extraction kit](intent-workbench-extraction-kit-1.7.
 
 For advice on the Engineering Atlas project itself, also provide its [project context](PROJECT_CONTEXT.json). The context includes the selected project skills and an optional kit locator.
 
-These files are a standalone snapshot from the newer local Workbench implementation. Some features and handoff targets listed in the kit are ahead of the application's current `main` branch. Model and host support depends on the environment used for the advisory session.
+The kit describes the Workbench features shipped with this revision. Availability of optional tools, models and host integrations depends on the environment used for the advisory session. The embedded schema supports offline validation.

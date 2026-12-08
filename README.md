@@ -143,6 +143,8 @@ Exact filenames and contents depend on the exported project and selected resourc
 
 ## Generate your Project JSON with any AI model
 
+The standalone [extraction kit 1.7.1](docs/extraction/intent-workbench-extraction-kit-1.7.json) includes the complete validation schema, skill and role catalogs, and the available Workbench features. Use the [Engineering Atlas project context](docs/extraction/PROJECT_CONTEXT.json) when asking a model to advise on that project.
+
 **Schema 1.7** is available from the import dialog. Use the
 [current template](template_v1.7.json) and
 [1.7 extraction prompt](AI_EXTRACTION_PROMPT_1.7.md) for portable settings,

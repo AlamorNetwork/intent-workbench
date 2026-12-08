@@ -1,9 +1,15 @@
 """Evidence parsing, matching, filtering, and export."""
 
 import csv
+import base64
+import binascii
+import hashlib
 import io
 import json
+import re
 from datetime import datetime, timezone
+
+from atlas.catalog import strict_json
 
 from .common import escape_md
 
@@ -11,6 +17,35 @@ EVIDENCE_STATUSES = ('pass','fail','blocked','not_run','unverified')
 EVIDENCE_FIELDS = ('requirement_id','journey_id','task_id','status','timestamp',
                    'source','tester','type','description','artifact')
 MAX_EVIDENCE = 2*1024*1024
+ARTIFACT_METADATA = ('test_id','revision','producer','sha256','scope','method','content_base64')
+
+
+def verify_artifact(metadata, row):
+    if not isinstance(metadata, dict) or set(metadata) != set(ARTIFACT_METADATA):
+        raise ValueError('artifact metadata must identify test, revision, producer, digest, scope and method')
+    if any(not isinstance(value, str) or not value.strip() for value in metadata.values()):
+        raise ValueError('artifact metadata fields must be nonempty text')
+    if (any(len(metadata[key]) > 200 for key in ARTIFACT_METADATA if key != 'content_base64')
+            or not re.fullmatch(r'[0-9a-f]{64}', metadata['sha256'])):
+        raise ValueError('invalid artifact metadata or SHA-256')
+    try:
+        raw = base64.b64decode(metadata['content_base64'], validate=True)
+    except binascii.Error:
+        raise ValueError('artifact content must use valid base64') from None
+    if hashlib.sha256(raw).hexdigest() != metadata['sha256']:
+        raise ValueError('artifact digest mismatch')
+    verified = {key: metadata[key] for key in ARTIFACT_METADATA if key != 'content_base64'}
+    if metadata['method'] == 'workbench-result-v1':
+        try:
+            artifact = strict_json(raw.decode('utf-8'))
+        except (ValueError, RecursionError):
+            raise ValueError('structured result must be UTF-8 JSON') from None
+        binding = {key: metadata[key] for key in ('test_id','revision','producer','scope')}
+        binding.update(status=row['status'], requirement_ids=row['requirement_ids'])
+        if not isinstance(artifact, dict) or any(artifact.get(key) != value for key, value in binding.items()):
+            raise ValueError('artifact result does not match the evidence record')
+        verified['binding_checked'] = True
+    return verified
 
 
 def parse_evidence(project, format_name, text):
@@ -18,7 +53,7 @@ def parse_evidence(project, format_name, text):
         raise ValueError('Evidence must be UTF-8 text under 2 MiB')
     text = text.removeprefix(chr(0xfeff))
     if format_name=='json':
-        decoded = json.loads(text)
+        decoded = strict_json(text)
         records = decoded.get('evidence') if isinstance(decoded,dict) else decoded
     elif format_name=='csv':
         reader = csv.DictReader(io.StringIO(text,newline=''),strict=True)
@@ -39,8 +74,8 @@ def parse_evidence(project, format_name, text):
     output, errors, warnings = [], [], []
     for index, record in enumerate(records):
         path = f'/evidence/{index}'
-        if (not isinstance(record,dict) or any(key not in EVIDENCE_FIELDS for key in record)
-            or any(not isinstance(value,str) or len(value)>4000 for value in record.values())):
+        if (not isinstance(record,dict) or set(record) - {*EVIDENCE_FIELDS, 'artifact_metadata'}
+            or any(not isinstance(value,str) or len(value)>4000 for key,value in record.items() if key != 'artifact_metadata')):
             errors.append(f'{path}: expected recognized text fields up to 4,000 characters')
             continue
         row = {key:record.get(key,'').strip() for key in EVIDENCE_FIELDS}
@@ -78,6 +113,11 @@ def parse_evidence(project, format_name, text):
         if jid and not linked:
             warnings.append(f'{path}: journey has no current requirement mapping')
         row['requirement_ids'] = sorted(linked)
+        if 'artifact_metadata' in record:
+            try:
+                row['artifact_metadata'] = verify_artifact(record['artifact_metadata'], row)
+            except ValueError as error:
+                errors.append(f'{path}/artifact_metadata: {error}')
         row['task_ids'] = [tid] if tid else sorted(key for key,task in tasks.items()
                                                   if linked.intersection(task.get('requirement_ids',[])))
         output.append(row)
@@ -93,6 +133,16 @@ def evidence_report(project, filters):
             row = dict(original, batch=batch['id'], imported_at=batch['timestamp'],
                        contract_version=batch['version'])
             row['reported_status'] = row['status']
+            metadata = row.get('artifact_metadata')
+            row['verification_state'] = 'claimed'
+            if metadata:
+                same_revision = not filters.get('revision') or filters['revision'] == metadata['revision']
+                current = same_revision and batch['version'] == project['version']
+                if current:
+                    row['verification_state'] = 'binding_verified' if metadata.get('binding_checked') else 'integrity_verified'
+                else:
+                    row['verification_state'] = 'stale'
+                    row['status'] = 'unverified'
             if row['status'] in ('pass','fail') and not row['description']:
                 row['status'] = 'unverified'
             rows.append(row)
@@ -103,7 +153,8 @@ def evidence_report(project, filters):
     for ident, statuses in by_requirement.items():
         coverage.append({'requirement_id':ident,'title':req_index[ident]['title'],
                          **{status:statuses.count(status) for status in EVIDENCE_STATUSES},
-                         'coverage':'reported' if 'pass' in statuses or 'fail' in statuses else 'unverified'})
+                         'coverage': ('conflicting' if 'pass' in statuses and 'fail' in statuses else
+                                      'reported' if 'pass' in statuses or 'fail' in statuses else 'unverified')})
         if not statuses:
             rows.append({'requirement_id':ident,'requirement_ids':[ident],'status':'unverified'})
     def matches(row):

@@ -268,5 +268,116 @@
         "bytes": 21275
       }
     ]
+  },
+  {
+    "pack": "language-go",
+    "version": "2026-12-07",
+    "family": "language",
+    "languages": [
+      "go"
+    ],
+    "dependencies": {},
+    "sources": [
+      {
+        "manifest": {
+          "id": "go-reference",
+          "title": "Go language specification",
+          "url": "https://raw.githubusercontent.com/golang/go/3901409b5d0fb7c85a3e6730a59943cc93b2835c/doc/go_spec.html",
+          "license_url": "https://go.dev/copyright",
+          "license": "CC-BY-4.0",
+          "attribution": "Go Authors",
+          "domain": "language",
+          "language": "en",
+          "version": "3901409b5d0fb7c85a3e6730a59943cc93b2835c",
+          "format": "html",
+          "visibility": "public",
+          "verified_on": "2026-12-07",
+          "stale_after_days": 180,
+          "permissions": {
+            "acquire": true,
+            "index": true,
+            "derive": true,
+            "redistribute": false
+          },
+          "kind": "guidance",
+          "sha256": "f4b4b40aec7d456e5026727e3d775f7b6c067ed5840c32689d6d07b2b7cb7925"
+        },
+        "bytes": 293382
+      }
+    ]
+  },
+  {
+    "pack": "language-rust",
+    "version": "2026-12-07",
+    "family": "language",
+    "languages": [
+      "rust"
+    ],
+    "dependencies": {},
+    "sources": [
+      {
+        "manifest": {
+          "id": "rust-reference",
+          "title": "Rust ownership",
+          "url": "https://raw.githubusercontent.com/rust-lang/book/c976903459e37407cfa6964530ea3469957b3549/src/ch04-01-what-is-ownership.md",
+          "license_url": "https://raw.githubusercontent.com/rust-lang/book/c976903459e37407cfa6964530ea3469957b3549/LICENSE-MIT",
+          "license": "MIT",
+          "attribution": "Rust Project developers",
+          "domain": "language",
+          "language": "en",
+          "version": "c976903459e37407cfa6964530ea3469957b3549",
+          "format": "markdown",
+          "visibility": "public",
+          "verified_on": "2026-12-07",
+          "stale_after_days": 180,
+          "permissions": {
+            "acquire": true,
+            "index": true,
+            "derive": true,
+            "redistribute": false
+          },
+          "kind": "guidance",
+          "sha256": "873724c6862ad0cc447becf0e818eb39a324c5d4bfa26ef721286aae1941c0ba"
+        },
+        "bytes": 25352
+      }
+    ]
+  },
+  {
+    "pack": "language-typescript",
+    "version": "2026-12-07",
+    "family": "language",
+    "languages": [
+      "typescript"
+    ],
+    "dependencies": {},
+    "sources": [
+      {
+        "manifest": {
+          "id": "typescript-reference",
+          "title": "TypeScript narrowing",
+          "url": "https://raw.githubusercontent.com/microsoft/TypeScript-Website/4d5141c3fdf9c241ee2f1a8cf9042c7334778924/packages/documentation/copy/en/handbook-v2/Narrowing.md",
+          "license_url": "https://raw.githubusercontent.com/microsoft/TypeScript-Website/4d5141c3fdf9c241ee2f1a8cf9042c7334778924/LICENSE",
+          "license": "CC-BY-4.0",
+          "attribution": "Microsoft and TypeScript contributors",
+          "domain": "language",
+          "language": "en",
+          "version": "4d5141c3fdf9c241ee2f1a8cf9042c7334778924",
+          "format": "markdown",
+          "visibility": "public",
+          "verified_on": "2026-12-07",
+          "stale_after_days": 180,
+          "permissions": {
+            "acquire": true,
+            "index": true,
+            "derive": true,
+            "redistribute": false
+          },
+          "kind": "guidance",
+          "sha256": "038b0a915c4b2e56a436e1a7115fd175096b63e165ae6e3c91c22429aca58c84"
+        },
+        "bytes": 25783
+      }
+    ]
   }
 ]

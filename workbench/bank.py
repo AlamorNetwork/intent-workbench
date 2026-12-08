@@ -27,6 +27,14 @@ DEFAULT_SKILLS = [
  {'id':'android-implementation','name':'Android Implementation','category':'mobile','description':'Android implementation checklist','content':'Follow approved Android API levels, Compose conventions and lifecycle constraints. Validate device-dependent behavior on a device.'},
 ]
 EDITABLE_DOCS = {'BASE_DOCUMENTATION.md','IMPLEMENTATION_NOTES.md','DESIGN_GUIDELINES.md','SECURITY_NOTES.md','AGENT_HANDOFF.md'}
+CONTRACT_REVIEW_SKILLS = [
+ {'id':'context-integrity-review','name':'Context Integrity Review','category':'quality',
+  'description':'Verify mandatory context retention and pinned provenance.',
+  'content':'Read canonical contract and current accepted sidecar; verify dependency closure, exact critical text, budget, source hashes and manifest. Block missing mandatory information. Record actual test evidence.'},
+ {'id':'offline-source-review','name':'Offline Source Review','category':'security',
+  'description':'Review rights, source pins, coverage and local citations.',
+  'content':'Check license permissions before acquisition; verify hashes and snapshot identity; record actual local coverage and missing sources; never invent citations or claim complete coverage.'},
+]
 
 def role_items():
     return [dict(id=r[0],name=r[1],category=r[2],description=r[3],source='curated-starter') for r in ROLE_CATALOG]
