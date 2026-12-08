@@ -1,0 +1,2127 @@
+{
+  "schema_version": "1.7",
+  "template": {
+    "schema_version": "1.7",
+    "project": {
+      "title": "New project",
+      "summary": "",
+      "audience": "",
+      "technical": "",
+      "goals": [],
+      "non_goals": [],
+      "constraints": []
+    },
+    "requirements": [],
+    "references": [],
+    "screens": [],
+    "journeys": [],
+    "tasks": [],
+    "decisions": [],
+    "capabilities": [],
+    "questions": [],
+    "trace_links": [],
+    "artifacts": [],
+    "bank": {
+      "skills": [],
+      "roles": [],
+      "documents": {}
+    },
+    "design_system": "",
+    "architecture": "",
+    "workflow": "",
+    "conflicts": "",
+    "notes": "",
+    "review_policy": {},
+    "handoff_preferences": {},
+    "context_policy": {},
+    "engineering_profile": {},
+    "extensions": {}
+  },
+  "available_skills": [
+    {
+      "id": "project-intent",
+      "name": "Project Intent",
+      "category": "product",
+      "description": "Read approved project intent before implementation",
+      "content": "Read PROJECT_INTENT.md, REQUIREMENTS.md, ACCEPTANCE_TESTS.md and relevant references. Report deviations with requirement IDs."
+    },
+    {
+      "id": "visual-fidelity",
+      "name": "Visual Fidelity Review",
+      "category": "design",
+      "description": "Compare UI against visual intent and real reference assets",
+      "content": "Inspect VISUAL_INTENT.md and reference images. Separate inspected visual results from code-only inference."
+    },
+    {
+      "id": "user-journey-qa",
+      "name": "User Journey QA",
+      "category": "testing",
+      "description": "Validate end-to-end user acceptance journeys",
+      "content": "Read USER_JOURNEYS.md; test actual preconditions, actions and expected outcomes. Never infer device success from compilation."
+    },
+    {
+      "id": "security-boundaries",
+      "name": "Security Boundaries",
+      "category": "security",
+      "description": "Check privacy and security invariants",
+      "content": "Inspect approved threat models and data boundaries. Never make irreversible decisions without approval."
+    },
+    {
+      "id": "documentation-maintainer",
+      "name": "Documentation Maintainer",
+      "category": "documentation",
+      "description": "Maintain documentation and honest implementation status",
+      "content": "Update documentation for verified changes. Maintain PASS/PARTIAL/FAIL/UNVERIFIED distinctly."
+    },
+    {
+      "id": "android-implementation",
+      "name": "Android Implementation",
+      "category": "mobile",
+      "description": "Android implementation checklist",
+      "content": "Follow approved Android API levels, Compose conventions and lifecycle constraints. Validate device-dependent behavior on a device."
+    },
+    {
+      "id": "context-integrity-review",
+      "name": "Context Integrity Review",
+      "category": "quality",
+      "description": "Verify mandatory context retention and pinned provenance.",
+      "content": "Read canonical contract and current accepted sidecar; verify dependency closure, exact critical text, budget, source hashes and manifest. Block missing mandatory information. Record actual test evidence."
+    },
+    {
+      "id": "offline-source-review",
+      "name": "Offline Source Review",
+      "category": "security",
+      "description": "Review rights, source pins, coverage and local citations.",
+      "content": "Check license permissions before acquisition; verify hashes and snapshot identity; record actual local coverage and missing sources; never invent citations or claim complete coverage."
+    }
+  ],
+  "available_roles": [
+    {
+      "id": "product-designer",
+      "name": "Product Designer",
+      "category": "ui-ux",
+      "description": "Translate approved product goals into screen specifications",
+      "source": "curated-starter"
+    },
+    {
+      "id": "ux-researcher",
+      "name": "UX Researcher",
+      "category": "ui-ux",
+      "description": "Identify journey friction and missing user evidence",
+      "source": "curated-starter"
+    },
+    {
+      "id": "interaction-designer",
+      "name": "Interaction Designer",
+      "category": "ui-ux",
+      "description": "Specify gestures, state transitions and interaction feedback",
+      "source": "curated-starter"
+    },
+    {
+      "id": "design-system-architect",
+      "name": "Design System Architect",
+      "category": "ui-ux",
+      "description": "Maintain token/component consistency",
+      "source": "curated-starter"
+    },
+    {
+      "id": "design-critic-reviewer",
+      "name": "Design Critic Reviewer",
+      "category": "ui-ux",
+      "description": "Review fidelity with explicit visual references",
+      "source": "curated-starter"
+    },
+    {
+      "id": "accessibility-reviewer",
+      "name": "Accessibility Reviewer",
+      "category": "quality",
+      "description": "Review semantics, keyboard and adaptive behavior",
+      "source": "curated-starter"
+    },
+    {
+      "id": "android-engineer",
+      "name": "Android Engineer",
+      "category": "mobile",
+      "description": "Implement Android features with platform compatibility",
+      "source": "curated-starter"
+    },
+    {
+      "id": "ios-engineer",
+      "name": "iOS Engineer",
+      "category": "mobile",
+      "description": "Implement native Apple app features",
+      "source": "curated-starter"
+    },
+    {
+      "id": "backend-architect",
+      "name": "Backend Architect",
+      "category": "backend",
+      "description": "Design service boundaries and API contracts",
+      "source": "curated-starter"
+    },
+    {
+      "id": "frontend-engineer",
+      "name": "Frontend Engineer",
+      "category": "frontend",
+      "description": "Implement user-facing interfaces",
+      "source": "curated-starter"
+    },
+    {
+      "id": "security-reviewer",
+      "name": "Security Reviewer",
+      "category": "security",
+      "description": "Review threat model and security constraints",
+      "source": "curated-starter"
+    },
+    {
+      "id": "qa-engineer",
+      "name": "QA Engineer",
+      "category": "quality",
+      "description": "Design evidence-backed acceptance and regression tests",
+      "source": "curated-starter"
+    },
+    {
+      "id": "performance-engineer",
+      "name": "Performance Engineer",
+      "category": "quality",
+      "description": "Measure and improve performance bottlenecks",
+      "source": "curated-starter"
+    },
+    {
+      "id": "data-engineer",
+      "name": "Data Engineer",
+      "category": "data",
+      "description": "Design ingestion and data quality workflows",
+      "source": "curated-starter"
+    },
+    {
+      "id": "technical-writer",
+      "name": "Technical Writer",
+      "category": "documentation",
+      "description": "Keep project and handoff documents clear",
+      "source": "curated-starter"
+    }
+  ],
+  "instructions": "# Intent Workbench Schema 1.7 extraction\n\n1. Return one JSON object with `schema_version` set to `\"1.7\"`. Follow the supplied template and formal schema.\n2. Record the project's title, audience, goals, constraints and exclusions. Preserve existing identifiers when updating a project. Link requirements, visual references, screens, journeys and tasks using their actual IDs.\n3. Use acceptance criteria an observer can test. Keep unknown values omitted or use the declared unknown state where supported. Record disagreements and unanswered questions explicitly. Enter model-suggested decisions as `proposed`.\n4. Include typed review preferences, handoff preferences, context limits, engineering facts and pinned knowledge-pack versions only when supported by the source. Keep capability declarations and typed trace links relevant to the project.\n5. Keep credentials, provider configuration, machine-local paths, raw results, verified test outcomes and approval history outside the portable contract. Artifact entries are references with a relative path, version and SHA-256. Include an image only when you have its actual permitted data.\n6. To update a project, supply its stable identifiers and values that changed. Use explicit supported operations for clearing fields or deleting authored records. Preview the update and confirm it from the open project.\n7. Leave extensions out unless you know their namespace and version. Retain an opaque extension only as bounded inert JSON, with `required` set to false if it has no registered handler.\n8. Select relevant entries from `available_skills` and `available_roles` for `bank.skills` and `bank.roles`. Use the original IDs and field names. These are advisory instructions for the agent.\n9. Consult `available_capabilities` to discover Workbench features. Copy only relevant declarations to `capabilities` and retain their scope and limitations. A Workbench feature does not establish support in the selected model or host. Use `handoff_profiles` for export targets and `authored_handoff_preferences` for values allowed in the portable preference field.\n10. Use the kit's embedded `schema` to validate the authored JSON. The kit's catalog, profile metadata and schema are reference material outside the authored contract. A project's optional `workbench.extraction-kit` extension can point to the kit and its catalog IDs.\n\nReturn the JSON object without surrounding commentary or Markdown fences.\n",
+  "important": "Only select relevant entries, do not invent identifiers or treat recommendations as user approvals. Complete screens and journeys where evidence supports them.",
+  "kit_version": "1.7.1",
+  "schema_endpoint": "/api/schema/1.7",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Intent Workbench portable contract 1.7",
+    "type": "object",
+    "properties": {
+      "schema_version": {
+        "const": "1.7"
+      },
+      "project": {
+        "$ref": "#/$defs/project"
+      },
+      "requirements": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/requirement"
+        },
+        "maxItems": 500
+      },
+      "references": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/reference"
+        },
+        "maxItems": 100
+      },
+      "screens": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/screen"
+        },
+        "maxItems": 200
+      },
+      "journeys": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/journey"
+        },
+        "maxItems": 200
+      },
+      "tasks": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/task"
+        },
+        "maxItems": 500
+      },
+      "bank": {
+        "$ref": "#/$defs/bank"
+      },
+      "design_system": {
+        "type": "string",
+        "maxLength": 80000
+      },
+      "architecture": {
+        "type": "string",
+        "maxLength": 80000
+      },
+      "workflow": {
+        "type": "string",
+        "maxLength": 80000
+      },
+      "conflicts": {
+        "type": "string",
+        "maxLength": 80000
+      },
+      "notes": {
+        "type": "string",
+        "maxLength": 80000
+      },
+      "decisions": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/decision"
+        },
+        "maxItems": 100
+      },
+      "review_policy": {
+        "$ref": "#/$defs/review_policy"
+      },
+      "handoff_preferences": {
+        "$ref": "#/$defs/handoff_preferences"
+      },
+      "context_policy": {
+        "$ref": "#/$defs/context_policy"
+      },
+      "engineering_profile": {
+        "$ref": "#/$defs/engineering_profile"
+      },
+      "artifacts": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/artifact"
+        },
+        "maxItems": 100
+      },
+      "capabilities": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/capability"
+        },
+        "maxItems": 100
+      },
+      "questions": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/question"
+        },
+        "maxItems": 150
+      },
+      "trace_links": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/trace_link"
+        },
+        "maxItems": 500
+      },
+      "extensions": {
+        "type": "object",
+        "maxProperties": 20,
+        "propertyNames": {
+          "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$",
+          "maxLength": 100
+        },
+        "additionalProperties": {
+          "$ref": "#/$defs/extension"
+        }
+      },
+      "operations": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/operation"
+        },
+        "maxItems": 100
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "schema_version",
+      "project"
+    ],
+    "$defs": {
+      "project": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "string",
+            "maxLength": 30000
+          },
+          "audience": {
+            "type": "string",
+            "maxLength": 30000
+          },
+          "technical": {
+            "type": "string",
+            "maxLength": 30000
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 150,
+            "pattern": "\\S"
+          },
+          "goals": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 30000
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 30000
+                },
+                "maxItems": 500
+              }
+            ]
+          },
+          "non_goals": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 30000
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 30000
+                },
+                "maxItems": 500
+              }
+            ]
+          },
+          "constraints": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 30000
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 30000
+                },
+                "maxItems": 500
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "title"
+        ]
+      },
+      "requirement": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "source_note": {
+            "type": "string",
+            "maxLength": 800
+          },
+          "acceptance": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "phase": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 30,
+            "pattern": "^\\S+$"
+          },
+          "category": {
+            "enum": [
+              "accessibility",
+              "architecture",
+              "authentication",
+              "compatibility",
+              "compliance",
+              "cryptography",
+              "data",
+              "deployment",
+              "documentation",
+              "functional",
+              "integration",
+              "localization",
+              "maintenance",
+              "media",
+              "other",
+              "performance",
+              "privacy",
+              "reliability",
+              "security",
+              "storage",
+              "technical",
+              "testing",
+              "ui",
+              "ux"
+            ]
+          },
+          "policy": {
+            "enum": [
+              "approval",
+              "flexible",
+              "locked"
+            ]
+          },
+          "source": {
+            "enum": [
+              "approved",
+              "document",
+              "image",
+              "inferred",
+              "unspecified",
+              "user"
+            ]
+          },
+          "priority": {
+            "enum": [
+              "critical",
+              "high",
+              "low",
+              "medium"
+            ]
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 30,
+              "pattern": "^\\S+$"
+            },
+            "maxItems": 30
+          },
+          "reference_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 30,
+              "pattern": "^\\S+$"
+            },
+            "maxItems": 50
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "reference": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 250
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 1500
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "preserve": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "modify": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "forbidden": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "availability": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 30,
+            "pattern": "^\\S+$"
+          },
+          "mode": {
+            "enum": [
+              "inspiration",
+              "strict",
+              "structure"
+            ]
+          },
+          "related_requirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 30,
+              "pattern": "^\\S+$"
+            },
+            "maxItems": 80
+          },
+          "image_status": {
+            "enum": [
+              "attached",
+              "external_url_only",
+              "not_attached"
+            ]
+          },
+          "image_data": {
+            "type": "string",
+            "maxLength": 11184840,
+            "pattern": "^data:image/(png|jpeg|webp|gif);base64,"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "screen": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "purpose": {
+            "type": "string",
+            "maxLength": 3000
+          },
+          "layout": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "components": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "interactions": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "states": {
+            "type": "string",
+            "maxLength": 3000
+          },
+          "responsive": {
+            "type": "string",
+            "maxLength": 3000
+          },
+          "tokens": {
+            "type": "string",
+            "maxLength": 3000
+          },
+          "acceptance": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 35,
+            "pattern": "^\\S+$"
+          },
+          "role": {
+            "enum": [
+              "inspiration",
+              "required",
+              "unspecified"
+            ]
+          },
+          "related_requirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 35,
+              "pattern": "^\\S+$"
+            },
+            "maxItems": 60
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "journey": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "preconditions": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "steps": {
+            "type": "string",
+            "maxLength": 6000
+          },
+          "expected": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 35,
+            "pattern": "^\\S+$"
+          },
+          "actual": {
+            "const": ""
+          },
+          "status": {
+            "enum": [
+              "not_run",
+              "unverified"
+            ]
+          },
+          "related_requirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 35,
+              "pattern": "^\\S+$"
+            },
+            "maxItems": 60
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "task": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 250
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "phase": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "acceptance": {
+            "type": "string",
+            "maxLength": 6000
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 6000
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^\\S+$"
+          },
+          "owner": {
+            "enum": [
+              "agent",
+              "reviewer",
+              "unassigned",
+              "user"
+            ]
+          },
+          "priority": {
+            "enum": [
+              "critical",
+              "high",
+              "low",
+              "medium"
+            ]
+          },
+          "status": {
+            "enum": [
+              "blocked",
+              "in_progress",
+              "todo"
+            ]
+          },
+          "evidence": {
+            "const": ""
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 36,
+              "pattern": "^\\S+$"
+            },
+            "maxItems": 100
+          },
+          "requirement_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 36,
+              "pattern": "^\\S+$"
+            },
+            "maxItems": 100
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "bank": {
+        "type": "object",
+        "properties": {
+          "skills": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/skill"
+            },
+            "maxItems": 60
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/role"
+            },
+            "maxItems": 200
+          },
+          "documents": {
+            "type": "object",
+            "properties": {
+              "AGENT_HANDOFF.md": {
+                "type": "string",
+                "maxLength": 100000
+              },
+              "BASE_DOCUMENTATION.md": {
+                "type": "string",
+                "maxLength": 100000
+              },
+              "DESIGN_GUIDELINES.md": {
+                "type": "string",
+                "maxLength": 100000
+              },
+              "IMPLEMENTATION_NOTES.md": {
+                "type": "string",
+                "maxLength": 100000
+              },
+              "SECURITY_NOTES.md": {
+                "type": "string",
+                "maxLength": 100000
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "decision": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^\\S+$"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 300,
+            "pattern": "\\S"
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "state": {
+            "const": "proposed"
+          },
+          "requirement_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 36,
+              "pattern": "^\\S+$"
+            },
+            "maxItems": 100
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title"
+        ]
+      },
+      "review_policy": {
+        "type": "object",
+        "properties": {
+          "focus": {
+            "type": "string",
+            "maxLength": 3000
+          },
+          "redact": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "maxItems": 40
+          },
+          "weights": {
+            "type": "object",
+            "properties": {
+              "Completeness": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "Traceability": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "Testability": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "Visual Evidence": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "Consistency": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "Readiness": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            "additionalProperties": false
+          },
+          "include_evidence": {
+            "type": "boolean"
+          },
+          "include_engineering": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "handoff_preferences": {
+        "type": "object",
+        "properties": {
+          "profile": {
+            "enum": [
+              "claude",
+              "codex",
+              "generic"
+            ]
+          },
+          "include_references": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "context_policy": {
+        "type": "object",
+        "properties": {
+          "max_characters": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "exclude": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "maxItems": 40
+          }
+        },
+        "additionalProperties": false
+      },
+      "engineering_profile": {
+        "type": "object",
+        "properties": {
+          "classes": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "cli",
+                "data-ai",
+                "desktop",
+                "distributed",
+                "embedded",
+                "hybrid",
+                "library",
+                "mobile",
+                "web"
+              ]
+            },
+            "maxItems": 20
+          },
+          "facts": {
+            "type": "object",
+            "properties": {
+              "background_jobs": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "client_only": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "client_routing": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "cross_platform": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "custom_server": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "distributed": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "embedded_service": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "event_api": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "event_driven": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "existing_system": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "graphql": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "high_availability": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "http_contract": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "ipc": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "layered": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "managed_functions": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "microservices": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "mobile": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "multiuser": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "offline": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "persistent_data": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "ports_adapters": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "public_api": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "release_artifacts": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "remote_writes": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "rpc_streaming": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "sensitive_data": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "server_events": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "server_rendering": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "static_generation": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "transactions": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "ui": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "web_ui": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "websocket": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "layer": {
+                  "enum": [
+                    "architecture",
+                    "backend",
+                    "frontend",
+                    "protocol",
+                    "storage"
+                  ]
+                },
+                "dimension": {
+                  "enum": [
+                    "cpu",
+                    "deployment",
+                    "license",
+                    "os",
+                    "runtime",
+                    "security",
+                    "version"
+                  ]
+                },
+                "allow": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 150,
+                    "pattern": "\\S"
+                  },
+                  "maxItems": 50,
+                  "minItems": 1
+                },
+                "requirement_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 30,
+                    "pattern": "^\\S+$"
+                  },
+                  "maxItems": 100
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "layer",
+                "dimension",
+                "allow"
+              ]
+            },
+            "maxItems": 60
+          },
+          "knowledge_packs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 80,
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                "version": {
+                  "type": "string",
+                  "maxLength": 80,
+                  "pattern": "^\\S+$"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "version"
+              ]
+            },
+            "maxItems": 40
+          },
+          "capabilities": {
+            "type": "object",
+            "properties": {
+              "architecture": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 150,
+                  "pattern": "\\S"
+                },
+                "maxItems": 50
+              },
+              "backend": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 150,
+                  "pattern": "\\S"
+                },
+                "maxItems": 50
+              },
+              "frontend": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 150,
+                  "pattern": "\\S"
+                },
+                "maxItems": 50
+              },
+              "protocol": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 150,
+                  "pattern": "\\S"
+                },
+                "maxItems": 50
+              },
+              "storage": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 150,
+                  "pattern": "\\S"
+                },
+                "maxItems": 50
+              }
+            },
+            "additionalProperties": false
+          },
+          "bindings": {
+            "type": "object",
+            "properties": {
+              "architecture": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 30,
+                  "pattern": "^\\S+$"
+                },
+                "maxItems": 100
+              },
+              "backend": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 30,
+                  "pattern": "^\\S+$"
+                },
+                "maxItems": 100
+              },
+              "controls": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 30,
+                  "pattern": "^\\S+$"
+                },
+                "maxItems": 100
+              },
+              "frontend": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 30,
+                  "pattern": "^\\S+$"
+                },
+                "maxItems": 100
+              },
+              "protocol": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 30,
+                  "pattern": "^\\S+$"
+                },
+                "maxItems": 100
+              },
+              "storage": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 30,
+                  "pattern": "^\\S+$"
+                },
+                "maxItems": 100
+              }
+            },
+            "additionalProperties": false
+          },
+          "weights": {
+            "type": "object",
+            "properties": {
+              "cost": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "maintenance": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "performance": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "quality": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "security": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "simplicity": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            "additionalProperties": false
+          },
+          "existing": {
+            "type": "object",
+            "properties": {
+              "architecture": {
+                "type": "string",
+                "maxLength": 150,
+                "pattern": "\\S"
+              },
+              "backend": {
+                "type": "string",
+                "maxLength": 150,
+                "pattern": "\\S"
+              },
+              "frontend": {
+                "type": "string",
+                "maxLength": 150,
+                "pattern": "\\S"
+              },
+              "protocol": {
+                "type": "string",
+                "maxLength": 150,
+                "pattern": "\\S"
+              },
+              "storage": {
+                "type": "string",
+                "maxLength": 150,
+                "pattern": "\\S"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "artifact": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^\\S+$"
+          },
+          "kind": {
+            "enum": [
+              "engineering",
+              "evidence",
+              "history"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^\\S+$"
+          },
+          "sha256": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "path": {
+            "type": "string",
+            "maxLength": 250,
+            "pattern": "^(?!\\.?\\./)(?!.*\\/\\.\\.?(/|$))[A-Za-z0-9_][A-Za-z0-9_.\\-/]*$"
+          },
+          "snapshot_sha256": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "version",
+          "sha256",
+          "path"
+        ]
+      },
+      "question": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^\\S+$"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 4000,
+            "pattern": "\\S"
+          },
+          "requirement_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 36,
+              "pattern": "^\\S+$"
+            },
+            "maxItems": 100
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text"
+        ]
+      },
+      "capability": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^\\S+$"
+          },
+          "state": {
+            "enum": [
+              "available",
+              "not_applicable",
+              "required",
+              "unavailable",
+              "unknown"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "state"
+        ]
+      },
+      "trace_link": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^\\S+$"
+          },
+          "from_type": {
+            "enum": [
+              "artifacts",
+              "decisions",
+              "journeys",
+              "questions",
+              "references",
+              "requirements",
+              "screens",
+              "tasks"
+            ]
+          },
+          "from_id": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^\\S+$"
+          },
+          "to_type": {
+            "enum": [
+              "artifacts",
+              "decisions",
+              "journeys",
+              "questions",
+              "references",
+              "requirements",
+              "screens",
+              "tasks"
+            ]
+          },
+          "to_id": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^\\S+$"
+          },
+          "relation": {
+            "enum": [
+              "depends_on",
+              "implements",
+              "references",
+              "supports",
+              "verifies"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "from_type",
+          "from_id",
+          "to_type",
+          "to_id",
+          "relation"
+        ]
+      },
+      "extension": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^\\S+$"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "data": {}
+        },
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "required",
+          "data"
+        ]
+      },
+      "operation": {
+        "type": "object",
+        "properties": {
+          "op": {
+            "enum": [
+              "clear",
+              "delete"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "maxLength": 180,
+            "pattern": "^/"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "op",
+          "path"
+        ]
+      },
+      "role": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1500
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 600
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 63,
+            "pattern": "^[a-z][a-z0-9-]{1,62}$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      },
+      "skill": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1500
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 600
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 63,
+            "pattern": "^[a-z][a-z0-9-]{1,62}$"
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 18000
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id"
+        ]
+      }
+    }
+  },
+  "available_capabilities": [
+    {
+      "id": "CAP-074",
+      "state": "available",
+      "description": "Handoff profile registry with revisioned file conventions and explicit unknowns for host and model capabilities."
+    },
+    {
+      "id": "CAP-075",
+      "state": "available",
+      "description": "Profile-specific handoff ZIP, manifest preview and task-scoped context download."
+    },
+    {
+      "id": "CAP-076",
+      "state": "available",
+      "description": "Task context budgeting with UTF-8 byte estimates, reserved headroom and blocking when mandatory context exceeds the budget."
+    },
+    {
+      "id": "CAP-077",
+      "state": "available",
+      "description": "Progressive context loading with pinned deferred records fetched against the current packet digest."
+    },
+    {
+      "id": "CAP-078",
+      "state": "available",
+      "description": "Task dependency and requirement closure with missing-link and cycle checks."
+    },
+    {
+      "id": "CAP-079",
+      "state": "available",
+      "description": "Baseline, compiled and progressive context benchmarking with size estimates and mandatory record retention checks. Real-model token use, caching and task quality remain unverified."
+    },
+    {
+      "id": "CAP-080",
+      "state": "available",
+      "description": "Context integrity validation checks the current contract and packet hashes and mandatory records."
+    },
+    {
+      "id": "CAP-081",
+      "state": "available",
+      "description": "Structural history diff with advisory change classifications and source paths."
+    },
+    {
+      "id": "CAP-082",
+      "state": "available",
+      "description": "Intent drift review compares current evidence with contract scope and distinguishes suspected drift and unverified items."
+    },
+    {
+      "id": "CAP-083",
+      "state": "available",
+      "description": "Requirement impact review traces affected records through explicit links and flags stale inputs."
+    },
+    {
+      "id": "CAP-084",
+      "state": "available",
+      "description": "Contract completeness review uses project applicability and flags blocking missing facts."
+    },
+    {
+      "id": "CAP-085",
+      "state": "available",
+      "description": "Contract regression checks compare revisions for protected changes, broken dependencies and stale evidence."
+    },
+    {
+      "id": "CAP-086",
+      "state": "available",
+      "description": "Typed evidence import checks artifact digests, revision scope, staleness and conflicts. Reported execution retains its claimed provenance."
+    },
+    {
+      "id": "CAP-087",
+      "state": "available",
+      "description": "Atlas coverage reports identify locally searchable documentation and metadata-only language profiles. Searchable content depends on installed packs."
+    },
+    {
+      "id": "CAP-088",
+      "state": "available",
+      "description": "Version-pinned Atlas packs support license and integrity checks, staged updates, offline transfer and rollback."
+    },
+    {
+      "id": "CAP-089",
+      "state": "available",
+      "description": "Atlas imports inert Ruff, ESLint and Clippy reports for language-aware validation and records unsupported inputs as unknown."
+    },
+    {
+      "id": "CAP-090",
+      "state": "available",
+      "description": "Offline lexical retrieval evaluation checks citations against pinned documentation. Real-model semantic, hybrid and engineering evaluation remain unverified."
+    },
+    {
+      "id": "IW-PORTABLE-CONTRACT",
+      "state": "available",
+      "description": "Schema 1.7 JSON preview, confirmed import and update, portable export and explicit Schema 1.6 compatibility export."
+    },
+    {
+      "id": "IW-ATLAS-OFFLINE",
+      "state": "available",
+      "description": "Local Atlas catalog, engineering proposals, policy checks and pinned documentation search. An installed vault is needed for document retrieval."
+    },
+    {
+      "id": "IW-ATLAS-MCP",
+      "state": "available",
+      "description": "Atlas offers optional read-only MCP queries when its server is configured in the host."
+    }
+  ],
+  "handoff_profiles": {
+    "codex": {
+      "agent_id": "codex",
+      "host_id": "codex-cli",
+      "model_id": null,
+      "revision": "2026-12-07",
+      "archive_entry": "adapters/CODEX.md",
+      "native_path": "AGENTS.md",
+      "instruction_source": "https://developers.openai.com/codex/guides/agents-md/",
+      "instruction_state": "documented",
+      "export_formats": [
+        "zip"
+      ],
+      "capabilities": {
+        "tool_calling": "unknown",
+        "mcp": "unknown",
+        "images": "unknown",
+        "context_limit": "unknown",
+        "tokenizer": "unknown",
+        "offline": "unknown"
+      },
+      "limitations": "Model and deployment capabilities require separately scoped evidence."
+    },
+    "claude": {
+      "agent_id": "claude",
+      "host_id": "claude-code",
+      "model_id": null,
+      "revision": "2026-12-07",
+      "archive_entry": "CLAUDE.md",
+      "native_path": "CLAUDE.md",
+      "instruction_source": "https://code.claude.com/docs/en/memory",
+      "instruction_state": "documented",
+      "export_formats": [
+        "zip"
+      ],
+      "capabilities": {
+        "tool_calling": "unknown",
+        "mcp": "unknown",
+        "images": "unknown",
+        "context_limit": "unknown",
+        "tokenizer": "unknown",
+        "offline": "unknown"
+      },
+      "limitations": "Model and deployment capabilities require separately scoped evidence."
+    },
+    "generic": {
+      "agent_id": null,
+      "host_id": null,
+      "model_id": null,
+      "revision": "2026-12-07",
+      "archive_entry": "adapters/HANDOFF.md",
+      "native_path": null,
+      "instruction_source": null,
+      "instruction_state": "manual",
+      "export_formats": [
+        "zip"
+      ],
+      "capabilities": {
+        "tool_calling": "unknown",
+        "mcp": "unknown",
+        "images": "unknown",
+        "context_limit": "unknown",
+        "tokenizer": "unknown",
+        "offline": "unknown"
+      },
+      "limitations": "Model and deployment capabilities require separately scoped evidence."
+    },
+    "cursor": {
+      "agent_id": "cursor",
+      "host_id": "cursor-editor",
+      "model_id": null,
+      "revision": "2026-12-07",
+      "archive_entry": "adapters/CURSOR.md",
+      "native_path": "AGENTS.md",
+      "instruction_source": "https://cursor.com/docs/context/rules",
+      "instruction_state": "documented",
+      "export_formats": [
+        "zip"
+      ],
+      "capabilities": {
+        "tool_calling": "unknown",
+        "mcp": "unknown",
+        "images": "unknown",
+        "context_limit": "unknown",
+        "tokenizer": "unknown",
+        "offline": "unknown"
+      },
+      "limitations": "Model and deployment capabilities require separately scoped evidence."
+    },
+    "gemini": {
+      "agent_id": "gemini",
+      "host_id": "gemini-cli",
+      "model_id": null,
+      "revision": "2026-12-07",
+      "archive_entry": "GEMINI.md",
+      "native_path": "GEMINI.md",
+      "instruction_source": "https://geminicli.com/docs/cli/gemini-md/",
+      "instruction_state": "documented",
+      "export_formats": [
+        "zip"
+      ],
+      "capabilities": {
+        "tool_calling": "unknown",
+        "mcp": "unknown",
+        "images": "unknown",
+        "context_limit": "unknown",
+        "tokenizer": "unknown",
+        "offline": "unknown"
+      },
+      "limitations": "Model and deployment capabilities require separately scoped evidence."
+    },
+    "copilot": {
+      "agent_id": "copilot",
+      "host_id": "copilot-cli",
+      "model_id": null,
+      "revision": "2026-12-07",
+      "archive_entry": ".github/copilot-instructions.md",
+      "native_path": ".github/copilot-instructions.md",
+      "instruction_source": "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions",
+      "instruction_state": "documented",
+      "export_formats": [
+        "zip"
+      ],
+      "capabilities": {
+        "tool_calling": "unknown",
+        "mcp": "unknown",
+        "images": "unknown",
+        "context_limit": "unknown",
+        "tokenizer": "unknown",
+        "offline": "unknown"
+      },
+      "limitations": "Model and deployment capabilities require separately scoped evidence."
+    },
+    "local": {
+      "agent_id": null,
+      "host_id": null,
+      "model_id": null,
+      "revision": "2026-12-07",
+      "archive_entry": "adapters/LOCAL.md",
+      "native_path": null,
+      "instruction_source": null,
+      "instruction_state": "manual",
+      "export_formats": [
+        "zip"
+      ],
+      "capabilities": {
+        "tool_calling": "unknown",
+        "mcp": "unknown",
+        "images": "unknown",
+        "context_limit": "unknown",
+        "tokenizer": "unknown",
+        "offline": "unknown"
+      },
+      "limitations": "Model and deployment capabilities require separately scoped evidence."
+    }
+  },
+  "authored_handoff_preferences": [
+    "claude",
+    "codex",
+    "generic"
+  ]
+}
