@@ -72,7 +72,10 @@ you lack the original image bytes.
 For HTTP integrations, use `GET /api/template?schema_version=1.7` or
 `GET /api/extraction-kit?schema_version=1.7`. The latter returns the versioned
 kit with the embedded formal schema, skill and role catalogs, scoped Workbench
-capability declarations, and supported handoff export targets. The
+capability declarations, a complete example and supported handoff export targets.
+`GET /api/schema/1.7` and `GET /api/example/1.7` serve the standalone downloads.
+The bundled catalog offers 63 roles and 31 skills for selection. The per-project
+limits are 200 roles and 60 skills. The
 `authored_handoff_preferences` list gives the values accepted by Schema 1.7.
 Host and model capabilities are recorded as unknown in the profile metadata.
 The optional `workbench.extraction-kit` extension in the [Engineering Atlas

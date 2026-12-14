@@ -225,21 +225,24 @@ async function importJSON(){
     button.disabled=false;
   }
 }
+const extractionPath='/api/extraction-kit?schema_version=1.7';
 $('copy-extraction').onclick=async()=>{
   try {
-    const kit=await api('/api/extraction-kit');
+    const kit=await api(extractionPath);
     await navigator.clipboard.writeText(kit.instructions);
-    toast('پرامپت کپی شد');
+    toast('پرامپت 1.7 کپی شد');
   } catch(e) { $('import-feedback').textContent=e.message; }
 };
-$('template-v17').onclick=async()=>{
-  try { downloadBlob(await api('/api/template?schema_version=1.7'),'intent-workbench-template-1.7.json'); }
+async function downloadImportResource(path, filename){
+  try { downloadBlob(await api(path),filename); }
   catch(e) { toast(e.message); }
-};
-$('extraction-kit-v17').onclick=async()=>{
-  try { downloadBlob(await api('/api/extraction-kit?schema_version=1.7'),'intent-workbench-extraction-kit-1.7.json'); }
-  catch(e) { toast(e.message); }
-};
+}
+const downloadTemplate17=()=>downloadImportResource('/api/template?schema_version=1.7','intent-workbench-template-1.7.json');
+const downloadKit17=()=>downloadImportResource(extractionPath,'intent-workbench-extraction-kit-1.7.json');
+$('template-v17').onclick=downloadTemplate17;
+$('extraction-kit-v17').onclick=$('folder-kit-v17').onclick=downloadKit17;
+$('example-v17').onclick=()=>downloadImportResource('/api/example/1.7','intent-workbench-example-1.7.json');
+$('schema-v17').onclick=()=>downloadImportResource('/api/schema/1.7','intent-workbench-schema-1.7.json');
 async function downloadVersionedJSON(version){
   if(!active || (dirty && !await save())) return;
   const url=projectPath('json',active.id)+'?include_images=1&schema_version='+version;
@@ -291,5 +294,5 @@ $('portable-settings-save').onclick=async()=>{
   }catch(e){feedback.textContent=e.message;}
   finally{button.disabled=false;}
 };
-function bind(){ $('new').onclick=$('empty-new').onclick=create;$('import-launch').onclick=$('empty-import').onclick=$('open-json').onclick=importDialog;$('template').onclick=$('template-modal').onclick=template;$('extraction-kit').onclick=async()=>{try{const kit=await api('/api/extraction-kit');const blob=new Blob([JSON.stringify(kit,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Intent_Workbench_AI_Extraction_Kit_v0.9.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('بسته مدل شامل قالب و بانک مهارت و نقش دانلود شد')}catch(e){toast(e.message)}};$('save').onclick=save;$('export').onclick=$('export-bottom').onclick=downloadContract;$('json-export').onclick=downloadJSON;$('add-req').onclick=addReq;$('add-screen').onclick=addScreen;$('add-journey').onclick=addJourney;$('add-task').onclick=addTask;$('auto-tasks').onclick=generateTasks;$('import-task-board').onclick=()=>$('task-board-file').click();$('task-board-file').onchange=async e=>{await importTaskBoard(e.target.files[0]);e.target.value=''};$('task-search').oninput=()=>{gather();renderTasks()};$('task-filter').onchange=()=>{gather();renderTasks()};$('add-ref').onclick=addRef;$('audit').onclick=audit;$('audit-ai').onclick=aiAudit;$('approved').onchange=markDirty;$('do-import').onclick=importJSON;$('import-file-tab').onclick=()=>{$('import-text').hidden=true;$('import-file').hidden=false};$('import-text-tab').onclick=()=>{$('import-file').hidden=true;$('import-text').hidden=false};for(const t of document.querySelectorAll('.tab'))t.onclick=()=>{gather();switchTab(t.dataset.tab)};for(const x of document.querySelectorAll('[data-field]'))x.addEventListener('input',markDirty);$('req-search').oninput=()=>{gather();renderReqs()};$('category-filter').onchange=$('policy-filter').onchange=()=>{gather();renderReqs()};$('file').onchange=e=>upload(e.target.files);$('drop').onclick=()=>$('file').click();$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag')};$('drop').ondragleave=()=>$('drop').classList.remove('drag');$('drop').ondrop=e=>{e.preventDefault();e.stopPropagation();$('drop').classList.remove('drag');void upload(e.dataTransfer.files)};window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})}
+function bind(){ $('new').onclick=$('empty-new').onclick=create;$('import-launch').onclick=$('empty-import').onclick=$('open-json').onclick=importDialog;$('template').onclick=downloadTemplate17;$('template-modal').onclick=template;$('extraction-kit').onclick=async()=>{try{const kit=await api('/api/extraction-kit');const blob=new Blob([JSON.stringify(kit,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Intent_Workbench_AI_Extraction_Kit_v0.9.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('بسته مدل شامل قالب و بانک مهارت و نقش دانلود شد')}catch(e){toast(e.message)}};$('save').onclick=save;$('export').onclick=$('export-bottom').onclick=downloadContract;$('json-export').onclick=downloadJSON;$('add-req').onclick=addReq;$('add-screen').onclick=addScreen;$('add-journey').onclick=addJourney;$('add-task').onclick=addTask;$('auto-tasks').onclick=generateTasks;$('import-task-board').onclick=()=>$('task-board-file').click();$('task-board-file').onchange=async e=>{await importTaskBoard(e.target.files[0]);e.target.value=''};$('task-search').oninput=()=>{gather();renderTasks()};$('task-filter').onchange=()=>{gather();renderTasks()};$('add-ref').onclick=addRef;$('audit').onclick=audit;$('audit-ai').onclick=aiAudit;$('approved').onchange=markDirty;$('do-import').onclick=importJSON;$('import-file-tab').onclick=()=>{$('import-text').hidden=true;$('import-file').hidden=false};$('import-text-tab').onclick=()=>{$('import-file').hidden=true;$('import-text').hidden=false};for(const t of document.querySelectorAll('.tab'))t.onclick=()=>{gather();switchTab(t.dataset.tab)};for(const x of document.querySelectorAll('[data-field]'))x.addEventListener('input',markDirty);$('req-search').oninput=()=>{gather();renderReqs()};$('category-filter').onchange=$('policy-filter').onchange=()=>{gather();renderReqs()};$('file').onchange=e=>upload(e.target.files);$('drop').onclick=()=>$('file').click();$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag')};$('drop').ondragleave=()=>$('drop').classList.remove('drag');$('drop').ondrop=e=>{e.preventDefault();e.stopPropagation();$('drop').classList.remove('drag');void upload(e.dataTransfer.files)};window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})}
 (function(){for(const [k,v] of Object.entries(categories))$('category-filter').insertAdjacentHTML('beforeend',`<option value="${k}">${v}</option>`);bind();loadProjects().catch(e=>toast(e.message))})();

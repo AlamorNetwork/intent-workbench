@@ -1,32 +1,67 @@
 {
   "schema_version": "1.7",
   "project": {
-    "title": "Verification Project"
+    "title": "Local reading list",
+    "summary": "A small browser app for saving article titles and revisiting a personal reading list on the same device.",
+    "audience": "A reader maintaining a personal list.",
+    "goals": [
+      "Add, revisit and remove reading entries.",
+      "Keep saved entries available after reload."
+    ],
+    "non_goals": [
+      "Accounts or cross-device synchronization."
+    ],
+    "constraints": [
+      "Keep data on the device."
+    ]
   },
   "requirements": [
     {
       "id": "REQ-001",
-      "title": "Linked requirement",
-      "acceptance": "Visible result"
+      "title": "Add and retain an entry",
+      "text": "Save an article title in the local reading list.",
+      "category": "functional",
+      "policy": "approval",
+      "source": "document",
+      "acceptance": "Enter a title and select Add. The entry appears once and remains after reloading the page.",
+      "reference_ids": [
+        "REF-001"
+      ]
     },
     {
       "id": "REQ-002",
-      "title": "Unverified requirement"
+      "title": "Remove an entry",
+      "text": "Allow the reader to remove a saved entry.",
+      "category": "functional",
+      "policy": "approval",
+      "source": "document",
+      "acceptance": "Remove a saved entry. It no longer appears after the page is reloaded.",
+      "dependencies": [
+        "REQ-001"
+      ]
     }
   ],
   "screens": [
     {
       "id": "UI-001",
-      "name": "Test screen",
+      "name": "Reading list",
+      "purpose": "Add and manage article titles.",
+      "layout": "An entry form followed by the list of saved titles.",
+      "components": "Title field, Add button and a Remove button per entry.",
+      "acceptance": "The form can be submitted by keyboard and the new title appears in the list.",
       "related_requirements": [
-        "REQ-001"
+        "REQ-001",
+        "REQ-002"
       ]
     }
   ],
   "references": [
     {
       "id": "REF-001",
-      "url": "https://example.test/image",
+      "name": "Reading list structure described in the brief",
+      "mode": "inspiration",
+      "availability": "mentioned_only",
+      "notes": "Display saved titles as a single readable list.",
       "related_requirements": [
         "REQ-001"
       ]
@@ -35,33 +70,43 @@
   "journeys": [
     {
       "id": "UAT-001",
-      "name": "Smoke test",
+      "name": "Save and remove an article",
+      "preconditions": "Open the app with an empty list.",
+      "steps": "Add an article title. Reload the page. Remove the entry and reload again.",
+      "expected": "The entry survives the first reload and is absent after removal.",
+      "status": "not_run",
       "related_requirements": [
-        "REQ-001"
+        "REQ-001",
+        "REQ-002"
       ]
     }
   ],
   "tasks": [
     {
       "id": "TASK-001",
-      "title": "Test task",
+      "title": "Implement the reading list",
+      "description": "Implement local add, reload and removal behavior.",
+      "status": "todo",
       "requirement_ids": [
-        "REQ-001"
-      ]
+        "REQ-001",
+        "REQ-002"
+      ],
+      "acceptance": "Run UAT-001 and record the observed result separately."
     }
   ],
   "decisions": [
     {
       "id": "DEC-001",
-      "title": "Compare storage choices",
+      "title": "Compare browser storage options",
       "state": "proposed",
       "requirement_ids": [
         "REQ-001"
-      ]
+      ],
+      "rationale": "Choose a storage mechanism after checking the required browser support."
     }
   ],
   "review_policy": {
-    "focus": "Review the draft",
+    "focus": "Verify local data storage and keyboard use.",
     "weights": {
       "Traceability": 80
     }
@@ -95,33 +140,20 @@
         ]
       }
     ],
-    "knowledge_packs": [
-      {
-        "id": "core",
-        "version": "1"
-      }
-    ]
+    "knowledge_packs": []
   },
-  "artifacts": [
-    {
-      "id": "ART-001",
-      "kind": "engineering",
-      "version": "1",
-      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-      "path": "engineering/CONTRACT.json"
-    }
-  ],
+  "artifacts": [],
   "capabilities": [
     {
       "id": "CAP-001",
-      "state": "unknown",
-      "description": "Offline cache"
+      "state": "required",
+      "description": "Persistence after reload is required and has not been verified."
     }
   ],
   "questions": [
     {
       "id": "Q-001",
-      "text": "Which browser?",
+      "text": "Which browsers and versions should the app support?",
       "requirement_ids": [
         "REQ-001"
       ]
@@ -145,6 +177,50 @@
         "count": 0,
         "flag": false
       }
+    }
+  },
+  "bank": {
+    "skills": [
+      {
+        "id": "project-intent",
+        "name": "Project Intent",
+        "category": "product",
+        "description": "Read approved project intent before implementation",
+        "content": "Read PROJECT_INTENT.md, REQUIREMENTS.md, ACCEPTANCE_TESTS.md and relevant references. Report deviations with requirement IDs."
+      },
+      {
+        "id": "user-journey-qa",
+        "name": "User Journey QA",
+        "category": "testing",
+        "description": "Validate end-to-end user acceptance journeys",
+        "content": "Read USER_JOURNEYS.md; test actual preconditions, actions and expected outcomes. Never infer device success from compilation."
+      },
+      {
+        "id": "requirement-traceability",
+        "name": "Requirement Traceability",
+        "category": "quality",
+        "description": "Map each approved requirement to implementation areas and verification evidence",
+        "content": "List requirement IDs from the canonical source. For each, record the implementing location, linked test or acceptance evidence, and current PASS/PARTIAL/FAIL/UNVERIFIED status. Flag requirements without coverage and evidence without a requirement. Update the map only from verified inspection."
+      }
+    ],
+    "roles": [
+      {
+        "id": "frontend-engineer",
+        "name": "Frontend Engineer",
+        "category": "frontend",
+        "description": "Implement user-facing interfaces",
+        "source": "curated-starter"
+      },
+      {
+        "id": "qa-engineer",
+        "name": "QA Engineer",
+        "category": "quality",
+        "description": "Design evidence-backed acceptance and regression tests",
+        "source": "curated-starter"
+      }
+    ],
+    "documents": {
+      "AGENT_HANDOFF.md": "Read the local-data constraint and review UAT-001 before implementation."
     }
   }
 }

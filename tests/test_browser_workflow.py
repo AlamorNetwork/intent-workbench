@@ -35,7 +35,8 @@ class BrowserWorkflow(HTTPTestCase):
             page.click('#import-launch')
             page.click('#copy-extraction')
             expect(page.locator('#toast')).to_contain_text('کپی')
-            self.assertIn('schema_version 1.6',page.evaluate('navigator.clipboard.readText()'))
+            expected_prompt=self.request('/api/extraction-kit?schema_version=1.7')['instructions']
+            self.assertEqual(expected_prompt,page.evaluate('navigator.clipboard.readText()').replace('\r\n','\n'))
             page.click('#import-text-tab')
             invalid = dict(self.fixture,requirements=self.fixture['requirements'] * 2)
             page.fill('#import-text',json.dumps(invalid))
@@ -217,6 +218,21 @@ class BrowserWorkflow(HTTPTestCase):
             existing = base_folder/'existing-project'
             existing.mkdir()
             (existing/'README.md').write_text('# Existing Web Project\n\nCurrent project documentation.','utf-8')
+            (existing/'REQUIREMENTS.md').write_text(
+                '# Requirements\n\n'+('Background paragraph.\n'*320)+'\n'
+                '| ID | Requirement | Acceptance |\n| --- | --- | --- |\n'
+                '| REQ-002 | Retain saved text | Text is still present after reload. |\n'
+                '| REQ-002 | Duplicate | Alternate criterion |\n'
+                '| AC-001 | An acceptance record | Must not become a requirement |\n\n'
+                '| ID | Requirement | Status | Evidence |\n| --- | --- | --- | --- |\n'
+                '| FR-010 | Show an empty state | VERIFIED | Fixture report |\n'
+                '| FR-011 | Update an entry | VERIFIED | Fixture report |\n\n'
+                '```md\n| ID | Requirement | Acceptance |\n| --- | --- | --- |\n'
+                '| REQ-999 | Fenced example | Ignored |\n```\n','utf-8')
+            (existing/'ACCEPTANCE_TESTS.md').write_text(
+                '# Acceptance\n\n## FR-011 — Update an entry\n\n'
+                '- **Acceptance:** The updated entry is visible after save.\n'
+                '- **Verification:** Not run.\n','utf-8')
             (existing/'package.json').write_text('{"name":"existing-web-project"}','utf-8')
             (existing/'.env').write_text('PRIVATE_LOCAL_FIXTURE=excluded','utf-8')
             (existing/'src').mkdir()
@@ -232,6 +248,11 @@ class BrowserWorkflow(HTTPTestCase):
                 f'## REF-001: Sample\n\n- Image file: `references/images/{asset}`\n','utf-8')
             data = dict(self.fixture, project={'title':'Existing Workbench Contract'})
             (package/'PROJECT_CONTEXT.json').write_text(json.dumps(data),'utf-8')
+            latest = base_folder/'latest-contract'
+            latest.mkdir()
+            latest_data={**data,'schema_version':'1.7','project':{
+                'title':'Latest Workbench Contract','summary':'An authored portable contract'}}
+            (latest/'Workspace_Intent_1.7.json').write_text(json.dumps(latest_data),'utf-8')
 
             browser = browser_api.chromium.launch(channel=os.getenv('IW_BROWSER_CHANNEL') or None)
             page = browser.new_page()
@@ -242,6 +263,8 @@ class BrowserWorkflow(HTTPTestCase):
             page.locator('#folder-import-files').set_input_files(str(existing))
             expect(page.locator('#folder-import-preview')).to_contain_text('README.md')
             expect(page.locator('#folder-import-preview')).not_to_contain_text('.env')
+            expect(page.locator('#folder-import-preview')).to_contain_text('Current project documentation.')
+            expect(page.locator('#folder-import-preview')).to_contain_text('معیار پذیرش 1 نیازمندی')
             self.assertEqual([],self.request('/api/projects'))
             page.press('#folder-import-dialog','Escape')
             self.assertEqual([],self.request('/api/projects'))
@@ -254,7 +277,15 @@ class BrowserWorkflow(HTTPTestCase):
             path='/api/projects/'+project['id']
             draft=self.request(path)
             self.assertEqual('draft',draft['status'])
-            self.assertEqual([],draft['requirements'])
+            self.assertEqual('Current project documentation.',draft['summary'])
+            self.assertEqual(['REQ-002','FR-010','FR-011'],[row['id'] for row in draft['requirements']])
+            self.assertEqual('Text is still present after reload.',draft['requirements'][0]['acceptance'])
+            self.assertTrue(draft['requirements'][0]['source_note'].startswith('REQUIREMENTS.md:'))
+            self.assertEqual('',draft['requirements'][1]['acceptance'])
+            self.assertEqual('The updated entry is visible after save.',draft['requirements'][2]['acceptance'])
+            self.assertIn('ACCEPTANCE_TESTS.md:',draft['requirements'][2]['source_note'])
+            blockers=[issue['code'] for issue in self.request(path+'/audit')['issues'] if issue['severity']=='blocker']
+            self.assertEqual(['MISSING_ACCEPTANCE'],blockers)
             self.assertIn('Current project documentation.',draft['notes'])
             self.assertIn('package.json',draft['technical'])
             self.assertNotIn('PRIVATE_LOCAL_FIXTURE',json.dumps(draft))
@@ -268,7 +299,8 @@ class BrowserWorkflow(HTTPTestCase):
             page.click('#do-import')
             expect(page.locator('#import-dialog')).to_be_hidden()
             self.assertEqual(2,self.request(path)['version'])
-            self.assertEqual('Follow-up requirement',self.request(path)['requirements'][0]['title'])
+            self.assertEqual('Follow-up requirement',next(row['title'] for row in self.request(path)['requirements']
+                                                         if row['id']=='REQ-001'))
 
             page.click('#import-folder')
             page.locator('#folder-import-files').set_input_files(str(package))
@@ -281,6 +313,13 @@ class BrowserWorkflow(HTTPTestCase):
             self.assertEqual(len(self.fixture['requirements']),len(contract['requirements']))
             filename=contract['references'][0]['filename']
             self.assertEqual(IMAGE,self.request(target+'/images/'+filename))
+            page.click('#import-folder')
+            page.locator('#folder-import-files').set_input_files(str(latest))
+            expect(page.locator('#folder-import-preview')).to_contain_text('Workspace_Intent_1.7.json')
+            page.click('#folder-import-apply')
+            expect(page.locator('#heading')).to_have_text('Latest Workbench Contract')
+            restored=next(p for p in self.request('/api/projects') if p['title']=='Latest Workbench Contract')
+            self.assertEqual('1.7',self.request('/api/projects/'+restored['id']+'/json')['schema_version'])
             browser.close()
 
     def test_home_actions_open_all_projects_and_live_tools(self):

@@ -44,9 +44,21 @@ class Schema17Tests(HTTPTestCase):
         self.assertEqual('1.6',legacy['schema_version'])
         self.assertEqual(self.request(kit['schema_endpoint']),kit['schema'])
         self.assertEqual(self.request('/api/template?schema_version=1.7'),kit['template'])
+        self.assertEqual(self.request('/api/example/1.7'),kit['example'])
+        self.assertEqual({'skills':60,'roles':200},kit['bank_limits'])
+        self.assertEqual('1.7.2',kit['kit_version'])
+        self.assertEqual([],self.request('/api/import/preview',kit['example'])['errors'])
+        sample=self.create(kit['example'])
+        self.assertTrue(self.request('/api/projects/'+sample['id']+'/audit')['ready_for_approval'])
         new_skills={'context-integrity-review','offline-source-review'}
         self.assertTrue(new_skills.isdisjoint(skill['id'] for skill in legacy['available_skills']))
-        self.assertEqual(self.request('/api/bank/catalog')['skills'],kit['available_skills'])
+        catalog=self.request('/api/bank/catalog')
+        self.assertEqual(catalog['skills'],kit['available_skills'])
+        self.assertEqual(catalog['roles'],kit['available_roles'])
+        self.assertGreater(len(kit['available_roles']),len(legacy['available_roles']))
+        for key in ('skills','roles'):
+            ids=[item['id'] for item in kit['available_'+key]]
+            self.assertEqual(len(ids),len(set(ids)))
         features={row['id']:row for row in kit['available_capabilities']}
         self.assertIn('Real-model',features['CAP-079']['description'])
         self.assertIn('lexical',features['CAP-090']['description'])
@@ -55,7 +67,8 @@ class Schema17Tests(HTTPTestCase):
         for target in kit['handoff_profiles'].values():
             self.assertEqual({'unknown'},set(target['capabilities'].values()))
         contract={**kit['template'],'capabilities':kit['available_capabilities'],
-                  'bank':{**kit['template']['bank'],'skills':kit['available_skills']}}
+                  'bank':{**kit['template']['bank'],'skills':kit['available_skills'],
+                          'roles':kit['available_roles']}}
         self.assertEqual([],self.request('/api/import/preview',contract)['errors'])
 
     def test_blank_template_and_real_http_round_trip(self):
@@ -186,11 +199,16 @@ class Schema17Tests(HTTPTestCase):
             page.on('dialog',lambda dialog:dialog.accept())
             page.goto(self.origin)
             page.locator('#import-launch').press('Enter')
-            for control in ('#template-v17','#extraction-kit-v17'):
+            for control, endpoint in (
+                ('#template-v17','/api/template?schema_version=1.7'),
+                ('#extraction-kit-v17','/api/extraction-kit?schema_version=1.7'),
+                ('#example-v17','/api/example/1.7'),
+                ('#schema-v17','/api/schema/1.7'),
+            ):
                 with page.expect_download() as downloaded:
                     page.locator(control).press('Enter')
                 self.assertTrue(downloaded.value.suggested_filename.endswith('-1.7.json'))
-                self.assertEqual('1.7',json.loads(downloaded.value.path().read_bytes())['schema_version'])
+                self.assertEqual(self.request(endpoint),json.loads(downloaded.value.path().read_bytes()))
             page.locator('#import-dialog').press('Escape')
             page.locator('[data-pid]').first.click()
             page.locator('[data-tab="review"]').click()

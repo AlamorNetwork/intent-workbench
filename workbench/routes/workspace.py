@@ -3,14 +3,15 @@
 import json
 from urllib.parse import parse_qs, urlparse
 
-from ..bank import CONTRACT_REVIEW_SKILLS, DEFAULT_SKILLS, role_items
+from ..bank import EDITABLE_DOCS, role_items, skill_items
 from ..extraction_catalog import KIT_VERSION, capability_rows
 from ..handoff_profiles import TARGETS, profile
 from ..portable_schema import VERSION, specification
 from ..settings import ROOT, STATIC, STATIC_FILES
 
 def get_bank_catalog(request, _match):
-    return request.send(200,{'roles':role_items(),'skills':DEFAULT_SKILLS+CONTRACT_REVIEW_SKILLS,'catalog_note':'Curated starter roles; import an external catalog separately for the full 200-agent collection. No external downloads or scripts are executed.'})
+    return request.send(200,{'roles':role_items(),'skills':skill_items(),
+        'catalog_note':'Bundled advisory roles and skill instructions. Select the entries relevant to the project.'})
 
 
 def get_bank_playbook(request, _match):
@@ -30,6 +31,14 @@ def _template(version):
     return json.loads((ROOT/paths[version]).read_text('utf-8'))
 
 
+def _example():
+    return json.loads((ROOT/'docs'/'schema-1.7-example.json').read_text('utf-8'))
+
+
+def get_example(request, _match):
+    return request.send(200,_example())
+
+
 def get_extraction_kit(request, _match):
     version=parse_qs(urlparse(request.path).query).get('schema_version',['1.6'])[0]
     return request.send(200,extraction_kit(version))
@@ -38,10 +47,10 @@ def get_extraction_kit(request, _match):
 def extraction_kit(version):
     template=_template(version)
     name='AI_EXTRACTION_PROMPT_1.7.md' if version==VERSION else 'AI_EXTRACTION_PROMPT.md'
-    skills=DEFAULT_SKILLS+CONTRACT_REVIEW_SKILLS if version==VERSION else DEFAULT_SKILLS
+    legacy=version!=VERSION
     kit={'schema_version':version,'template':template,
-        'available_skills':[{k:v for k,v in x.items() if k in ('id','name','category','description','content')} for x in skills],
-        'available_roles':role_items(),
+        'available_skills':skill_items(legacy=legacy),
+        'available_roles':role_items(legacy=legacy),
         'instructions':(ROOT/name).read_text('utf-8'),
         'important':'Only select relevant entries, do not invent identifiers or treat recommendations as user approvals. Complete screens and journeys where evidence supports them.'}
     if version==VERSION:
@@ -50,6 +59,10 @@ def extraction_kit(version):
             'kit_version':KIT_VERSION,
             'schema_endpoint':f'/api/schema/{VERSION}',
             'schema':schema,
+            'example':_example(),
+            'bank_documents':sorted(EDITABLE_DOCS),
+            'bank_limits':{name:schema['$defs']['bank']['properties'][name]['maxItems']
+                           for name in ('skills','roles')},
             'available_capabilities':capability_rows(),
             'handoff_profiles':{name:profile(name) for name in TARGETS},
             'authored_handoff_preferences':schema['$defs']['handoff_preferences']['properties']['profile']['enum'],
@@ -76,6 +89,7 @@ GET = (
     ('/api/template', get_template),
     ('/api/extraction-kit', get_extraction_kit),
     ('/api/schema/1[.]7', get_portable_schema),
+    ('/api/example/1[.]7', get_example),
 )
 
 POST = (

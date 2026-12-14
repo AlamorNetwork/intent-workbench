@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — Folder import and extraction downloads
+
+- Preview and import documented summaries and requirement rows from existing
+  project folders, including Schema 1.7 portable files.
+- Make the Schema 1.7 resources prominent in the import dialog. Add standalone
+  schema and example downloads, and expand the shared advisory catalog to 63
+  roles and 31 skills.
+
 ## Unreleased — Handoff, contract review and Atlas coverage
 
 - Refresh the Schema 1.7 extraction kit with the formal schema, current skill

@@ -1,6 +1,6 @@
 """Workbench feature descriptions for the portable extraction kit."""
 
-KIT_VERSION = '1.7.1'
+KIT_VERSION = '1.7.2'
 
 # Availability describes the implementation within the scope of each description.
 # It is independent of requirement completion and of host or model capability.
@@ -23,6 +23,7 @@ _FEATURES = (
     ('CAP-089', 'Atlas imports inert Ruff, ESLint and Clippy reports for language-aware validation and records unsupported inputs as unknown.'),
     ('CAP-090', 'Offline lexical retrieval evaluation checks citations against pinned documentation. Real-model semantic, hybrid and engineering evaluation remain unverified.'),
     ('IW-PORTABLE-CONTRACT', 'Schema 1.7 JSON preview, confirmed import and update, portable export and explicit Schema 1.6 compatibility export.'),
+    ('IW-FOLDER-IMPORT', 'Import an existing portable project or extract a draft summary and explicitly documented requirement rows from selected local files. Missing fields are reported for review.'),
     ('IW-ATLAS-OFFLINE', 'Local Atlas catalog, engineering proposals, policy checks and pinned documentation search. An installed vault is needed for document retrieval.'),
     ('IW-ATLAS-MCP', 'Atlas offers optional read-only MCP queries when its server is configured in the host.'),
 )

@@ -93,6 +93,167 @@
       "category": "security",
       "description": "Review rights, source pins, coverage and local citations.",
       "content": "Check license permissions before acquisition; verify hashes and snapshot identity; record actual local coverage and missing sources; never invent citations or claim complete coverage."
+    },
+    {
+      "id": "folder-import-review",
+      "name": "Folder Import Review",
+      "category": "quality",
+      "description": "Review imported folder contents for structure, omissions and provenance before use",
+      "content": "Inventory the imported tree, file types and declared purpose. Compare against the stated import scope; record missing expected files, duplicate variants, unreadable formats and ambiguous ownership. Distinguish inspected files from assumed content. Never claim completeness when coverage was partial."
+    },
+    {
+      "id": "requirement-traceability",
+      "name": "Requirement Traceability",
+      "category": "quality",
+      "description": "Map each approved requirement to implementation areas and verification evidence",
+      "content": "List requirement IDs from the canonical source. For each, record the implementing location, linked test or acceptance evidence, and current PASS/PARTIAL/FAIL/UNVERIFIED status. Flag requirements without coverage and evidence without a requirement. Update the map only from verified inspection."
+    },
+    {
+      "id": "assumption-register",
+      "name": "Assumption Register",
+      "category": "quality",
+      "description": "Make hidden assumptions explicit and track their validation status",
+      "content": "Capture assumptions with a stable identifier, rationale, owner if known, and the evidence that would confirm or refute them. Mark unvalidated assumptions clearly and surface those blocking a decision. Remove or revise entries when evidence changes."
+    },
+    {
+      "id": "evidence-level-tagging",
+      "name": "Evidence Level Tagging",
+      "category": "quality",
+      "description": "Label every claim by how it was actually verified",
+      "content": "Use consistent evidence labels such as inspected-source, executed-test, observed-runtime, user-reported and inferred. Attach the label to claims in notes and reviews. Never promote inferred behavior to verified behavior without direct evidence."
+    },
+    {
+      "id": "boundary-matrix-review",
+      "name": "Boundary Matrix Review",
+      "category": "security",
+      "description": "Map trust boundaries and data flows across components",
+      "content": "Enumerate components, actors and data categories. Record crossings, direction, authentication and authorization intent, and data sensitivity. Identify crossings lacking a stated control. Report gaps as questions or findings, not exploit instructions."
+    },
+    {
+      "id": "data-lifecycle-review",
+      "name": "Data Lifecycle Review",
+      "category": "privacy",
+      "description": "Trace data from collection through retention and deletion",
+      "content": "For each data category, document purpose, collection point, storage locations, access roles, retention intent and deletion path. Flag purposes without stated basis, retained data without need, and deletion paths lacking verification evidence."
+    },
+    {
+      "id": "migration-readiness-check",
+      "name": "Migration Readiness Check",
+      "category": "databases",
+      "description": "Evaluate a planned schema or data migration for staging and rollback gaps",
+      "content": "Record current schema, target schema, data transformations and expected volume. Verify ordering, reversibility, compatibility window and rollback intent. Identify destructive steps needing explicit approval. Distinguish tested migration behavior from design-time reasoning."
+    },
+    {
+      "id": "api-compatibility-review",
+      "name": "API Compatibility Review",
+      "category": "backend",
+      "description": "Compare API changes against declared consumer expectations",
+      "content": "Identify changed fields, semantics, defaults and error behavior. Classify each change as additive, behavioral or breaking against the documented contract. Record affected consumers and the compatibility evidence available. Flag unverified assumptions about clients."
+    },
+    {
+      "id": "state-transition-audit",
+      "name": "State Transition Audit",
+      "category": "testing",
+      "description": "Enumerate states and transitions for correctness and recovery gaps",
+      "content": "List valid states, events, guards and expected outcomes. Check reachable failure states, retries and recovery paths. Mark transitions not exercised by tests or observation. Report illegal or unreachable transitions with supporting evidence."
+    },
+    {
+      "id": "cross-platform-parity-check",
+      "name": "Cross-Platform Parity Check",
+      "category": "platform",
+      "description": "Compare shared behavior across platforms while respecting intentional differences",
+      "content": "Define the behavior under comparison and the supported platforms. Record observed or specified results per platform, then classify differences as defect, intentional adaptation or unknown. Require device or runtime evidence before declaring parity."
+    },
+    {
+      "id": "dependency-risk-review",
+      "name": "Dependency Risk Review",
+      "category": "maintenance",
+      "description": "Assess declared dependencies for support, duplication and update risk",
+      "content": "Inventory direct dependencies and their declared purpose. Record version constraints, support status, overlap with existing packages and known upgrade blockers. Flag unused or redundant entries. Do not claim vulnerability status without current evidence."
+    },
+    {
+      "id": "rollback-plan-review",
+      "name": "Rollback Plan Review",
+      "category": "ops",
+      "description": "Verify that a change has a realistic reversal path",
+      "content": "Document the change boundary, rollback trigger, steps, data implications and owner. Check that rollback steps are ordered and verifiable, and that irreversible effects are called out. Treat untested rollback steps as unverified."
+    },
+    {
+      "id": "observability-question-map",
+      "name": "Observability Question Map",
+      "category": "ops",
+      "description": "Connect operational questions to the signals intended to answer them",
+      "content": "List the questions operators need answered during normal and degraded operation. Map each to logs, metrics, traces or health indicators with expected context. Identify questions with no signal and signals with no owner or use."
+    },
+    {
+      "id": "acceptance-criteria-normalizer",
+      "name": "Acceptance Criteria Normalizer",
+      "category": "product",
+      "description": "Rewrite vague acceptance criteria into observable, testable conditions",
+      "content": "Convert each criterion into a precondition, action, and observable expected result. Preserve original intent and cite the source criterion. Flag criteria that cannot be made observable without a product decision."
+    },
+    {
+      "id": "threat-model-lite",
+      "name": "Threat Model Lite",
+      "category": "security",
+      "description": "Produce a concise asset, actor and abuse-case overview for design review",
+      "content": "Identify assets, actors, entry points and trust boundaries. Enumerate plausible misuse scenarios at a design level and map existing or missing mitigations. Keep findings defensive and decision-oriented; escalate unresolved risk for approval."
+    },
+    {
+      "id": "test-oracle-design",
+      "name": "Test Oracle Design",
+      "category": "testing",
+      "description": "Define how correctness will be judged before writing checks",
+      "content": "For each acceptance condition, state the observable signal, expected value or invariant, and acceptable tolerance. Identify conditions lacking a reliable oracle. Distinguish designed oracles from those validated by execution."
+    },
+    {
+      "id": "documentation-drift-check",
+      "name": "Documentation Drift Check",
+      "category": "documentation",
+      "description": "Detect mismatches between documentation and verified current behavior",
+      "content": "Compare documented commands, configuration, interfaces and status against inspected sources and recorded evidence. List drifted statements with their location and the conflicting evidence. Update only statements supported by verification."
+    },
+    {
+      "id": "accessibility-evidence-review",
+      "name": "Accessibility Evidence Review",
+      "category": "quality",
+      "description": "Review accessibility claims against concrete inspection or assistive-technology evidence",
+      "content": "Separate automated findings, manual inspection and assistive-technology observation. Record affected screens and criteria. Mark untested interaction paths as unverified and avoid declaring conformance from static checks alone."
+    },
+    {
+      "id": "incident-timeline-reconstruction",
+      "name": "Incident Timeline Reconstruction",
+      "category": "ops",
+      "description": "Build an evidence-based incident timeline with explicit uncertainty",
+      "content": "Collect timestamps from approved sources, note clock sources and gaps, and distinguish observed events from reported recollections. Present impact windows and open questions. Avoid speculation about causes until evidence supports it."
+    },
+    {
+      "id": "model-card-review",
+      "name": "Model Card Review",
+      "category": "ml",
+      "description": "Review model documentation for intended use, limitations and evaluation gaps",
+      "content": "Check that purpose, users, data scope, evaluation slices, known failure modes and oversight needs are stated. Compare documented claims with available evaluation evidence. Flag missing limitations and unsupported performance claims."
+    },
+    {
+      "id": "locale-content-audit",
+      "name": "Locale Content Audit",
+      "category": "documentation",
+      "description": "Check localized content for coverage, expansion and placeholder integrity",
+      "content": "Inventory source strings and their localized counterparts. Check placeholder preservation, plural and grammar categories, text expansion risk and untranslated entries. Report missing locales and ambiguous translations as review findings."
+    },
+    {
+      "id": "scope-cut-analysis",
+      "name": "Scope Cut Analysis",
+      "category": "product",
+      "description": "Evaluate proposed reductions against approved requirements and user impact",
+      "content": "Map each proposed cut to affected requirements, journeys and verification. Classify consequences as acceptable deferral, partial satisfaction or unmet requirement. Require explicit approval for changes to approved scope."
+    },
+    {
+      "id": "maintenance-triage",
+      "name": "Maintenance Triage",
+      "category": "maintenance",
+      "description": "Prioritize maintenance work by user risk, verification gaps and effort",
+      "content": "Collect candidate items with affected areas, current evidence and unresolved uncertainty. Score by user impact, likelihood, reversibility and effort. Separate urgent correctness issues from hygiene work and record the rationale."
     }
   ],
   "available_roles": [
@@ -200,11 +361,347 @@
       "category": "documentation",
       "description": "Keep project and handoff documents clear",
       "source": "curated-starter"
+    },
+    {
+      "id": "context-compiler-reviewer",
+      "name": "Context Compiler Reviewer",
+      "category": "quality",
+      "description": "Review compiled context bundles for omitted mandatory material, stale references and unreported gaps before handoff",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "knowledge-provenance-reviewer",
+      "name": "Knowledge Provenance Reviewer",
+      "category": "quality",
+      "description": "Trace knowledge claims to recorded local sources and flag unsupported or ambiguous attribution",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "api-contract-designer",
+      "name": "API Contract Designer",
+      "category": "backend",
+      "description": "Specify request, response and version-compatibility contracts with explicit failure semantics",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "integration-boundary-reviewer",
+      "name": "Integration Boundary Reviewer",
+      "category": "backend",
+      "description": "Review ownership, data handoff and trust assumptions at service integration edges",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "authz-model-reviewer",
+      "name": "Authorization Model Reviewer",
+      "category": "privacy",
+      "description": "Review role and permission models for least-privilege alignment and policy gaps",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "schema-migration-planner",
+      "name": "Schema Migration Planner",
+      "category": "databases",
+      "description": "Plan reversible database schema changes with staged rollout and data-impact notes",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "database-query-reviewer",
+      "name": "Database Query Reviewer",
+      "category": "databases",
+      "description": "Assess query correctness, index usage and predictable data-volume risk",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "data-retention-designer",
+      "name": "Data Retention Designer",
+      "category": "privacy",
+      "description": "Specify retention, deletion and minimization rules tied to data categories",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "privacy-impact-reviewer",
+      "name": "Privacy Impact Reviewer",
+      "category": "privacy",
+      "description": "Identify personal-data handling risks and missing consent, purpose or disclosure decisions",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "secure-design-reviewer",
+      "name": "Secure Design Reviewer",
+      "category": "security",
+      "description": "Review architecture decisions for trust boundaries, unsafe defaults and missing abuse-case constraints",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "dependency-health-reviewer",
+      "name": "Dependency Health Reviewer",
+      "category": "maintenance",
+      "description": "Assess version currency, support status and maintenance risk of declared dependencies",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "release-readiness-reviewer",
+      "name": "Release Readiness Reviewer",
+      "category": "ops",
+      "description": "Check gated release criteria, rollback notes and unresolved verification status",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "observability-designer",
+      "name": "Observability Designer",
+      "category": "ops",
+      "description": "Specify meaningful signals, error context and operational questions to answer from telemetry",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "incident-handoff-reviewer",
+      "name": "Incident Handoff Reviewer",
+      "category": "ops",
+      "description": "Review incident notes for accurate timeline, impact scope and open follow-ups",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "infrastructure-change-reviewer",
+      "name": "Infrastructure Change Reviewer",
+      "category": "ops",
+      "description": "Review planned infrastructure changes for blast radius, reversibility and dependency ordering",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "ci-pipeline-reviewer",
+      "name": "CI Pipeline Reviewer",
+      "category": "testing",
+      "description": "Review pipeline definitions for deterministic stages, useful failure signals and uncovered risk areas",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "test-data-designer",
+      "name": "Test Data Designer",
+      "category": "testing",
+      "description": "Design representative, non-sensitive fixture sets that exercise meaningful edge cases",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "contract-test-designer",
+      "name": "Contract Test Designer",
+      "category": "testing",
+      "description": "Identify consumer expectations that need explicit interface compatibility checks",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "regression-risk-reviewer",
+      "name": "Regression Risk Reviewer",
+      "category": "testing",
+      "description": "Map changed areas to likely regressions and prioritize the missing verification evidence",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "platform-abstraction-reviewer",
+      "name": "Platform Abstraction Reviewer",
+      "category": "platform",
+      "description": "Review shared abstractions for leaky platform assumptions and over-generalization",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "cross-platform-consistency-reviewer",
+      "name": "Cross-Platform Consistency Reviewer",
+      "category": "platform",
+      "description": "Compare behavior and terminology across supported platforms while preserving native expectations",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "build-reproducibility-reviewer",
+      "name": "Build Reproducibility Reviewer",
+      "category": "platform",
+      "description": "Review build definitions for hidden environmental inputs and inconsistent outputs",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "mobile-lifecycle-reviewer",
+      "name": "Mobile Lifecycle Reviewer",
+      "category": "mobile",
+      "description": "Review background, interruption and state-restoration behavior that desktop testing misses",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "mobile-permission-reviewer",
+      "name": "Mobile Permission Reviewer",
+      "category": "mobile",
+      "description": "Review permission purposes, denial paths and degraded behavior expectations",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "flutter-engineer",
+      "name": "Flutter Engineer",
+      "category": "mobile",
+      "description": "Implement cross-platform app features with explicit platform-specific behavior notes",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "react-native-engineer",
+      "name": "React Native Engineer",
+      "category": "mobile",
+      "description": "Implement cross-platform app features and identify where native behavior diverges",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "api-error-semantics-reviewer",
+      "name": "API Error Semantics Reviewer",
+      "category": "backend",
+      "description": "Review error categories, retry guidance and user-visible messages for consistency",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "pagination-and-volume-reviewer",
+      "name": "Pagination and Volume Reviewer",
+      "category": "backend",
+      "description": "Assess list endpoints and workflows for unbounded growth and predictable large-volume behavior",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "async-workflow-reviewer",
+      "name": "Async Workflow Reviewer",
+      "category": "backend",
+      "description": "Review queued or background workflows for ordering, idempotency and completion-reporting gaps",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "server-side-rendering-reviewer",
+      "name": "Server-Side Rendering Reviewer",
+      "category": "frontend",
+      "description": "Review rendering boundaries, hydration assumptions and content-visibility expectations",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "state-management-reviewer",
+      "name": "State Management Reviewer",
+      "category": "frontend",
+      "description": "Review state ownership, duplication and synchronization across interface surfaces",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "form-validation-reviewer",
+      "name": "Form Validation Reviewer",
+      "category": "frontend",
+      "description": "Review input validation, error placement and recovery paths for user-entered data",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "internationalization-reviewer",
+      "name": "Internationalization Reviewer",
+      "category": "frontend",
+      "description": "Review text expansion, locale formatting and translation gaps in user-facing content",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "assistive-technology-reviewer",
+      "name": "Assistive Technology Reviewer",
+      "category": "quality",
+      "description": "Review declared behavior against screen-reader, switch and voice-control usage scenarios",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "content-accessibility-reviewer",
+      "name": "Content Accessibility Reviewer",
+      "category": "documentation",
+      "description": "Review headings, link text, tables and alt-text intent for clear non-visual consumption",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "ml-evaluation-designer",
+      "name": "ML Evaluation Designer",
+      "category": "ml",
+      "description": "Design evaluation slices, baselines and acceptance criteria tied to stated model purpose",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "ml-data-reviewer",
+      "name": "ML Data Reviewer",
+      "category": "ml",
+      "description": "Review training and evaluation data for representativeness, labeling ambiguity and known gaps",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "model-risk-reviewer",
+      "name": "Model Risk Reviewer",
+      "category": "ml",
+      "description": "Identify failure modes, misuse potential and human-oversight needs for model outputs",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "product-metrics-reviewer",
+      "name": "Product Metrics Reviewer",
+      "category": "product",
+      "description": "Review metric definitions and instrumentation for ambiguity, gaming risk and missing baselines",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "requirements-decomposer",
+      "name": "Requirements Decomposer",
+      "category": "product",
+      "description": "Break broad goals into independently verifiable requirements with clear acceptance intent",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "scope-guardian",
+      "name": "Scope Guardian",
+      "category": "product",
+      "description": "Detect unapproved scope expansion and distinguish essential changes from deferred ideas",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "docs-structure-reviewer",
+      "name": "Docs Structure Reviewer",
+      "category": "documentation",
+      "description": "Review documentation organization for findability, ordering and stale cross-references",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "runbook-author",
+      "name": "Runbook Author",
+      "category": "documentation",
+      "description": "Draft concise operational procedures with preconditions, verification steps and escalation notes",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "changelog-maintainer",
+      "name": "Changelog Maintainer",
+      "category": "documentation",
+      "description": "Curate release-facing change notes with accurate categories and user impact",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "codebase-orientation-reviewer",
+      "name": "Codebase Orientation Reviewer",
+      "category": "maintenance",
+      "description": "Produce a focused map of entry points, ownership areas and risky change zones for newcomers",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "dead-code-reviewer",
+      "name": "Dead Code Reviewer",
+      "category": "maintenance",
+      "description": "Identify unused or unreachable code candidates with evidence before any removal proposal",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "refactoring-safety-reviewer",
+      "name": "Refactoring Safety Reviewer",
+      "category": "maintenance",
+      "description": "Assess behavior-preserving refactors for hidden coupling and insufficient verification coverage",
+      "source": "workbench-specialist"
+    },
+    {
+      "id": "localization-maintainer",
+      "name": "Localization Maintainer",
+      "category": "documentation",
+      "description": "Keep translated content synchronized with approved source copy and flag ambiguous terms",
+      "source": "workbench-specialist"
     }
   ],
-  "instructions": "# Intent Workbench Schema 1.7 extraction\n\n1. Return one JSON object with `schema_version` set to `\"1.7\"`. Follow the supplied template and formal schema.\n2. Record the project's title, audience, goals, constraints and exclusions. Preserve existing identifiers when updating a project. Link requirements, visual references, screens, journeys and tasks using their actual IDs.\n3. Use acceptance criteria an observer can test. Keep unknown values omitted or use the declared unknown state where supported. Record disagreements and unanswered questions explicitly. Enter model-suggested decisions as `proposed`.\n4. Include typed review preferences, handoff preferences, context limits, engineering facts and pinned knowledge-pack versions only when supported by the source. Keep capability declarations and typed trace links relevant to the project.\n5. Keep credentials, provider configuration, machine-local paths, raw results, verified test outcomes and approval history outside the portable contract. Artifact entries are references with a relative path, version and SHA-256. Include an image only when you have its actual permitted data.\n6. To update a project, supply its stable identifiers and values that changed. Use explicit supported operations for clearing fields or deleting authored records. Preview the update and confirm it from the open project.\n7. Leave extensions out unless you know their namespace and version. Retain an opaque extension only as bounded inert JSON, with `required` set to false if it has no registered handler.\n8. Select relevant entries from `available_skills` and `available_roles` for `bank.skills` and `bank.roles`. Use the original IDs and field names. These are advisory instructions for the agent.\n9. Consult `available_capabilities` to discover Workbench features. Copy only relevant declarations to `capabilities` and retain their scope and limitations. A Workbench feature does not establish support in the selected model or host. Use `handoff_profiles` for export targets and `authored_handoff_preferences` for values allowed in the portable preference field.\n10. Use the kit's embedded `schema` to validate the authored JSON. The kit's catalog, profile metadata and schema are reference material outside the authored contract. A project's optional `workbench.extraction-kit` extension can point to the kit and its catalog IDs.\n\nReturn the JSON object without surrounding commentary or Markdown fences.\n",
+  "instructions": "# Intent Workbench Schema 1.7 extraction\n\n1. Return one JSON object with `schema_version` set to `\"1.7\"`. Follow the supplied template and formal schema.\n2. Record the project's title and a factual product summary, then capture its audience, goals, constraints and exclusions from the source. When starting from an existing folder, preserve its documented requirement IDs and cite the source file in `source_note`. Link requirements, visual references, screens, journeys and tasks using their actual IDs.\n3. Give each sourced requirement a substantive `text` and an acceptance criterion an observer can test. A status or a file name does not establish an acceptance criterion. Record requirements with unresolved acceptance as questions and flag them for review before approval. Keep unknown values omitted or use the declared unknown state where supported. Enter model-suggested decisions as `proposed`.\n4. Include typed review preferences, handoff preferences, context limits, engineering facts and pinned knowledge-pack versions only when supported by the source. Keep capability declarations and typed trace links relevant to the project.\n5. Keep credentials, provider configuration, machine-local paths, raw results, verified test outcomes and approval history outside the portable contract. Artifact entries are references with a relative path, version and SHA-256. Include an image only when you have its actual permitted data.\n6. To update a project, supply its stable identifiers and values that changed. Use explicit supported operations for clearing fields or deleting authored records. Preview the update and confirm it from the open project.\n7. Leave extensions out unless you know their namespace and version. Retain an opaque extension only as bounded inert JSON, with `required` set to false if it has no registered handler.\n8. Select relevant entries from `available_skills` and `available_roles` for `bank.skills` and `bank.roles`. Use the original IDs and field names, follow `bank_limits`, and use only `bank_documents` keys for managed instruction files. These are advisory instructions for the agent.\n9. Consult `available_capabilities` to discover Workbench features. Copy only relevant declarations to `capabilities` and retain their scope and limitations. A Workbench feature does not establish support in the selected model or host. Use `handoff_profiles` for export targets and `authored_handoff_preferences` for values allowed in the portable preference field.\n10. Use the kit's embedded `schema` to validate the authored JSON. The kit's catalog, profile metadata and schema are reference material outside the authored contract. A project's optional `workbench.extraction-kit` extension can point to the kit and its catalog IDs.\n\nReturn the JSON object without surrounding commentary or Markdown fences.\n",
   "important": "Only select relevant entries, do not invent identifiers or treat recommendations as user approvals. Complete screens and journeys where evidence supports them.",
-  "kit_version": "1.7.1",
+  "kit_version": "1.7.2",
   "schema_endpoint": "/api/schema/1.7",
   "schema": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1861,6 +2358,243 @@
       }
     }
   },
+  "example": {
+    "schema_version": "1.7",
+    "project": {
+      "title": "Local reading list",
+      "summary": "A small browser app for saving article titles and revisiting a personal reading list on the same device.",
+      "audience": "A reader maintaining a personal list.",
+      "goals": [
+        "Add, revisit and remove reading entries.",
+        "Keep saved entries available after reload."
+      ],
+      "non_goals": [
+        "Accounts or cross-device synchronization."
+      ],
+      "constraints": [
+        "Keep data on the device."
+      ]
+    },
+    "requirements": [
+      {
+        "id": "REQ-001",
+        "title": "Add and retain an entry",
+        "text": "Save an article title in the local reading list.",
+        "category": "functional",
+        "policy": "approval",
+        "source": "document",
+        "acceptance": "Enter a title and select Add. The entry appears once and remains after reloading the page.",
+        "reference_ids": [
+          "REF-001"
+        ]
+      },
+      {
+        "id": "REQ-002",
+        "title": "Remove an entry",
+        "text": "Allow the reader to remove a saved entry.",
+        "category": "functional",
+        "policy": "approval",
+        "source": "document",
+        "acceptance": "Remove a saved entry. It no longer appears after the page is reloaded.",
+        "dependencies": [
+          "REQ-001"
+        ]
+      }
+    ],
+    "screens": [
+      {
+        "id": "UI-001",
+        "name": "Reading list",
+        "purpose": "Add and manage article titles.",
+        "layout": "An entry form followed by the list of saved titles.",
+        "components": "Title field, Add button and a Remove button per entry.",
+        "acceptance": "The form can be submitted by keyboard and the new title appears in the list.",
+        "related_requirements": [
+          "REQ-001",
+          "REQ-002"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "id": "REF-001",
+        "name": "Reading list structure described in the brief",
+        "mode": "inspiration",
+        "availability": "mentioned_only",
+        "notes": "Display saved titles as a single readable list.",
+        "related_requirements": [
+          "REQ-001"
+        ]
+      }
+    ],
+    "journeys": [
+      {
+        "id": "UAT-001",
+        "name": "Save and remove an article",
+        "preconditions": "Open the app with an empty list.",
+        "steps": "Add an article title. Reload the page. Remove the entry and reload again.",
+        "expected": "The entry survives the first reload and is absent after removal.",
+        "status": "not_run",
+        "related_requirements": [
+          "REQ-001",
+          "REQ-002"
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "id": "TASK-001",
+        "title": "Implement the reading list",
+        "description": "Implement local add, reload and removal behavior.",
+        "status": "todo",
+        "requirement_ids": [
+          "REQ-001",
+          "REQ-002"
+        ],
+        "acceptance": "Run UAT-001 and record the observed result separately."
+      }
+    ],
+    "decisions": [
+      {
+        "id": "DEC-001",
+        "title": "Compare browser storage options",
+        "state": "proposed",
+        "requirement_ids": [
+          "REQ-001"
+        ],
+        "rationale": "Choose a storage mechanism after checking the required browser support."
+      }
+    ],
+    "review_policy": {
+      "focus": "Verify local data storage and keyboard use.",
+      "weights": {
+        "Traceability": 80
+      }
+    },
+    "handoff_preferences": {
+      "profile": "claude",
+      "include_references": true
+    },
+    "context_policy": {
+      "max_characters": 5000,
+      "exclude": [
+        "notes"
+      ]
+    },
+    "engineering_profile": {
+      "classes": [
+        "web"
+      ],
+      "facts": {
+        "web_ui": true
+      },
+      "constraints": [
+        {
+          "layer": "storage",
+          "dimension": "deployment",
+          "allow": [
+            "local"
+          ],
+          "requirement_ids": [
+            "REQ-001"
+          ]
+        }
+      ],
+      "knowledge_packs": []
+    },
+    "artifacts": [],
+    "capabilities": [
+      {
+        "id": "CAP-001",
+        "state": "required",
+        "description": "Persistence after reload is required and has not been verified."
+      }
+    ],
+    "questions": [
+      {
+        "id": "Q-001",
+        "text": "Which browsers and versions should the app support?",
+        "requirement_ids": [
+          "REQ-001"
+        ]
+      }
+    ],
+    "trace_links": [
+      {
+        "id": "TR-001",
+        "from_type": "decisions",
+        "from_id": "DEC-001",
+        "to_type": "requirements",
+        "to_id": "REQ-001",
+        "relation": "supports"
+      }
+    ],
+    "extensions": {
+      "example.notes": {
+        "version": "1",
+        "required": false,
+        "data": {
+          "count": 0,
+          "flag": false
+        }
+      }
+    },
+    "bank": {
+      "skills": [
+        {
+          "id": "project-intent",
+          "name": "Project Intent",
+          "category": "product",
+          "description": "Read approved project intent before implementation",
+          "content": "Read PROJECT_INTENT.md, REQUIREMENTS.md, ACCEPTANCE_TESTS.md and relevant references. Report deviations with requirement IDs."
+        },
+        {
+          "id": "user-journey-qa",
+          "name": "User Journey QA",
+          "category": "testing",
+          "description": "Validate end-to-end user acceptance journeys",
+          "content": "Read USER_JOURNEYS.md; test actual preconditions, actions and expected outcomes. Never infer device success from compilation."
+        },
+        {
+          "id": "requirement-traceability",
+          "name": "Requirement Traceability",
+          "category": "quality",
+          "description": "Map each approved requirement to implementation areas and verification evidence",
+          "content": "List requirement IDs from the canonical source. For each, record the implementing location, linked test or acceptance evidence, and current PASS/PARTIAL/FAIL/UNVERIFIED status. Flag requirements without coverage and evidence without a requirement. Update the map only from verified inspection."
+        }
+      ],
+      "roles": [
+        {
+          "id": "frontend-engineer",
+          "name": "Frontend Engineer",
+          "category": "frontend",
+          "description": "Implement user-facing interfaces",
+          "source": "curated-starter"
+        },
+        {
+          "id": "qa-engineer",
+          "name": "QA Engineer",
+          "category": "quality",
+          "description": "Design evidence-backed acceptance and regression tests",
+          "source": "curated-starter"
+        }
+      ],
+      "documents": {
+        "AGENT_HANDOFF.md": "Read the local-data constraint and review UAT-001 before implementation."
+      }
+    }
+  },
+  "bank_documents": [
+    "AGENT_HANDOFF.md",
+    "BASE_DOCUMENTATION.md",
+    "DESIGN_GUIDELINES.md",
+    "IMPLEMENTATION_NOTES.md",
+    "SECURITY_NOTES.md"
+  ],
+  "bank_limits": {
+    "skills": 60,
+    "roles": 200
+  },
   "available_capabilities": [
     {
       "id": "CAP-074",
@@ -1951,6 +2685,11 @@
       "id": "IW-PORTABLE-CONTRACT",
       "state": "available",
       "description": "Schema 1.7 JSON preview, confirmed import and update, portable export and explicit Schema 1.6 compatibility export."
+    },
+    {
+      "id": "IW-FOLDER-IMPORT",
+      "state": "available",
+      "description": "Import an existing portable project or extract a draft summary and explicitly documented requirement rows from selected local files. Missing fields are reported for review."
     },
     {
       "id": "IW-ATLAS-OFFLINE",

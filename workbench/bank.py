@@ -2,6 +2,8 @@
 
 import re
 
+from .specialist_catalog import SPECIALIST_ROLES, SPECIALIST_SKILLS
+
 ROLE_CATALOG = [
  ('product-designer','Product Designer','ui-ux','Translate approved product goals into screen specifications'),
  ('ux-researcher','UX Researcher','ui-ux','Identify journey friction and missing user evidence'),
@@ -36,8 +38,24 @@ CONTRACT_REVIEW_SKILLS = [
   'content':'Check license permissions before acquisition; verify hashes and snapshot identity; record actual local coverage and missing sources; never invent citations or claim complete coverage.'},
 ]
 
-def role_items():
-    return [dict(id=r[0],name=r[1],category=r[2],description=r[3],source='curated-starter') for r in ROLE_CATALOG]
+def role_items(*, legacy=False):
+    starter = [dict(id=ident, name=name, category=category, description=description,
+                    source='curated-starter') for ident, name, category, description in ROLE_CATALOG]
+    if legacy:
+        return starter
+    return starter + [
+        dict(id=ident, name=name, category=category, description=description,
+             source='workbench-specialist') for ident, name, category, description in SPECIALIST_ROLES
+    ]
+
+
+def skill_items(*, legacy=False):
+    if legacy:
+        return list(DEFAULT_SKILLS)
+    return DEFAULT_SKILLS + CONTRACT_REVIEW_SKILLS + [
+        dict(id=ident, name=name, category=category, description=description, content=content)
+        for ident, name, category, description, content in SPECIALIST_SKILLS
+    ]
 
 def norm_bank_item(item,kind):
     if not isinstance(item,dict):raise ValueError('Bank entry must be object')

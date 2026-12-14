@@ -48,16 +48,24 @@ root using the browser folder chooser. Review the files read and confirm to
 create a new draft.
 
 If the folder contains `PROJECT_CONTEXT.json`, Workbench validates and imports
-the portable contract. For a Workbench export with a reference map, it also
+the portable contract first. A single `PROJECT_CONTEXT.1.7.json` or
+`*_Intent_1.7.json` also works. If multiple alternatives exist, choose the
+intended file in the JSON dialog. For an export with a reference map, it also
 imports mapped local PNG, JPG, GIF and WebP images within the attachment
 budget. Missing or oversized assets appear in the preview.
 
-For other folders, Workbench reads up to 6,000 bytes from each recognized
-Markdown document. It stores them in project notes and lists recognized
-configuration filenames and common folders in technical context. This flow
-does not read source code, environment files, dependency contents or Git
-metadata. It creates a draft without inferred requirements and makes no AI
-requests.
+For other folders, Workbench reads a product summary or opening paragraph from
+recognized project briefs and README files. It imports explicit Markdown rows
+from `REQUIREMENTS.md` or `docs/REQUIREMENTS.md` with an ID and requirement
+column, preserving the ID and source line. A named acceptance column or a
+criterion with the same ID in `ACCEPTANCE_TESTS.md` supplies acceptance
+criteria. Missing or conflicting content is shown in preview for review.
+
+The importer reads up to 256,000 bytes each from the selected requirements and
+acceptance documents, and up to 6,000 bytes of each recognized Markdown document for notes. It lists
+recognized configuration filenames and common folders in technical context.
+Source code, environment files, dependency contents, and Git metadata stay
+outside the import. The resulting Schema 1.7 project is a draft.
 
 After import, open **Update this project with JSON** to merge a follow-up
 contract into that draft. Select **Install in project folder** to export the
