@@ -69,6 +69,25 @@ The managed bank documents are `BASE_DOCUMENTATION.md`,
 URL with an 8 MiB decoded limit per image. Keep an existing URL or ID when
 you lack the original image bytes.
 
+Extract delivery ZIP files before importing. Either select the intended JSON
+directly or open the extracted folder. The folder importer recognizes a root
+`PROJECT_CONTEXT.json`, `PROJECT_CONTEXT.1.7.json`, `*_Intent.json`, and
+`*_Intent_1.7.json`. It prefers `PROJECT_CONTEXT.json` and asks you to choose
+when other candidates compete. A folder without a recognized contract can
+produce a draft from known documents, with a different preview message.
+
+The preview reports reference actions, links, valid and invalid embedded
+images, missing attachments, and the decoded bytes needed for new images.
+A URL-only reference remains a reference and its image is not fetched. A
+declared attachment without bytes is shown as missing. Invalid embedded
+images prevent confirmation, with a reason identified by reference ID.
+Browser file and text import accept up to 10,000,000 bytes. HTTP request
+bodies are limited to 24 MiB. Embedded images are limited to 8 MiB each and
+16 MiB combined after decoding. The existing packaged-folder budget for
+separate files listed in `references/REFERENCE_MAP.md` is 6 MiB.
+The downloadable 1.7.2 Extraction Kit includes these delivery and import
+instructions in its `instructions` field.
+
 For HTTP integrations, use `GET /api/template?schema_version=1.7` or
 `GET /api/extraction-kit?schema_version=1.7`. The latter returns the versioned
 kit with the embedded formal schema, skill and role catalogs, scoped Workbench
@@ -84,7 +103,11 @@ feature declarations are portable in `bank.skills` and `capabilities`.
 
 Send a new contract to
 `POST /api/import/preview`, then send `contract`, `digest` and
-`confirm: true` to `POST /api/import`. For an existing 1.7 project,
+`confirm: true` to `POST /api/import`. Preview responses expose
+`reference_import`. Successful new and update responses return `import_result`
+with committed record and image counts alongside the project. These reports
+are HTTP response fields. The portable contract stays at Schema 1.7.
+For an existing 1.7 project,
 `GET /api/projects/ID/json?schema_version=1.6&preview=1` returns the
 compatibility loss list and digest.
 

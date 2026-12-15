@@ -14,9 +14,10 @@
   const attachmentBudget=6*1024*1024;
   const dialog=$('folder-import-dialog'), input=$('folder-import-files');
   const apply=$('folder-import-apply'), status=$('folder-import-status'), preview=$('folder-import-preview');
+  const choice=$('folder-import-contract-choice'), contractSelect=$('folder-import-contract');
   let selection=0, pending=null;
   const portableName=name=>/^PROJECT_CONTEXT(?:\.1\.7)?\.json$/i.test(name) ||
-    /^[^/]+_Intent_1\.7\.json$/i.test(name);
+    /^[^/]+_Intent(?:_1\.7)?\.json$/i.test(name);
 
   function indexFolder(files){
     const index=new Map();
@@ -177,22 +178,18 @@
     return file.slice(0,structuredDocBytes).text();
   }
 
-  async function extractFolder(files){
-    const {root,index,directories}=indexFolder(files);
+  async function extractFolder({root,index,directories}, portable){
     const read=[], warnings=[];
-    const portableCandidates=[...index].filter(([name])=>portableName(name));
-    const canonical=portableCandidates.find(([name])=>/^PROJECT_CONTEXT\.json$/i.test(name));
-    if(!canonical && portableCandidates.length>1) throw Error('چند فایل قرارداد پیدا شد. فایل موردنظر را از مسیر ورود JSON انتخاب کنید.');
-    const portable=(canonical || portableCandidates[0])?.[1];
     if(portable){
-      if(portable.size>contractBytes) throw Error('فایل PROJECT_CONTEXT.json از ۱۰ مگابایت بزرگ‌تر است.');
+      if(portable.size>contractBytes) throw Error(`فایل ${portable.name} از ۱۰ مگابایت بزرگ‌تر است.`);
       let contract;
       try { contract=JSON.parse(await portable.text()); }
-      catch { throw Error('فایل PROJECT_CONTEXT.json معتبر نیست. JSON آن را اصلاح کنید.'); }
+      catch { throw Error(`فایل ${portable.name} JSON معتبر ندارد.`); }
       read.push(portable.name);
       await restorePackagedImages(contract,index,read,warnings);
       return {root,contract,read,warnings};
     }
+    warnings.push('فایل قرارداد قابل‌حمل پیدا نشد. این پیش‌نویس از مستندات پوشه ساخته می‌شود.');
     const excerpts=new Map();
     for(const path of docs){
       const file=index.get(path);
@@ -231,12 +228,19 @@
     return {root,contract,read,warnings};
   }
 
-  function resetSelection(){
+  function resetPreview(){
     selection++;
     pending=null;
     status.textContent='';
     preview.textContent='';
     apply.disabled=true;
+  }
+
+  function resetSelection(){
+    resetPreview();
+    choice.hidden=true;
+    contractSelect.replaceChildren();
+    contractSelect.onchange=null;
   }
 
   $('import-folder').onclick=()=>{
@@ -246,24 +250,27 @@
   };
   dialog.addEventListener('close',resetSelection);
 
-  input.onchange=async()=>{
-    resetSelection();
+  async function previewFolder(folder,portable){
+    resetPreview();
     const generation=selection;
     status.textContent='در حال آماده‌سازی پیش‌نمایش…';
     try {
-      const result=await extractFolder(input.files);
+      const result=await extractFolder(folder,portable);
       if(generation!==selection || !dialog.open) return;
       const response=await api('/api/import/preview',json('POST',result.contract));
       if(generation!==selection || !dialog.open) return;
-      if(response.errors.length) throw Error(response.errors.join('\n'));
+      if(response.errors.length){
+        preview.textContent=formatImportPreview(response);
+        throw Error(response.errors.join('\n'));
+      }
       pending=response.schema_version==='1.7'
         ?{contract:result.contract,digest:response.digest,confirm:true}:result.contract;
       const listed=result.read.length?result.read.join('\n'):'—';
       const summary=String(result.contract.project?.summary||'').trim();
       const missingAcceptance=(result.contract.requirements||[]).filter(row=>!row.acceptance?.trim()).length;
       preview.textContent=[
-        `پوشه: ${result.root}`,`پیش‌نویس: ${response.title}`,
-        `نیازمندی: ${response.counts.requirements} · مرجع: ${response.counts.references}`,
+        `پوشه: ${result.root}`,
+        formatImportPreview(response),
         summary?`شرح محصول: ${summary}`:'شرح محصول پیدا نشد و پیش از تأیید باید تکمیل شود.',
         !response.counts.requirements?'نیازمندی مستند پیدا نشد و پیش از تأیید باید اضافه شود.':'',
         missingAcceptance?`معیار پذیرش ${missingAcceptance} نیازمندی باید تکمیل شود.`:'',
@@ -274,6 +281,30 @@
     } catch(e) {
       if(generation===selection && dialog.open) status.textContent=e.message;
     }
+  }
+
+  input.onchange=()=>{
+    resetSelection();
+    if(!input.files.length) return;
+    try {
+      const folder=indexFolder(input.files);
+      const candidates=[...folder.index.entries()].filter(([name])=>portableName(name));
+      const canonical=candidates.filter(([name])=>name.toLowerCase()==='project_context.json');
+      if(canonical.length===1 || candidates.length<=1){
+        void previewFolder(folder,(canonical[0] || candidates[0])?.[1]);
+        return;
+      }
+      choice.hidden=false;
+      contractSelect.add(new Option('یک فایل را انتخاب کنید',''));
+      for(const [name] of candidates.sort(([a],[b])=>a.localeCompare(b))) {
+        contractSelect.add(new Option(name,name));
+      }
+      status.textContent='چند قرارداد در پوشه پیدا شد. فایل موردنظر را انتخاب کنید.';
+      contractSelect.onchange=()=>{
+        if(contractSelect.value) void previewFolder(folder,folder.index.get(contractSelect.value));
+        else resetPreview();
+      };
+    } catch(e) { status.textContent=e.message; }
   };
 
   apply.onclick=async()=>{
@@ -285,12 +316,13 @@
     const generation=selection;
     apply.disabled=true;
     input.disabled=true;
+    contractSelect.disabled=true;
     try {
       const project=await api('/api/import',json('POST',pending));
       if(generation===selection && dialog.open){
         dialog.close();
         await openProject(project.id);
-        toast('پوشه به‌صورت پیش‌نویس وارد شد.');
+        toast(formatImportResult(project,'پوشه به‌صورت پیش‌نویس وارد شد.'));
       } else {
         await loadProjects();
       }
@@ -299,6 +331,6 @@
         status.textContent=e.message;
         apply.disabled=false;
       }
-    } finally { input.disabled=false; }
+    } finally { input.disabled=false; contractSelect.disabled=false; }
   };
 })();

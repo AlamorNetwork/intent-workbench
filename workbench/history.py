@@ -8,7 +8,7 @@ import zipfile
 from copy import deepcopy
 
 from .common import utc
-from .contracts import LIMITS, LINKS, import_contract, import_preview, portable_contract
+from .contracts import LIMITS, LINKS, import_contract, import_preview, portable_contract, set_reference_relationships
 from .handoff import lines
 from .models import reconcile_reference_links
 from .portable_schema import FIELDS, LIST_FIELDS, VERSION
@@ -203,9 +203,12 @@ def merge_project_update(project, payload):
                 if raw.get('image_data')}
     images = {'references':[{'image_data':embedded[ref['id']]} if ref['id'] in embedded else {}
                              for ref in draft['references']]}
+    reference_report = validation['reference_import']
+    set_reference_relationships(reference_report, draft)
     changes = semantic_diff(snapshot_content(project),snapshot_content(draft))
     if not changes and not embedded:
-        return {'errors':['No changes to apply'], 'warnings':warnings}, None, None
+        return {'errors':['No changes to apply'], 'warnings':warnings,
+                'reference_import':reference_report}, None, None
     draft['status'] = 'draft'
     draft['version'] = project['version']+1
     create_snapshot(draft,f"Before update {draft['version']}","Saved contract before JSON update",
@@ -214,7 +217,7 @@ def merge_project_update(project, payload):
                                        sort_keys=True).encode('utf-8')).hexdigest()
     return {'errors':[], 'warnings':warnings, 'id':project['id'], 'title':project['title'],
             'version':draft['version'],'digest':digest,'changes':changes,
-            'embedded_images':sorted(embedded)}, draft, images
+            'embedded_images':sorted(embedded), 'reference_import':reference_report}, draft, images
 
 
 def snapshot_warnings(project, contract):

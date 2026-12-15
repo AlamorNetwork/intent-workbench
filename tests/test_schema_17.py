@@ -47,6 +47,8 @@ class Schema17Tests(HTTPTestCase):
         self.assertEqual(self.request('/api/example/1.7'),kit['example'])
         self.assertEqual({'skills':60,'roles':200},kit['bank_limits'])
         self.assertEqual('1.7.2',kit['kit_version'])
+        for instruction in ('PROJECT_CONTEXT.json', '*_Intent.json', 'image_data', 'valid image count'):
+            self.assertIn(instruction,kit['instructions'])
         self.assertEqual([],self.request('/api/import/preview',kit['example'])['errors'])
         sample=self.create(kit['example'])
         self.assertTrue(self.request('/api/projects/'+sample['id']+'/audit')['ready_for_approval'])

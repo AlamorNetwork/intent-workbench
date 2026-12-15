@@ -45,7 +45,7 @@ function numericSuffix(id=''){
   return Number(id.slice(start));
 }
 function addReq(){gather();const nums=active.requirements.map(r=>numericSuffix(r.id||''));const id='REQ-'+String(Math.max(0,...nums)+1).padStart(3,'0');active.requirements.push({id,title:'',text:'',category:'functional',policy:'approval',source:'user',source_note:'',acceptance:'',priority:'medium',dependencies:[],phase:'',reference_ids:[]});openReq.add(id);$('req-search').value='';$('category-filter').value='';$('policy-filter').value='';markDirty();renderReqs();document.querySelector('[data-req-index="'+(active.requirements.length-1)+'"]')?.scrollIntoView({behavior:'smooth',block:'center'})}
-function renderRefs(){if(!active)return;$('ref-count').textContent=active.references.length;$('ref-list').innerHTML=active.references.map((r,i)=>`<article class="ref-card" data-ref-index="${i}"><div class="ref-head"><b>${esc(r.id)} — ${esc(r.name||'مرجع')}</b><button class="mini danger" data-delete-ref="${i}">حذف</button></div><div class="ref-body">${r.filename?`<div class="wide"><img class="ref-preview" src="/api/projects/${active.id}/images/${esc(r.filename)}" alt="مرجع تصویری"></div>`:`<div class="wide hint">⚠ فایل تصویر به این مرجع ضمیمه نشده${r.url?'؛ فقط آدرس آن ثبت شده است.':''}</div>`}<label>نام مرجع<input data-ffield="name" value="${esc(r.name)}"></label><label>نقش<select data-ffield="mode">${options(modes,r.mode||'inspiration')}</select></label><label class="wide">URL یا شناسه منبع<input data-ffield="url" value="${esc(r.url||'')}"></label><label class="wide">شرح منبع<textarea data-ffield="notes" rows="2">${esc(r.notes)}</textarea></label><label>ویژگی‌های قابل حفظ<textarea data-ffield="preserve" rows="3">${esc(r.preserve)}</textarea></label><label>تغییرات مجاز<textarea data-ffield="modify" rows="3">${esc(r.modify)}</textarea></label><label class="wide">تغییرات ممنوع<textarea data-ffield="forbidden" rows="2">${esc(r.forbidden||'')}</textarea></label><label>وضعیت دسترسی<input data-ffield="availability" value="${esc(r.availability||'mentioned_only')}"></label><label>نیازمندی‌های مرتبط<input data-ffield="related_requirements" value="${esc((r.related_requirements||[]).join(', '))}"></label></div></article>`).join('');document.querySelectorAll('[data-delete-ref]').forEach(b=>b.onclick=()=>{gather();active.references.splice(Number(b.dataset.deleteRef),1);markDirty();renderRefs()});document.querySelectorAll('[data-ffield]').forEach(e=>e.addEventListener('input',markDirty))}
+function renderRefs(){if(!active)return;$('ref-count').textContent=active.references.length;$('ref-list').innerHTML=active.references.map((r,i)=>`<article class="ref-card" data-ref-index="${i}"><div class="ref-head"><b>${esc(r.id)} — ${esc(r.name||'مرجع')}</b><button class="mini danger" data-delete-ref="${i}">حذف</button></div><div class="ref-body">${r.filename?`<div class="wide"><a href="/api/projects/${active.id}/images/${esc(r.filename)}" target="_blank" rel="noopener" aria-label="باز کردن تصویر ${esc(r.name||r.id)}"><img class="ref-preview" src="/api/projects/${active.id}/images/${esc(r.filename)}" alt="${esc(r.name||r.id)}"></a></div>`:`<div class="wide hint">⚠ فایل تصویر به این مرجع ضمیمه نشده${r.url?'؛ فقط آدرس آن ثبت شده است.':''}</div>`}<label>نام مرجع<input data-ffield="name" value="${esc(r.name)}"></label><label>نقش<select data-ffield="mode">${options(modes,r.mode||'inspiration')}</select></label><label class="wide">URL یا شناسه منبع<input data-ffield="url" value="${esc(r.url||'')}"></label><label class="wide">شرح منبع<textarea data-ffield="notes" rows="2">${esc(r.notes)}</textarea></label><label>ویژگی‌های قابل حفظ<textarea data-ffield="preserve" rows="3">${esc(r.preserve)}</textarea></label><label>تغییرات مجاز<textarea data-ffield="modify" rows="3">${esc(r.modify)}</textarea></label><label class="wide">تغییرات ممنوع<textarea data-ffield="forbidden" rows="2">${esc(r.forbidden||'')}</textarea></label><label>وضعیت دسترسی<input data-ffield="availability" value="${esc(r.availability||'mentioned_only')}"></label><label>نیازمندی‌های مرتبط<input data-ffield="related_requirements" value="${esc((r.related_requirements||[]).join(', '))}"></label></div></article>`).join('');document.querySelectorAll('[data-delete-ref]').forEach(b=>b.onclick=()=>{gather();active.references.splice(Number(b.dataset.deleteRef),1);markDirty();renderRefs()});document.querySelectorAll('[data-ffield]').forEach(e=>e.addEventListener('input',markDirty))}
 function addRef(){gather();const ids=active.references.map(r=>numericSuffix(r.id||'')),id='REF-'+String(Math.max(0,...ids)+1).padStart(3,'0');active.references.push({id,name:'',filename:'',url:'',notes:'',preserve:'',modify:'',forbidden:'',related_requirements:[],availability:'mentioned_only',mode:'inspiration'});markDirty();renderRefs()}
 async function upload(files,requirementIndex=null){if(!active)return;for(const file of files){if(file.size>12*1024*1024||!['image/png','image/jpeg','image/webp','image/gif'].includes(file.type)){toast('فرمت یا اندازه تصویر معتبر نیست');continue}try{if(dirty&&!(await save()))return;active=await api(`/api/projects/${active.id}/references`,{method:'POST',headers:{'Content-Type':file.type,'X-File-Name':file.name.replace(/[^\x20-\x7E]/g,'_')},body:file});if(requirementIndex!==null){const ref=active.references[active.references.length-1];const req=active.requirements[requirementIndex];if(req&&ref){req.reference_ids=[...new Set([...(req.reference_ids||[]),ref.id])];ref.related_requirements=[req.id];active=await api(`/api/projects/${active.id}`,json('PUT',active));dirty=false;openReq.add(req.id)}}markDirty();renderRefs();renderReqs();toast('تصویر و ارتباط نیازمندی ثبت شد')}catch(e){toast(e.message)}}}
 
@@ -172,6 +172,28 @@ $('open-trash').onclick=()=>{
   $('project-trash').showModal();
   void renderProjectTrash();
 };
+function formatImportPreview(preview){
+  const report=preview.reference_import;
+  if(!report) return (preview.errors||[]).join('\n');
+  const statuses={valid:'تصویر معتبر',invalid:'تصویر نامعتبر',missing:'تصویر مفقود',
+    kept:'تصویر قبلی حفظ می‌شود',url_only:'فقط نشانی',no_image:'بدون تصویر'};
+  return [
+    preview.title && `پیش‌نویس: ${preview.title}`,
+    `نیازمندی: ${report.requirements_detected} · مرجع: ${report.references_detected}`,
+    `تصویر تعبیه‌شده: ${report.embedded_detected} · معتبر: ${report.valid_images} · نامعتبر: ${report.invalid_images} · مفقود: ${report.missing_assets}`,
+    `ارتباط نیازمندی و مرجع: ${report.relationships} · فضای تصاویر جدید: ${report.storage_bytes} بایت`,
+    ...report.records.map(record=>[
+      `${record.id} · ${record.action==='create'?'ساخت':'به‌روزرسانی'} · ${statuses[record.image]}`,
+      record.requirement_ids.join(', '), record.reason
+    ].filter(Boolean).join(' · ')),
+    ...(preview.errors||[]), ...(preview.warnings||[])
+  ].filter(Boolean).join('\n');
+}
+function formatImportResult(project,message){
+  const result=project.import_result;
+  if(!result) return message;
+  return `${message} نیازمندی: ${result.requirements_total} · مرجع جدید: ${result.references_created} · مرجع به‌روزشده: ${result.references_updated} · تصاویر ذخیره‌شده: ${result.images_written}`;
+}
 function describeUpdate(preview){
   const changes=preview.changes.map(change=>{
     const before=change.before===undefined?'':JSON.stringify(change.before).slice(0,250);
@@ -179,19 +201,21 @@ function describeUpdate(preview){
     return `${change.path}  ${before}${before?' → ':''}${after}`;
   });
   return [
-    `${preview.title} · پیش‌نویس نسخهٔ ${preview.version}`,
-    ...changes,
-    ...preview.embedded_images.map(id=>`تصویر جاسازی‌شده: ${id}`),
-    ...preview.warnings
+    `پیش‌نویس نسخهٔ ${preview.version}`,
+    formatImportPreview(preview),
+    ...changes
   ].join('\n');
 }
 async function importJSON(){
   const button=$('do-import'), feedback=$('import-feedback');
   button.disabled=true;
   try {
-    const raw=$('import-text').hidden ? await $('import-file').files[0]?.text() : $('import-text').value;
+    const file=$('import-text').hidden ? $('import-file').files[0] : null;
+    if(file?.name.toLowerCase().endsWith('.zip')) throw Error('ابتدا ZIP را استخراج کنید. سپس فایل JSON یا پوشهٔ استخراج‌شده را انتخاب کنید.');
+    if(file?.size>10_000_000) throw Error('فایل JSON از ۱۰ مگابایت بزرگ‌تر است.');
+    const raw=$('import-text').hidden ? await file?.text() : $('import-text').value;
     if(!raw) throw Error('ابتدا فایل یا متن JSON را وارد کن.');
-    if(raw.length>10_000_000) throw Error('فایل JSON بسیار بزرگ است.');
+    if(new Blob([raw]).size>10_000_000) throw Error('متن JSON از ۱۰ مگابایت بزرگ‌تر است.');
     const data=JSON.parse(raw);
     if(importUpdateId){
       const id=importUpdateId;
@@ -199,7 +223,7 @@ async function importJSON(){
       const url=`/api/projects/${id}/import-update`;
       const preview=await api(url+'/preview',{method:'POST',headers:{'Content-Type':'application/json'},
         body:'{"contract":'+raw+'}'});
-      if(preview.errors.length) throw Error([...preview.errors,...(preview.warnings||[])].join('\n'));
+      if(preview.errors.length){feedback.textContent=formatImportPreview(preview);return;}
       const summary=describeUpdate(preview);
       feedback.textContent=summary;
       if(!confirm('به‌روزرسانی به‌عنوان پیش‌نویس ثبت شود؟\n'+summary.slice(0,3000))) return;
@@ -207,18 +231,19 @@ async function importJSON(){
       const updated=await api(url,json('POST',{contract:data,digest:preview.digest,confirm:true}));
       $('import-dialog').close();
       await openProject(updated.id);
-      toast(`پیش‌نویس نسخهٔ ${updated.version} ثبت شد. برای انتقال به پوشهٔ قبلی، «نصب در پوشه پروژه» را بزنید.`);
+      toast(formatImportResult(updated,`پیش‌نویس نسخهٔ ${updated.version} ثبت شد. برای انتقال به پوشهٔ قبلی، «نصب در پوشه پروژه» را بزنید.`));
       return;
     }
     const preview=await api('/api/import/preview',{method:'POST',headers:{'Content-Type':'application/json'},body:raw});
-    if(preview.errors.length) throw Error(preview.errors.join('\n'));
-    feedback.textContent=JSON.stringify(preview,null,2);
-    if(!confirm('پیش‌نمایش معتبر است. یک پروژهٔ پیش‌نویس جدید ساخته شود؟\n'+JSON.stringify(preview,null,2))) return;
+    const summary=formatImportPreview(preview);
+    feedback.textContent=summary;
+    if(preview.errors.length) return;
+    if(!confirm('پیش‌نمایش معتبر است. یک پروژهٔ پیش‌نویس جدید ساخته شود؟\n'+summary.slice(0,3000))) return;
     const payload=data.schema_version==='1.7'?{contract:data,digest:preview.digest,confirm:true}:data;
     const p=await api('/api/import',json('POST',payload));
     $('import-dialog').close();
     await openProject(p.id);
-    toast('پروژه در حالت پیش‌نویس وارد شد.');
+    toast(formatImportResult(p,'پروژه در حالت پیش‌نویس وارد شد.'));
   } catch(e) {
     feedback.textContent=e.message;
   } finally {
