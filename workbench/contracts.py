@@ -6,7 +6,7 @@ import mimetypes
 from copy import deepcopy
 
 from .bank import norm_bank
-from .images import restore_embedded_images
+from .images import inspect_embedded_images
 from .models import (
     default_project,
     norm_journey,
@@ -71,16 +71,62 @@ LINKS = {
 LIMITS = dict(zip(LINKS, (500,100,200,200,500)))
 
 
+def reference_import_preview(payload, existing):
+    requirements = payload.get('requirements', [])
+    references = payload.get('references', [])
+    references = references if isinstance(references, list) else []
+    report = {'requirements_detected': len(requirements) if isinstance(requirements, list) else 0,
+              'references_detected': len(references), 'embedded_detected': 0,
+              'valid_images': 0, 'invalid_images': 0, 'missing_assets': 0,
+              'storage_bytes': 0, 'relationships': 0, 'records': []}
+    if len(references) > LIMITS['references']:
+        return report, []
+    images, report['storage_bytes'], _ = inspect_embedded_images(references)
+    stored = {r['id']: r for r in (existing or {}).get('references', [])}
+    errors = []
+    for index, raw in enumerate(references):
+        if not isinstance(raw, dict):
+            continue
+        ident = str(raw.get('id') or f'REF-{index+1:03d}')[:30]
+        record = {'id': ident, 'action': 'update' if ident in stored else 'create',
+                  'image': 'url_only' if raw.get('url') else 'no_image', 'requirement_ids': []}
+        if index in images:
+            image = images[index]
+            report['embedded_detected'] += 1
+            report[image['status']+'_images'] += 1
+            record['image'] = image['status']
+            if 'error' in image:
+                record['reason'] = image['error']
+                errors.append(f"/references/{index}/image_data ({ident}): {image['error']}")
+        else:
+            asset = existing_upload(existing['id'], stored[ident].get('filename')) if ident in stored else None
+            if asset is not None and asset.is_file():
+                record['image'] = 'kept'
+            elif raw.get('image_status') == 'attached' or raw.get('availability') == 'attached':
+                report['missing_assets'] += 1
+                record.update(image='missing', reason='attachment declared but no image bytes were supplied')
+        report['records'].append(record)
+    return report, errors
+
+
+def set_reference_relationships(report, project):
+    by_id = {row['id']: row for row in project['references']}
+    for record in report['records']:
+        record['requirement_ids'] = by_id[record['id']]['related_requirements']
+    report['relationships'] = sum(len(row['requirement_ids']) for row in report['records'])
+
+
 def import_preview(payload, existing=None):
     if not isinstance(payload, dict):
         raise ValueError('/: expected an object')
     version=payload.get('schema_version')
     if version not in VERSIONS:
         raise ValueError('/schema_version: supported versions are 1.0 through 1.7')
+    report, image_errors = reference_import_preview(payload, existing)
     if version==VERSION:
         issues=validate_authored(payload,existing)
         if issues:
-            return {'errors':issues}
+            return {'errors':image_errors+issues, 'reference_import':report}
     project = payload.get('project')
     if not isinstance(project, dict):
         raise ValueError('/project: expected an object')
@@ -134,7 +180,7 @@ def import_preview(payload, existing=None):
             else:
                 ids[kind].add(ident.strip())
     if errors:
-        return {'errors': errors}
+        return {'errors': errors+image_errors, 'reference_import':report}
     project = import_contract(payload,existing=existing)
     normalized = {kind:{row['id'] for row in project[kind]} for kind in LINKS}
     for kind, fields in LINKS.items():
@@ -148,19 +194,17 @@ def import_preview(payload, existing=None):
                 for ident in item.get(field, []):
                     if ident.strip() not in target_ids:
                         errors.append(f'/{kind}/{index}/{field}: unknown ID {ident}')
-    if errors:
-        return {'errors': errors}
-    try:
-        restore_embedded_images(project, payload, preview=True)
-    except ValueError as exc:
-        return {'errors': [f'/references: {exc}']}
+    if errors or image_errors:
+        return {'errors': errors+image_errors, 'reference_import':report}
+    set_reference_relationships(report, project)
     references = [
         {'id': ref['id'], 'status': 'embedded' if raw.get('image_data') else
          'url_only' if ref.get('url') else 'unavailable'}
         for ref, raw in zip(project['references'], payload.get('references', []))
     ]
     result={'errors':[],'title':project['title'],'schema_version':version,
-            'counts':{key:len(project[key]) for key in LINKS},'references':references}
+            'counts':{key:len(project[key]) for key in LINKS},'references':references,
+            'reference_import':report}
     if version==VERSION:
         result['digest']=fingerprint(payload)
         result['opaque_extensions']=[key for key,entry in payload.get('extensions',{}).items()

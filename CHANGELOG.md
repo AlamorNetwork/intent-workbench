@@ -2,6 +2,10 @@
 
 ## Unreleased — Folder import and extraction downloads
 
+- Recognize named intent JSON files in extracted deliveries, let users choose
+  among multiple contracts, and report reference and image counts in previews
+  and after import. Add import packaging guidance to Extraction Kit 1.7.2.
+
 - Preview and import documented summaries and requirement rows from existing
   project folders, including Schema 1.7 portable files.
 - Make the Schema 1.7 resources prominent in the import dialog. Add standalone

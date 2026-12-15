@@ -231,11 +231,22 @@ def update_from_json(request, update):
             for asset in written:
                 asset.unlink(missing_ok=True)
             raise
-    return request.send(200,public_project(draft))
+    return request.send(200,import_response(draft,preview,written))
 
 
 def preview_import(request, _match):
     return request.send(200,import_preview(request.json_body()))
+
+
+def import_response(project, preview, written):
+    records = preview['reference_import']['records']
+    return {**public_project(project), 'import_result': {
+        'requirements_total': len(project['requirements']),
+        'references_total': len(project['references']),
+        'references_created': sum(record['action']=='create' for record in records),
+        'references_updated': sum(record['action']=='update' for record in records),
+        'images_written': len(written),
+    }}
 
 
 def import_json(request, _match):
@@ -255,7 +266,7 @@ def import_json(request, _match):
         for asset in written:
             asset.unlink(missing_ok=True)
         raise
-    return request.send(201,public_project(p))
+    return request.send(201,import_response(p,preview,written))
 
 
 GET = (

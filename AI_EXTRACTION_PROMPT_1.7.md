@@ -11,4 +11,11 @@
 9. Consult `available_capabilities` to discover Workbench features. Copy only relevant declarations to `capabilities` and retain their scope and limitations. A Workbench feature does not establish support in the selected model or host. Use `handoff_profiles` for export targets and `authored_handoff_preferences` for values allowed in the portable preference field.
 10. Use the kit's embedded `schema` to validate the authored JSON. The kit's catalog, profile metadata and schema are reference material outside the authored contract. A project's optional `workbench.extraction-kit` extension can point to the kit and its catalog IDs.
 
+## Package the contract for import
+
+- For a folder or ZIP delivery, put the primary contract at the root as `PROJECT_CONTEXT.json`. If the delivery contains independent contracts, give each a distinct `*_Intent.json` name, identify the intended filename in the delivery instructions, and select it explicitly in Workbench. Extract a ZIP before importing its folder or JSON.
+- Preserve every expected reference's ID and role in `references`. Link each requirement using `reference_ids` and each reference using `related_requirements`; use the same IDs in both places. For an available image, embed the actual bytes as a PNG, JPEG, WebP or GIF Base64 data URL in `image_data` and set `image_status` to `attached`. When the bytes are unavailable, omit `image_data` and use `external_url_only` for a URL or `not_attached` for a text reference. Only attach images you have permission to include.
+- Keep the JSON within the browser's 10,000,000-byte limit. Embedded images are limited to 8 MiB each and 16 MiB combined after decoding. If the delivery exceeds the browser limit, use a smaller authorized image or provide the reference without a claimed attachment and document which asset needs a separate upload.
+- In Workbench, open **Import JSON** and choose the intended `.json`, or use **Import from project folder** after extraction. Before confirming, compare the detected reference count and valid image count with the delivery and resolve reported missing or invalid attachments. After import, check the References panel and a sample of the requirement links. Report the verification only when someone actually performs it.
+
 Return the JSON object without surrounding commentary or Markdown fences.

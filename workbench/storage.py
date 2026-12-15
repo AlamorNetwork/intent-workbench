@@ -89,9 +89,16 @@ def save_project(p, folder=None):
     d=project_dir(p['id']) if folder is None else project_dir(folder.name)
     d.mkdir(parents=True,exist_ok=True)
     tmp=safe_child(d, 'project.tmp', r'project\.tmp')
-    with tmp.open('w',encoding='utf-8') as target:
-        json.dump(p,target,ensure_ascii=False,indent=2)
-    tmp.replace(safe_child(d, 'project.json', r'project\.json'))
+    opened=False
+    try:
+        with tmp.open('w',encoding='utf-8') as target:
+            opened=True
+            json.dump(p,target,ensure_ascii=False,indent=2)
+        tmp.replace(safe_child(d, 'project.json', r'project\.json'))
+    except (OSError,ValueError,TypeError):
+        if opened:
+            tmp.unlink(missing_ok=True)
+        raise
 
 
 def list_projects(*, deleted=False):

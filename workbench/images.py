@@ -1,47 +1,105 @@
-"""Validation and storage of images embedded in portable contracts."""
+"""Validate and persist images supplied in portable contracts."""
 
 import base64
+import binascii
 import uuid
 
 from .settings import ALLOWED_MIME
 from .storage import upload_file
 
+MAX_IMAGE_BYTES = 8 * 1024 * 1024
+MAX_EMBEDDED_BYTES = 16 * 1024 * 1024
+MAX_BASE64_LENGTH = ((MAX_IMAGE_BYTES + 2) // 3) * 4
+
+
+def matches_image_container(raw, mime):
+    """Check container structure without decompressing untrusted pixels."""
+    if mime == 'image/png':
+        return (len(raw) >= 45 and raw.startswith(b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR')
+                and any(raw[16:20]) and any(raw[20:24])
+                and raw.endswith(b'\x00\x00\x00\x00IEND\xaeB`\x82'))
+    if mime == 'image/jpeg':
+        return (len(raw) >= 16 and raw.startswith(b'\xff\xd8\xff')
+                and b'\xff\xda' in raw and raw.endswith(b'\xff\xd9'))
+    if mime == 'image/webp':
+        return (len(raw) >= 20 and raw.startswith(b'RIFF') and raw[8:12] == b'WEBP'
+                and raw[12:16] in (b'VP8 ', b'VP8L', b'VP8X')
+                and int.from_bytes(raw[4:8], 'little') == len(raw) - 8)
+    if mime == 'image/gif':
+        return (len(raw) >= 15 and raw[:6] in (b'GIF87a', b'GIF89a')
+                and any(raw[6:8]) and any(raw[8:10]) and raw.endswith(b';'))
+    return False
+
+
 def valid_image_bytes(raw, mime):
-    return bool(raw) and len(raw)<=8*1024*1024 and (
-        (mime=='image/png' and raw.startswith(b'\x89PNG\r\n\x1a\n')) or
-        (mime=='image/jpeg' and raw.startswith(b'\xff\xd8\xff')) or
-        (mime=='image/webp' and raw.startswith(b'RIFF') and raw[8:12]==b'WEBP') or
-        (mime=='image/gif' and raw[:6] in (b'GIF87a',b'GIF89a')))
+    # Existing AI review also accepts images from legacy direct uploads.
+    return bool(raw) and len(raw) <= MAX_IMAGE_BYTES and (
+        (mime == 'image/png' and raw.startswith(b'\x89PNG\r\n\x1a\n')) or
+        (mime == 'image/jpeg' and raw.startswith(b'\xff\xd8\xff')) or
+        (mime == 'image/webp' and raw.startswith(b'RIFF') and raw[8:12] == b'WEBP') or
+        (mime == 'image/gif' and raw[:6] in (b'GIF87a', b'GIF89a')))
 
 
-def restore_embedded_images(p,payload, *, preview=False, written=None):
-    """Explicit image_data is opt-in: ordinary URL-only JSON never downloads assets."""
-    entries=payload.get('references',[])
-    total=0
-    for i,original in enumerate(entries):
-        data=original.get('image_data') if isinstance(original,dict) else None
-        if not data:continue
-        if not isinstance(data,str) or not data.startswith('data:') or ';base64,' not in data:
-            raise ValueError(f'Reference {i+1}: invalid image_data data URL')
-        head,encoded=data.split(',',1)
-        mime=head[5:].split(';')[0]
-        if mime not in ALLOWED_MIME:raise ValueError(f'Reference {i+1}: unsupported embedded image')
-        if len(encoded)>11_200_000:raise ValueError('Embedded image exceeds 8 MB')
-        try:raw=base64.b64decode(encoded,validate=True)
-        except (ValueError,base64.binascii.Error):raise ValueError('Invalid base64 image_data')
-        if not valid_image_bytes(raw,mime):raise ValueError('Embedded image has invalid signature or size')
-        total+=len(raw)
-        if total>16*1024*1024:raise ValueError('Images in JSON exceed 16 MB; use regular image uploads')
-        if preview:
-            p['references'][i]['availability']='attached'
+def decode_embedded_image(data):
+    if not isinstance(data, str):
+        raise ValueError('image_data must be a Base64 data URL')
+    head, separator, encoded = data.partition(',')
+    if not separator or not head.startswith('data:') or not head.endswith(';base64'):
+        raise ValueError('image_data must be a Base64 data URL')
+    mime = head[5:-7]
+    if mime not in ALLOWED_MIME:
+        raise ValueError('embedded image format must be PNG, JPEG, WebP or GIF')
+    if len(encoded) > MAX_BASE64_LENGTH:
+        raise ValueError('embedded image exceeds 8 MiB')
+    try:
+        raw = base64.b64decode(encoded, validate=True)
+    except (ValueError, binascii.Error):
+        raise ValueError('invalid Base64 in image_data') from None
+    if len(raw) > MAX_IMAGE_BYTES:
+        raise ValueError('embedded image exceeds 8 MiB')
+    if not raw:
+        raise ValueError('embedded image is empty')
+    if not matches_image_container(raw, mime):
+        raise ValueError('image bytes do not match the declared format')
+    return mime, raw
+
+
+def inspect_embedded_images(entries, *, keep_bytes=False):
+    """Report each supplied image, retaining bounded decoded bytes only for writes."""
+    results, staged = {}, []
+    total = 0
+    for index, record in enumerate(entries):
+        if not isinstance(record, dict) or 'image_data' not in record:
             continue
-        name=uuid.uuid4().hex+ALLOWED_MIME[mime]
-        asset=upload_file(p['id'],name)
-        asset.parent.mkdir(parents=True,exist_ok=True)
+        try:
+            mime, raw = decode_embedded_image(record['image_data'])
+            if total + len(raw) > MAX_EMBEDDED_BYTES:
+                raise ValueError('embedded images exceed the combined 16 MiB limit')
+        except ValueError as error:
+            results[index] = {'status': 'invalid', 'error': str(error)}
+            continue
+        total += len(raw)
+        results[index] = {'status': 'valid', 'bytes': len(raw)}
+        if keep_bytes:
+            staged.append((index, mime, raw))
+    return results, total, staged
+
+
+def restore_embedded_images(project, payload, *, preview=False, written=None):
+    results, _, staged = inspect_embedded_images(payload.get('references', []), keep_bytes=not preview)
+    for index, image in results.items():
+        if image['status'] == 'invalid':
+            identifier = project['references'][index]['id']
+            raise ValueError(f"Reference {identifier}: {image['error']}")
+        if preview:
+            project['references'][index]['availability'] = 'attached'
+    for index, mime, raw in staged:
+        name = uuid.uuid4().hex + ALLOWED_MIME[mime]
+        asset = upload_file(project['id'], name)
+        asset.parent.mkdir(parents=True, exist_ok=True)
         with asset.open('xb') as target:
             if written is not None:
                 written.append(asset)
             target.write(raw)
-        p['references'][i]['filename']=name
-        p['references'][i]['availability']='attached'
-    return p
+        project['references'][index].update(filename=name, availability='attached')
+    return project
